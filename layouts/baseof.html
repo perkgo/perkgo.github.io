@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ $title := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) }}
+  {{ $description := .Description | default site.Params.description }}
+  {{ $url := .Permalink | default ("404.html" | absURL) }}
+  {{ $article := and .IsPage (in (slice "guides" "cashback" "scams") .Section) }}
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $description }}">
+  {{ if eq .Kind "404" }}<meta name="robots" content="noindex, follow">{{ end }}
+  <link rel="canonical" href="{{ $url }}">
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:type" content="{{ cond $article "article" "website" }}">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:url" content="{{ $url }}">
+  <meta property="og:image" content="{{ "social-card.png" | absURL }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Perkgo: Check online earning offers before you act.">
+  <meta name="theme-color" content="#152823">
+  <link rel="icon" href="{{ "mark.svg" | relURL }}" type="image/svg+xml">
+  {{ with resources.Get "css/site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
+  {{ partial "schema.html" (dict "page" . "url" $url "description" $description "article" $article) }}
+  {{ with resources.Get "js/analytics.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="wrap mastrow">
+  <a class="brand" href="{{ "/" | relURL }}"><img src="{{ "mark.svg" | relURL }}" width="34" height="34" alt="">Perkgo<span>.</span></a>
+  <nav class="menu" aria-label="Main navigation">
+    {{ range (slice (dict "path" "/scams/" "label" "Scams") (dict "path" "/guides/" "label" "Guides") (dict "path" "/cashback/" "label" "Cashback") (dict "path" "/report/" "label" "Report a scam")) }}
+    <a href="{{ .path | relURL }}"{{ if eq $.RelPermalink .path }} aria-current="page"{{ end }}{{ if eq .path "/report/" }} class="nav-report"{{ end }}>{{ .label }}</a>
+    {{ end }}
+  </nav>
+</div></header>
+<main id="main">{{ block "main" . }}{{ end }}</main>
+<footer class="footer"><div class="wrap footrow">
+<div><a class="brand" href="{{ "/" | relURL }}">Perkgo<span>.</span></a><p>Independent guides for safer online decisions.</p></div>
+<nav aria-label="Footer">
+<a href="{{ "/about/" | relURL }}">About</a><a href="{{ "/contact/" | relURL }}">Contact</a><a href="{{ "/privacy/" | relURL }}">Privacy</a><a href="{{ "/terms/" | relURL }}">Terms</a><a href="{{ "/editorial-policy/" | relURL }}">Editorial policy</a>
+</nav>
+<button type="button" class="analytics-control" data-analytics-control aria-controls="analytics-choice" aria-expanded="false" hidden>Analytics settings</button>
+</div></footer>
+{{ partial "analytics-choice.html" . }}
+</body>
+</html>

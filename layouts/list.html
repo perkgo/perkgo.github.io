@@ -1,0 +1,11 @@
+{{ define "main" }}
+<div class="wrap listing"><header class="pagehead"><p class="eyebrow">Perkgo / {{ if in (slice "taxonomy" "term") .Kind }}Topics{{ else }}Library{{ end }}</p><h1>{{ .Title }}</h1><p>{{ .Description | default site.Params.description }}</p></header>
+{{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+{{ if eq .Kind "taxonomy" }}
+<ul class="tags">{{ range .Data.Terms.Alphabetical }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} ({{ .Count }})</a></li>{{ else }}<li>No published entries yet.</li>{{ end }}</ul>
+{{ else }}
+{{ $items := .RegularPages.ByWeight }}{{ if $items }}<div class="grid">{{ range $items }}{{ partial "card.html" (dict "page" . "heading" "h2") }}{{ end }}</div>{{ else }}<div class="empty"><p>No verified case reports published yet. <a href="{{ "/report/" | relURL }}">Get reporting help</a> or <a href="{{ "/guides/" | relURL }}">read our guides</a>.</p></div>{{ end }}
+{{ end }}
+{{ if eq .Section "scams" }}<nav class="tags" aria-label="Archive filters"><a href="{{ "/platform/" | relURL }}">Platforms</a><a href="{{ "/scam-type/" | relURL }}">Scam types</a></nav>{{ end }}
+</div>
+{{ end }}

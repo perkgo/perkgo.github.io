@@ -1,0 +1,23 @@
+baseURL = 'https://perkgo.github.io/'
+# Hugo 0.158+ renamed languageCode to locale.
+locale = 'en-us'
+title = 'Perkgo'
+enableRobotsTXT = true
+timeZone = 'Asia/Singapore'
+
+[params]
+  description = 'Check whether an online earning offer is real, spot task scams, and use cashback without getting caught out.'
+  analyticsMeasurementId = 'G-27GF34BG0E'
+
+[taxonomies]
+  platform = 'platform'
+  scam_type = 'scam_type'
+
+[permalinks.section]
+  scam_type = '/scam-type/'
+
+[permalinks.term]
+  scam_type = '/scam-type/:slug/'
+
+[markup.goldmark.renderer]
+  unsafe = false

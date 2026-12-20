@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""Check the production output. Usage: python3 scripts/check-build.py [output-dir]."""
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urljoin, urlsplit
+from xml.etree import ElementTree
+import json
+import re
+import sys
+
+BASE = 'https://perkgo.github.io'
+VERIFY_FILES = {'/googleb403ab28aa8c2b3e.html', '/BingSiteAuth.xml'}
+MEASUREMENT_ID = 'G-27GF34BG0E'
+REQUIRED = {'/', '/about/', '/contact/', '/privacy/', '/terms/', '/editorial-policy/', '/report/', '/guides/', '/cashback/', '/scams/', '/platform/', '/scam-type/', '/ads.txt', '/robots.txt', '/sitemap.xml', '/404.html'}
+LEGACY = ('sub' + 'rick', 'zrctos' + '278', 'saw' + 'oax')
+WORD = re.compile(r"\b[^\W_]+(?:[’'-][^\W_]+)*\b")
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.meta, self.links, self.ids, self.schemas = {}, [], set(), []
+        self.scripts, self.ad_slots, self.body_words, self.headers = [], [], [], []
+        self.canonical = self.lang = ''
+        self.in_head = self.in_schema = self.in_article = self.in_body_copy = False
+        self.paragraphs = 0
+        self.correction = False
+
+    def handle_starttag(self, tag, attributes):
+        a = dict(attributes)
+        if tag == 'head':
+            self.in_head = True
+        if tag == 'html':
+            self.lang = a.get('lang')
+        if tag == 'meta':
+            self.meta[a.get('name') or a.get('property')] = a.get('content', '')
+        if tag == 'link' and a.get('rel') == 'canonical':
+            self.canonical = a.get('href')
+        if tag == 'script':
+            if a.get('type') == 'application/ld+json':
+                self.in_schema = True
+                self.schemas.append('')
+            else:
+                self.scripts.append((a, self.in_head))
+        if tag in {'a', 'link', 'img'}:
+            link = a.get('href') or a.get('src')
+            if link:
+                self.links.append(link)
+        if 'id' in a:
+            self.ids.add(a['id'])
+        c = (a.get('class') or '').split()
+        if tag == 'article':
+            self.in_article = self.in_body_copy = True
+        if tag == 'p' and self.in_article:
+            self.paragraphs += 1
+        if 'ad-slot' in c:
+            self.ad_slots.append((c, self.paragraphs))
+        if 'correction' in c:
+            self.correction = True
+            self.in_body_copy = False
+        if tag in {'h2','h3'} and self.in_article:
+            self.headers.append(a.get('id'))
+            if (a.get('id') or '').startswith(('sources','official-topcashback')):
+                self.in_body_copy = False
+
+    def handle_endtag(self, tag):
+        if tag == 'head':
+            self.in_head = False
+        if tag == 'script':
+            self.in_schema = False
+        if tag == 'article':
+            self.in_article = self.in_body_copy = False
+
+    def handle_data(self, text):
+        if self.in_schema:
+            self.schemas[-1] += text
+        if self.in_body_copy:
+            self.body_words.extend(WORD.findall(text))
+
+
+def route(path, root):
+    rel = path.relative_to(root).as_posix()
+    return '/' + (rel.removesuffix('index.html') if rel.endswith('index.html') else rel)
+
+
+def main():
+    root = Path(sys.argv[1] if len(sys.argv) > 1 else 'public')
+    pages = {}
+    errors = []
+    checks = 0
+    for file in sorted(root.rglob('*.html')):
+        if route(file, root) in VERIFY_FILES:
+            continue
+        page = Page()
+        page.feed(file.read_text())
+        pages[route(file, root)] = page
+    files = {route(file, root): file for file in root.rglob('*') if file.is_file()}
+
+    def check(ok, message):
+        nonlocal checks
+        checks += 1
+        if not ok:
+            errors.append(message)
+
+    required = REQUIRED | VERIFY_FILES
+    check(required <= files.keys(), f'Missing required output: {required - files.keys()}')
+    if required - files.keys():
+        raise SystemExit(errors[-1])
+    check('Sitemap: ' + BASE + '/sitemap.xml' in files['/robots.txt'].read_text(), 'robots.txt sitemap missing')
+    expected = b'google.com, pub-6092071115962598, DIRECT, f08c47fec0942fa0\n'
+    check(Path('ads.txt').read_bytes() == Path('static/ads.txt').read_bytes() == files['/ads.txt'].read_bytes() == expected, 'ads.txt differs')
+    check('/scams/example-draft/' not in pages, 'draft leaked to production')
+    for verifier in VERIFY_FILES:
+        check(files[verifier].read_bytes() == (Path('static') / verifier[1:]).read_bytes(), f'{verifier}: verification bytes differ')
+    check(files['/googleb403ab28aa8c2b3e.html'].read_bytes().strip() == b'google-site-verification: googleb403ab28aa8c2b3e.html', 'Wrong Google verifier')
+    check(ElementTree.parse(files['/BingSiteAuth.xml']).findtext('user') == 'C700C425CF72489967E11AE748672D10', 'Wrong Bing verifier')
+    check(not Path('CNAME').exists() and '/CNAME' not in files, 'CNAME must not exist')
+    link_count = 0
+    guides = 0
+    cashback = 0
+    for path, page in pages.items():
+        check(path in {'/', '/404.html'} or re.fullmatch(r'/(?:[a-z0-9-]+/)+', path), f'Invalid HTML route: {path}')
+        check(page.lang == 'en-US' and page.canonical == BASE + path, f'{path}: incorrect language or canonical')
+        check(all(page.meta.get(key) for key in ('description','og:title','og:description','og:type','og:image','og:image:alt')), f'{path}: metadata missing')
+        check(page.meta.get('og:url') == BASE + path and page.meta.get('og:locale') == 'en_US', f'{path}: OG url/locale differs')
+        check(urlsplit(page.meta.get('og:image', '')).path in files, f'{path}: OG image missing')
+        schema = {node['@type']: node for item in page.schemas for node in json.loads(item)['@graph']}
+        check({'Organization','BreadcrumbList'} <= schema.keys(), f'{path}: Organization or BreadcrumbList missing')
+        script, in_head = page.scripts[0] if len(page.scripts) == 1 else ({}, False)
+        script_url = script.get('src', '')
+        check(in_head and 'defer' in script and script.get('integrity') and re.fullmatch(r'/js/analytics\.min\.[a-f0-9]+\.js', script_url) and script_url in files, f'{path}: analytics controller must be the only executable head script and must be local')
+        if script_url in files:
+            content = files[script_url].read_text()
+            check(all(phrase in content for phrase in ('https://www.googletagmanager.com/gtag/js?id=', 'allow_google_signals', 'ad_personalization', 'analytics_storage')), f'{path}: analytics controller options missing')
+        page_markup = files[path].read_text()
+        check('data-analytics-settings=' + MEASUREMENT_ID in page_markup and 'data-analytics-control' in page_markup, f'{path}: consent UI or measurement ID missing')
+        check('adsbygoogle.js' not in page_markup and 'www.googletagmanager.com' not in page_markup, f'{path}: tag must not load directly in page markup')
+        is_article = path.count('/') == 3 and path.startswith(('/guides/','/cashback/','/scams/'))
+        if is_article:
+            article = schema.get('Article', {})
+            check(all(re.fullmatch(r'\d{4}-\d{2}-\d{2}', article.get(key,'')) for key in ('datePublished','dateModified')), f'{path}: article dates missing')
+            check(len(page.ad_slots) == 3 and 'ad-inline' in page.ad_slots[0][0] and page.ad_slots[0][1] == 2, f'{path}: incorrect ad placeholders')
+            check(page.correction and '/contact/' in page.links, f'{path}: correction link missing')
+            if path.startswith('/guides/'):
+                guides += 1
+                check(1200 <= len(page.body_words) <= 2000, f'{path}: word count outside 1200–2000')
+            if path.startswith('/cashback/'):
+                cashback += 1
+                check(all(link.startswith('https://www.topcashback.com/help/') for link in page.links if urlsplit(link).netloc and urlsplit(link).netloc != 'perkgo.github.io'), f'{path}: non-official outbound source')
+            print(f'{path} {len(page.body_words)} words (body including subheads, excluding source list)')
+        else:
+            check(not page.ad_slots, f'{path}: ad space outside article')
+        for link in page.links:
+            parts = urlsplit(urljoin(BASE + path, link))
+            if parts.netloc != 'perkgo.github.io':
+                continue
+            target, fragment = unquote(parts.path), unquote(parts.fragment)
+            link_count += 1
+            check(target in files, f'{path}: broken internal link {link}')
+            if fragment and target in pages:
+                check(fragment in pages[target].ids, f'{path}: broken fragment {link}')
+    check(guides >= 5 and cashback >= 2, 'First content batch is incomplete')
+    sitemap = {e.text for e in ElementTree.parse(files['/sitemap.xml']).findall('.//{*}loc')}
+    check({BASE + path for path in pages if path != '/404.html'} == sitemap, 'Sitemap does not match the public HTML route set')
+    for path, file in files.items():
+        if file.suffix in {'.html','.xml','.txt','.css','.svg'}:
+            check(not any(value in file.read_text().lower() for value in LEGACY), f'{path}: legacy site marker')
+    if errors:
+        print('\n'.join(errors), file=sys.stderr)
+        raise SystemExit(1)
+    print(f'PASS: {len(pages)} HTML pages, {link_count} internal reference occurrences, {checks} checks')
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="hero"><div class="wrap hero-grid"><div>
+  <p class="eyebrow kicker"><span></span> Online earning, checked</p>
+  <h1>Is it a real perk<span>?</span><br>Or a scam<span>?</span></h1>
+  <p class="hero-copy">Perkgo helps you check online earning offers, spot task scams, and use legitimate cashback without getting caught out.</p>
+  <div class="hero-actions"><a class="button" href="{{ "/scams/" | relURL }}">Browse scam reports <span aria-hidden="true">&#8599;</span></a><a class="quiet" href="{{ "/report/" | relURL }}">How to report a scam <span aria-hidden="true">&#8594;</span></a></div>
+</div><div class="signal"><div class="signal-top"><span>One rule to remember</span><span class="signal-icon" aria-hidden="true">!</span></div><p><span>Don't pay</span><span>to get paid.</span></p><div class="signal-bottom">Asked to deposit money to unlock a job payout? Stop before sending anything.</div></div></div></section>
+<div class="wrap sections">
+  <section><div class="section-head"><div><p class="eyebrow">01 / The archive</p><h2>Latest scam reports</h2></div><a href="{{ "/scams/" | relURL }}">View archive <span aria-hidden="true">&#8599;</span></a></div>
+  {{ with site.GetPage "/scams" }}{{ $reports := first 3 (.RegularPages.ByDate.Reverse) }}{{ if $reports }}<div class="grid">{{ range $reports }}{{ partial "card.html" (dict "page" .) }}{{ end }}</div>{{ else }}<div class="empty"><span class="pill">Archive status</span><p>No verified case reports published yet. Start with <a href="{{ "/guides/how-telegram-task-scams-work/" | relURL }}">how Telegram task scams work</a> if you need to check an offer now.</p></div>{{ end }}{{ end }}</section>
+  <section><div class="section-head"><div><p class="eyebrow">02 / Know the signs</p><h2>Latest guides</h2></div><a href="{{ "/guides/" | relURL }}">All guides <span aria-hidden="true">&#8599;</span></a></div><div class="grid">{{ with site.GetPage "/guides" }}{{ range first 3 (sort (sort .RegularPages "Weight" "asc") "Date" "desc") }}{{ partial "card.html" (dict "page" .) }}{{ end }}{{ end }}</div></section>
+  <section><div class="section-head"><div><p class="eyebrow">03 / Real rewards</p><h2>Cashback help</h2></div><a href="{{ "/cashback/" | relURL }}">All tutorials <span aria-hidden="true">&#8599;</span></a></div><div class="grid">{{ with site.GetPage "/cashback" }}{{ range first 2 .RegularPages.ByDate.Reverse }}{{ partial "card.html" (dict "page" .) }}{{ end }}{{ end }}</div></section>
+</div>
+{{ end }}

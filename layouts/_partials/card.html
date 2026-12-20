@@ -1,0 +1,3 @@
+{{ $p := .page }}
+{{ $heading := .heading | default "h3" }}
+<article class="card"><p class="eyebrow">{{ $p.CurrentSection.Title }}</p>{{ if eq $heading "h2" }}<h2><a href="{{ $p.RelPermalink }}">{{ $p.LinkTitle }}</a></h2>{{ else }}<h3><a href="{{ $p.RelPermalink }}">{{ $p.LinkTitle }}</a></h3>{{ end }}<p>{{ $p.Description }}</p><span class="card-arrow" aria-hidden="true">&#8599;</span></article>

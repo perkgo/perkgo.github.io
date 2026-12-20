@@ -1,0 +1,7 @@
+{{/* Content opens with two ordinary paragraphs for regular articles. Case layouts pass the remaining paragraph count after their verdict and identifiers. */}}
+{{ $anchor := "</p>" }}
+{{ $chunks := split .page.Content $anchor }}
+{{ $count := .count }}
+{{ if ge (len $chunks) (add $count 1) }}
+{{ print (delimit (first $count $chunks) $anchor) $anchor | safeHTML }}{{ partial "ad.html" "inline" }}{{ delimit (after $count $chunks) $anchor | safeHTML }}
+{{ else }}{{ .page.Content }}{{ end }}
