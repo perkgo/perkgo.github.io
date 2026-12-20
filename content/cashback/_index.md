@@ -1,4 +1,4 @@
 ---
 title: Cashback
-description: Practical tutorials based on official cashback platform help pages, starting with TopCashback US.
+description: Practical TopCashback tutorials for the US and UK, from checking an offer’s terms to tracking a purchase or filing a claim.
 ---

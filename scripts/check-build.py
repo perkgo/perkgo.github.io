@@ -11,7 +11,29 @@ import sys
 BASE = 'https://perkgo.github.io'
 VERIFY_FILES = {'/googleb403ab28aa8c2b3e.html', '/BingSiteAuth.xml'}
 MEASUREMENT_ID = 'G-27GF34BG0E'
+AD_SCRIPT = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6092071115962598'
+CASHBACK_EXPANSION = {
+    '/cashback/topcashback-lyca-mobile-us/': {
+        'region': 'us',
+        'sources': {'www.topcashback.com', 'www.lycamobile.us'},
+    },
+    '/cashback/topcashback-lebara-uk-sim/': {
+        'region': 'uk',
+        'sources': {'www.topcashback.co.uk', 'www.lebara.co.uk', 'www.uswitch.com', 'www.confused.com'},
+    },
+    '/cashback/topcashback-asda-mobile-uk-esim/': {
+        'region': 'uk',
+        'sources': {'www.topcashback.co.uk', 'mobile.asda.com', 'www.confused.com', 'www.uswitch.com'},
+    },
+}
+REFERRAL_URLS = {
+    'us': 'https://www.topcashback.com/ref/trzosv',
+    'uk': 'https://www.topcashback.co.uk/ref/aisuvx',
+}
+DISCLOSURE = ('Disclosure: this is our TopCashback referral link. If you join through it, '
+              'we may get a referral bonus. Your cashback and price stay the same.')
 REQUIRED = {'/', '/about/', '/contact/', '/privacy/', '/terms/', '/editorial-policy/', '/report/', '/guides/', '/cashback/', '/scams/', '/platform/', '/scam-type/', '/ads.txt', '/robots.txt', '/sitemap.xml', '/404.html'}
+REQUIRED |= set(CASHBACK_EXPANSION) | {'/affiliate-disclosure/'}
 LEGACY = ('sub' + 'rick', 'zrctos' + '278', 'saw' + 'oax')
 WORD = re.compile(r"\b[^\W_]+(?:[’'-][^\W_]+)*\b")
 
@@ -21,6 +43,9 @@ class Page(HTMLParser):
         self.meta, self.links, self.ids, self.schemas = {}, [], set(), []
         self.scripts, self.ad_slots, self.body_words, self.headers = [], [], [], []
         self.canonical = self.lang = ''
+        self.referrals, self.footer_links, self.disclosures = [], [], []
+        self.in_footer = self.in_disclosure = False
+        self.section = None
         self.in_head = self.in_schema = self.in_article = self.in_body_copy = False
         self.paragraphs = 0
         self.correction = False
@@ -41,10 +66,17 @@ class Page(HTMLParser):
                 self.schemas.append('')
             else:
                 self.scripts.append((a, self.in_head))
+        if tag == 'footer':
+            self.in_footer = True
         if tag in {'a', 'link', 'img'}:
             link = a.get('href') or a.get('src')
             if link:
                 self.links.append(link)
+                if tag == 'a' and self.in_footer:
+                    self.footer_links.append(link)
+                if tag == 'a' and '/ref/' in urlsplit(link).path:
+                    self.referrals.append((link, set((a.get('rel') or '').split()),
+                                           (a.get('class') or '').split(), self.section))
         if 'id' in a:
             self.ids.add(a['id'])
         c = (a.get('class') or '').split()
@@ -52,17 +84,25 @@ class Page(HTMLParser):
             self.in_article = self.in_body_copy = True
         if tag == 'p' and self.in_article:
             self.paragraphs += 1
+            if 'referral-disclosure' in c:
+                self.in_disclosure = True
+                self.disclosures.append('')
         if 'ad-slot' in c:
             self.ad_slots.append((c, self.paragraphs))
         if 'correction' in c:
             self.correction = True
             self.in_body_copy = False
         if tag in {'h2','h3'} and self.in_article:
-            self.headers.append(a.get('id'))
-            if (a.get('id') or '').startswith(('sources','official-topcashback')):
+            self.section = a.get('id')
+            self.headers.append(self.section)
+            if (self.section or '').startswith(('sources', 'official-sources', 'official-topcashback')):
                 self.in_body_copy = False
 
     def handle_endtag(self, tag):
+        if tag == 'footer':
+            self.in_footer = False
+        if tag == 'p':
+            self.in_disclosure = False
         if tag == 'head':
             self.in_head = False
         if tag == 'script':
@@ -71,6 +111,8 @@ class Page(HTMLParser):
             self.in_article = self.in_body_copy = False
 
     def handle_data(self, text):
+        if self.in_disclosure:
+            self.disclosures[-1] += text
         if self.in_schema:
             self.schemas[-1] += text
         if self.in_body_copy:
@@ -119,6 +161,7 @@ def main():
     guides = 0
     cashback = 0
     for path, page in pages.items():
+        check(page.footer_links.count('/affiliate-disclosure/') == 1, f'{path}: affiliate disclosure missing from footer')
         check(path in {'/', '/404.html'} or re.fullmatch(r'/(?:[a-z0-9-]+/)+', path), f'Invalid HTML route: {path}')
         check(page.lang == 'en-US' and page.canonical == BASE + path, f'{path}: incorrect language or canonical')
         check(all(page.meta.get(key) for key in ('description','og:title','og:description','og:type','og:image','og:image:alt')), f'{path}: metadata missing')
@@ -151,7 +194,24 @@ def main():
                 check(1200 <= len(page.body_words) <= 2000, f'{path}: word count outside 1200–2000')
             if path.startswith('/cashback/'):
                 cashback += 1
-                check(all(link.startswith('https://www.topcashback.com/help/') for link in page.links if urlsplit(link).netloc and urlsplit(link).netloc != 'perkgo.github.io'), f'{path}: non-official outbound source')
+                external = [link for link in page.links if urlsplit(link).netloc and urlsplit(link).netloc != 'perkgo.github.io']
+                if path in CASHBACK_EXPANSION:
+                    rules = CASHBACK_EXPANSION[path]
+                    check(all(urlsplit(link).scheme == 'https' and urlsplit(link).netloc in rules['sources']
+                              for link in external), f'{path}: non-official outbound source')
+                    check(700 <= len(page.body_words) <= 1200, f'{path}: word count outside 700–1200')
+                    check(page.disclosures == [DISCLOSURE], f'{path}: disclosure differs or repeats')
+                    check(len(page.referrals) == 1 and all(
+                          link == REFERRAL_URLS[rules['region']] and rel == {'sponsored', 'nofollow'}
+                          and 'button' in classes and section == 'step-1-sign-up'
+                          for link, rel, classes, section in page.referrals), f'{path}: incorrect referral link')
+                    related = (set(CASHBACK_EXPANSION) - {path}) | {
+                        '/cashback/topcashback-missing-cashback-claim/',
+                        '/cashback/topcashback-payout-methods-times/',
+                    }
+                    check(related <= set(page.links), f'{path}: related cashback links missing')
+                else:
+                    check(all(link.startswith('https://www.topcashback.com/help/') for link in external), f'{path}: non-official outbound source')
             print(f'{path} {len(page.body_words)} words (body including subheads, excluding source list)')
         else:
             check(not page.ad_slots, f'{path}: ad space outside article')
