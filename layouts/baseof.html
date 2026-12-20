@@ -27,6 +27,9 @@
   {{ partial "schema.html" (dict "page" . "url" $url "description" $description "article" $article) }}
   {{ with resources.Get "js/analytics.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
   {{ with resources.Get "js/menu.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
+  {{ if and $article (ne .Section "checks") (partialCached "ad-build-enabled.html" .) }}
+    {{ with resources.Get "js/ad-slots.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
+  {{ end }}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

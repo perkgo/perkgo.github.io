@@ -14,7 +14,6 @@ import sys
 BASE = 'https://perkgo.github.io'
 VERIFY_FILES = {'/googleb403ab28aa8c2b3e.html', '/BingSiteAuth.xml'}
 MEASUREMENT_ID = 'G-27GF34BG0E'
-AD_SCRIPT = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6092071115962598'
 CASHBACK_EXPANSION = {
     '/cashback/topcashback-lyca-mobile-us/': {
         'region': 'us',
@@ -74,6 +73,8 @@ class Page(HTMLParser):
         super().__init__()
         self.meta, self.links, self.ids, self.schemas = {}, [], set(), []
         self.scripts, self.ad_slots, self.body_words, self.headers = [], [], [], []
+        self.ad_template_count = 0
+        self.in_ad_template = False
         self.canonical = self.lang = ''
         self.referrals, self.footer_links, self.disclosures = [], [], []
         self.in_footer = self.in_disclosure = False
@@ -105,6 +106,9 @@ class Page(HTMLParser):
                 self.scripts.append((a, self.in_head))
         if tag == 'footer':
             self.in_footer = True
+        if tag == 'template' and 'data-perkgo-ad-slot' in a:
+            self.ad_template_count += 1
+            self.in_ad_template = True
         if tag in {'a', 'link', 'img'}:
             link = a.get('href') or a.get('src')
             if link:
@@ -138,7 +142,7 @@ class Page(HTMLParser):
                 self.in_disclosure = True
                 self.disclosures.append('')
         if 'ad-slot' in c:
-            self.ad_slots.append((c, self.paragraphs))
+            self.ad_slots.append((c, self.paragraphs, self.in_ad_template))
         if 'correction' in c:
             self.correction = True
             self.in_body_copy = False
@@ -149,6 +153,8 @@ class Page(HTMLParser):
                 self.in_body_copy = False
 
     def handle_endtag(self, tag):
+        if tag == 'template':
+            self.in_ad_template = False
         if tag == 'div' and self.check_verdict_depth:
             self.check_verdict_depth -= 1
         if tag == 'footer':
@@ -246,7 +252,9 @@ def main():
         check(urlsplit(page.meta.get('og:image', '')).path in files, f'{path}: OG image missing')
         schema = {node['@type']: node for item in page.schemas for node in json.loads(item)['@graph']}
         check({'Organization','BreadcrumbList'} <= schema.keys(), f'{path}: Organization or BreadcrumbList missing')
-        for script_name in ('analytics', 'menu'):
+        is_article = path.count('/') == 3 and path.startswith(('/guides/','/cashback/','/scams/'))
+        expected_scripts = ('analytics', 'menu', 'ad-slots') if ad_placeholders and is_article else ('analytics', 'menu')
+        for script_name in expected_scripts:
             pattern = rf'/js/{script_name}\.min\.[a-f0-9]+\.js'
             scripts = [(script, in_head) for script, in_head in page.scripts
                        if re.fullmatch(pattern, script.get('src', ''))]
@@ -262,11 +270,13 @@ def main():
                     if script_name == 'analytics':
                         content = script_file.read_text()
                         check(all(phrase in content for phrase in ('https://www.googletagmanager.com/gtag/js?id=', 'allow_google_signals', 'ad_personalization', 'analytics_storage')), f'{path}: analytics controller options missing')
-        check(len(page.scripts) == 2, f'{path}: only analytics and mobile menu controllers may run')
+                    if script_name == 'ad-slots':
+                        check(BASE in script_file.read_text(), f'{path}: slot controller must target production origin')
+        check(len(page.scripts) == len(expected_scripts), f'{path}: unexpected script')
         page_markup = files[path].read_text()
         check('data-analytics-settings=' + MEASUREMENT_ID in page_markup and 'data-analytics-control' in page_markup, f'{path}: consent UI or measurement ID missing')
         check('adsbygoogle.js' not in page_markup and 'www.googletagmanager.com' not in page_markup, f'{path}: tag must not load directly in page markup')
-        is_article = path.count('/') == 3 and path.startswith(('/guides/','/cashback/','/scams/'))
+        check(page.ad_template_count == (3 if ad_placeholders and is_article else 0), f'{path}: unexpected inert slot templates')
         if is_article:
             article = schema.get('Article', {})
             check(all(re.fullmatch(r'\d{4}-\d{2}-\d{2}', article.get(key,'')) for key in ('datePublished','dateModified')), f'{path}: article dates missing')
@@ -274,6 +284,7 @@ def main():
                 # A case verdict is in the header, not in the article paragraph count.
                 intro_paragraphs = 1 if path.startswith('/scams/') else 2
                 check(len(page.ad_slots) == 3 and 'ad-inline' in page.ad_slots[0][0] and page.ad_slots[0][1] == intro_paragraphs, f'{path}: incorrect ad placeholders')
+                check(all(slot[2] for slot in page.ad_slots), f'{path}: slot markup must remain inert until the origin check')
             else:
                 check(not page.ad_slots, f'{path}: ad placeholders must be absent while disabled')
             check(page.correction and '/contact/' in page.links, f'{path}: correction link missing')

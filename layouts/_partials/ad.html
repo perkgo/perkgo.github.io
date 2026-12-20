@@ -1,1 +1,1 @@
-{{ if site.Params.showAdPlaceholders }}<div class="ad-slot ad-{{ . }}" aria-hidden="true"></div>{{ end }}
+{{ if partialCached "ad-build-enabled.html" . }}<template data-perkgo-ad-slot><div class="ad-slot ad-{{ . }}" aria-hidden="true"></div></template>{{ end }}

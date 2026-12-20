@@ -1,0 +1,2 @@
+{{- /* Prevent ad markup in development, previews and builds for any other base URL. */ -}}
+{{- return (and site.Params.showAdPlaceholders hugo.IsProduction (not hugo.IsServer) (eq site.BaseURL "https://perkgo.github.io/")) -}}
