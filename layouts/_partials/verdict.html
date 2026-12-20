@@ -1,1 +1,9 @@
-<div class="verdict"><span class="verdict-icon" aria-hidden="true">!</span><div><strong>{{ if .Draft }}Draft example: no entity assessed{{ else if eq .Params.status "inactive" }}Shows signs of a scam{{ else }}Reported as a scam{{ end }}</strong><p>{{ if .Draft }}Unpublished formatting specimen, not a report about an actual account. {{ end }}Last checked: <time datetime="{{ .Params.last_checked }}">{{ .Params.last_checked }}</time>.</p></div></div>
+{{ $labels := dict "reported-as-scam" "Reported as a scam" "regulator-warning" "Regulator warning" "alleged-in-court" "Alleged in court" }}
+{{ $example := eq .File.ContentBaseName "example-draft" }}
+<div class="verdict">
+  <span class="verdict-icon" aria-hidden="true">!</span>
+  <div><strong>{{ if $example }}Draft example: no entity assessed{{ else }}{{ index $labels .Params.verdict }}{{ end }}</strong>
+    {{ range .Params.impersonated }}<div>The real {{ . }} is not connected to this scam.</div>{{ end }}
+    <p>{{ if .Draft }}Review draft. {{ end }}Last checked: <time datetime="{{ .Params.last_checked }}">{{ .Params.last_checked }}</time>.</p>
+  </div>
+</div>

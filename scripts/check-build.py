@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Check the production output. Usage: python3 scripts/check-build.py [output-dir]."""
+"""Check production. Optionally check every draft using --draft-output DIR."""
+import argparse
+import base64
+import hashlib
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
@@ -37,6 +40,24 @@ REQUIRED |= set(CASHBACK_EXPANSION) | {'/affiliate-disclosure/'}
 LEGACY = ('sub' + 'rick', 'zrctos' + '278', 'saw' + 'oax')
 WORD = re.compile(r"\b[^\W_]+(?:[’'-][^\W_]+)*\b")
 
+CASE_ROUTE = re.compile(r'/scams/[a-z0-9-]+/')
+SENTENCE_BOUNDARY = re.compile(r"(?<=[.!?])\s+|\n+")
+CASE_BLOCKS = {'p','ul','ol','li','section','h2','h3','h4','blockquote','div'}
+
+
+def case_sentences(parts):
+    text = ''.join(parts)
+    # Do not mistake decimal points, defanged domains or the U.S. abbreviation for sentence breaks.
+    sentences = set()
+    for paragraph in text.split('\n'):
+        prepared = re.sub(r"\b(?:[A-Za-z]\.){2,}(?=\s)", lambda m: m[0].replace('.', ''), paragraph)
+        for sentence in SENTENCE_BOUNDARY.split(prepared):
+            words = WORD.findall(sentence.casefold())
+            if len(words) >= 12:
+                sentences.add(tuple(words))
+    return sentences
+
+
 class Page(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -49,6 +70,8 @@ class Page(HTMLParser):
         self.in_head = self.in_schema = self.in_article = self.in_body_copy = False
         self.paragraphs = 0
         self.correction = False
+        self.case_copy = []
+        self.case_depth = 0
 
     def handle_starttag(self, tag, attributes):
         a = dict(attributes)
@@ -80,6 +103,10 @@ class Page(HTMLParser):
         if 'id' in a:
             self.ids.add(a['id'])
         c = (a.get('class') or '').split()
+        if tag == 'div' and ('data-case-copy' in a or self.case_depth):
+            self.case_depth += 1
+        if self.case_depth and tag in CASE_BLOCKS:
+            self.case_copy.append('\n')
         if tag == 'article':
             self.in_article = self.in_body_copy = True
         if tag == 'p' and self.in_article:
@@ -103,6 +130,10 @@ class Page(HTMLParser):
             self.in_footer = False
         if tag == 'p':
             self.in_disclosure = False
+        if self.case_depth and tag in CASE_BLOCKS:
+            self.case_copy.append('\n')
+        if self.case_depth and tag == 'div':
+            self.case_depth -= 1
         if tag == 'head':
             self.in_head = False
         if tag == 'script':
@@ -113,6 +144,8 @@ class Page(HTMLParser):
     def handle_data(self, text):
         if self.in_disclosure:
             self.disclosures[-1] += text
+        if self.case_depth and not self.in_schema:
+            self.case_copy.append(text)
         if self.in_schema:
             self.schemas[-1] += text
         if self.in_body_copy:
@@ -125,7 +158,11 @@ def route(path, root):
 
 
 def main():
-    root = Path(sys.argv[1] if len(sys.argv) > 1 else 'public')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('output_dir', nargs='?', default='public', type=Path)
+    parser.add_argument('--draft-output', type=Path)
+    args = parser.parse_args()
+    root = args.output_dir
     ad_placeholders = bool(re.search(r"(?m)^[ \t]*showAdPlaceholders[ \t]*=[ \t]*true[ \t]*(?:#.*)?$", Path("hugo.toml").read_text()))
     pages = {}
     errors = []
@@ -143,6 +180,19 @@ def main():
         checks += 1
         if not ok:
             errors.append(message)
+
+    def check_cases(case_pages):
+        prior_sentences = {}
+        for path, case in sorted(case_pages.items()):
+            if path == '/scams/example-draft/' or not CASE_ROUTE.fullmatch(path):
+                continue
+            word_count = len(WORD.findall(''.join(case.case_copy)))
+            check(450 <= word_count <= 700, f'{path}: case body must be 450-700 words (found {word_count})')
+            print(f'{path} {word_count} words (case body and FAQ; excludes verdict, glance, identifiers, related, sources)')
+            for sentence in sorted(case_sentences(case.case_copy)):
+                previous = prior_sentences.setdefault(sentence, path)
+                if previous != path:
+                    check(False, f'{previous} and {path}: duplicate case sentence with {len(sentence)} words: {" ".join(sentence)}')
 
     required = REQUIRED | VERIFY_FILES
     check(required <= files.keys(), f'Missing required output: {required - files.keys()}')
@@ -169,12 +219,23 @@ def main():
         check(urlsplit(page.meta.get('og:image', '')).path in files, f'{path}: OG image missing')
         schema = {node['@type']: node for item in page.schemas for node in json.loads(item)['@graph']}
         check({'Organization','BreadcrumbList'} <= schema.keys(), f'{path}: Organization or BreadcrumbList missing')
-        script, in_head = page.scripts[0] if len(page.scripts) == 1 else ({}, False)
-        script_url = script.get('src', '')
-        check(in_head and 'defer' in script and script.get('integrity') and re.fullmatch(r'/js/analytics\.min\.[a-f0-9]+\.js', script_url) and script_url in files, f'{path}: analytics controller must be the only executable head script and must be local')
-        if script_url in files:
-            content = files[script_url].read_text()
-            check(all(phrase in content for phrase in ('https://www.googletagmanager.com/gtag/js?id=', 'allow_google_signals', 'ad_personalization', 'analytics_storage')), f'{path}: analytics controller options missing')
+        for script_name in ('analytics', 'menu'):
+            pattern = rf'/js/{script_name}\.min\.[a-f0-9]+\.js'
+            scripts = [(script, in_head) for script, in_head in page.scripts
+                       if re.fullmatch(pattern, script.get('src', ''))]
+            check(len(scripts) == 1, f'{path}: expected one local {script_name} controller')
+            for script, in_head in scripts:
+                script_file = files.get(script['src'])
+                check(in_head and 'defer' in script and script_file, f'{path}: {script_name} must be deferred from head and local')
+                if script_file:
+                    digest = hashlib.sha256(script_file.read_bytes()).digest()
+                    integrity = 'sha256-' + base64.b64encode(digest).decode('ascii')
+                    check(script.get('integrity') == integrity and script['src'].endswith(digest.hex() + '.js'),
+                          f'{path}: {script_name} fingerprint or integrity mismatch')
+                    if script_name == 'analytics':
+                        content = script_file.read_text()
+                        check(all(phrase in content for phrase in ('https://www.googletagmanager.com/gtag/js?id=', 'allow_google_signals', 'ad_personalization', 'analytics_storage')), f'{path}: analytics controller options missing')
+        check(len(page.scripts) == 2, f'{path}: only analytics and mobile menu controllers may run')
         page_markup = files[path].read_text()
         check('data-analytics-settings=' + MEASUREMENT_ID in page_markup and 'data-analytics-control' in page_markup, f'{path}: consent UI or measurement ID missing')
         check('adsbygoogle.js' not in page_markup and 'www.googletagmanager.com' not in page_markup, f'{path}: tag must not load directly in page markup')
@@ -212,7 +273,11 @@ def main():
                     check(related <= set(page.links), f'{path}: related cashback links missing')
                 else:
                     check(all(link.startswith('https://www.topcashback.com/help/') for link in external), f'{path}: non-official outbound source')
-            print(f'{path} {len(page.body_words)} words (body including subheads, excluding source list)')
+            if not path.startswith('/scams/'):
+                print(f'{path} {len(page.body_words)} words (body including subheads, excluding source list)')
+            else:
+                faq = schema.get('FAQPage', {}).get('mainEntity', [])
+                check(2 <= len(faq) <= 3 and all(q.get('@type') == 'Question' and q.get('name') and q.get('acceptedAnswer', {}).get('text') for q in faq), f'{path}: FAQPage schema missing or invalid')
         else:
             check(not page.ad_slots, f'{path}: ad space outside article')
         for link in page.links:
@@ -230,6 +295,16 @@ def main():
     for path, file in files.items():
         if file.suffix in {'.html','.xml','.txt','.css','.svg'}:
             check(not any(value in file.read_text().lower() for value in LEGACY), f'{path}: legacy site marker')
+    check_cases(pages)
+    if args.draft_output:
+        draft_pages = {}
+        for file in (args.draft_output / 'scams').glob('*/index.html'):
+            case = Page()
+            case.feed(file.read_text())
+            draft_pages[route(file, args.draft_output)] = case
+        check({path for path in pages if CASE_ROUTE.fullmatch(path)} <= draft_pages.keys(), 'Draft build is missing production cases')
+        print('Checking full archive including drafts:')
+        check_cases(draft_pages)
     if errors:
         print('\n'.join(errors), file=sys.stderr)
         raise SystemExit(1)
