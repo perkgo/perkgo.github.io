@@ -190,3 +190,10 @@ h3 { font-size: var(--h3); font-weight: 700; line-height: 1.3; }
 .case-archive-card .case-status-regulator-warning{color:#694016;background:#f8e9d1}
 .case-glance li,.case-related li,.case-sources li{margin-block:var(--s2)}
 .prose td code{overflow-wrap:anywhere}
+
+/* Only platform checks use two-column comparison tables with wrapping cells. */
+.check-article .prose table { display: table; table-layout: fixed; overflow-wrap: anywhere; }
+.check-article .prose th, .check-article .prose td { vertical-align: top; }
+.check-sources { overflow-wrap: anywhere; }
+.check-sources li + li { margin-block-start: var(--s2); }
+.badges .check-badge { background: var(--amber-bg); }

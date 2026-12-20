@@ -36,11 +36,22 @@ REFERRAL_URLS = {
 DISCLOSURE = ('Disclosure: this is our TopCashback referral link. If you join through it, '
               'we may get a referral bonus. Your cashback and price stay the same.')
 REQUIRED = {'/', '/about/', '/contact/', '/privacy/', '/terms/', '/editorial-policy/', '/report/', '/guides/', '/cashback/', '/scams/', '/platform/', '/scam-type/', '/ads.txt', '/robots.txt', '/sitemap.xml', '/404.html'}
-REQUIRED |= set(CASHBACK_EXPANSION) | {'/affiliate-disclosure/'}
+REQUIRED |= set(CASHBACK_EXPANSION) | {'/affiliate-disclosure/', '/checks/'}
 LEGACY = ('sub' + 'rick', 'zrctos' + '278', 'saw' + 'oax')
 WORD = re.compile(r"\b[^\W_]+(?:[’'-][^\W_]+)*\b")
 
 CASE_ROUTE = re.compile(r'/scams/[a-z0-9-]+/')
+CHECK_ROUTE = re.compile(r'/checks/[a-z0-9-]+/')
+CHECK_VERDICTS = {
+    'real-with-caveats': 'Real platform, with caveats',
+    'not-verified': 'Not verified',
+    'avoid': 'Avoid',
+}
+CHECK_OFFICIAL_HOSTS = {
+    '/checks/is-outlier-ai-legit/': {'outlier.ai', 'app.outlier.ai', 'scale.com'},
+    '/checks/is-dataannotation-tech-legit/': {'www.dataannotation.tech', 'app.dataannotation.tech'},
+    '/checks/is-prolific-legit/': {'www.prolific.com', 'prolific.notion.site', 'participant-help.prolific.com', 'researcher-help.prolific.com'},
+}
 SENTENCE_BOUNDARY = re.compile(r"(?<=[.!?])\s+|\n+")
 CASE_BLOCKS = {'p','ul','ol','li','section','h2','h3','h4','blockquote','div'}
 
@@ -72,6 +83,9 @@ class Page(HTMLParser):
         self.correction = False
         self.case_copy = []
         self.case_depth = 0
+        self.check_verdicts, self.check_sources = [], []
+        self.check_verdict_text = None
+        self.check_verdict_depth = 0
 
     def handle_starttag(self, tag, attributes):
         a = dict(attributes)
@@ -103,6 +117,15 @@ class Page(HTMLParser):
         if 'id' in a:
             self.ids.add(a['id'])
         c = (a.get('class') or '').split()
+        if tag == 'div':
+            if self.check_verdict_depth:
+                self.check_verdict_depth += 1
+            elif 'verdict' in c and 'data-check-verdict' in a:
+                self.check_verdicts.append(a['data-check-verdict'])
+                self.check_verdict_text = []
+                self.check_verdict_depth = 1
+        if tag == 'a' and a.get('data-check-source') == 'official':
+            self.check_sources.append(a.get('href', ''))
         if tag == 'div' and ('data-case-copy' in a or self.case_depth):
             self.case_depth += 1
         if self.case_depth and tag in CASE_BLOCKS:
@@ -126,6 +149,8 @@ class Page(HTMLParser):
                 self.in_body_copy = False
 
     def handle_endtag(self, tag):
+        if tag == 'div' and self.check_verdict_depth:
+            self.check_verdict_depth -= 1
         if tag == 'footer':
             self.in_footer = False
         if tag == 'p':
@@ -142,6 +167,8 @@ class Page(HTMLParser):
             self.in_article = self.in_body_copy = False
 
     def handle_data(self, text):
+        if self.check_verdict_depth:
+            self.check_verdict_text.append(text)
         if self.in_disclosure:
             self.disclosures[-1] += text
         if self.case_depth and not self.in_schema:
@@ -278,6 +305,29 @@ def main():
             else:
                 faq = schema.get('FAQPage', {}).get('mainEntity', [])
                 check(2 <= len(faq) <= 3 and all(q.get('@type') == 'Question' and q.get('name') and q.get('acceptedAnswer', {}).get('text') for q in faq), f'{path}: FAQPage schema missing or invalid')
+        elif CHECK_ROUTE.fullmatch(path):
+            verdicts = page.check_verdicts
+            verdict_label = CHECK_VERDICTS.get(verdicts[0], '') if len(verdicts) == 1 else ''
+            check(verdict_label and verdict_label in ''.join(page.check_verdict_text or []),
+                  f'{path}: expected one rendered verdict box with an approved label')
+            official = set()
+            for link in page.check_sources:
+                url = urlsplit(link)
+                if url.scheme == 'https' and url.netloc in CHECK_OFFICIAL_HOSTS.get(path, set()):
+                    official.add((url.netloc.removeprefix('www.'), url.path.rstrip('/')))
+                else:
+                    check(False, f'{path}: official source host is not approved: {link}')
+            check(len(official) >= 2, f'{path}: expected at least two distinct official sources')
+            check(900 <= len(page.body_words) <= 1400, f'{path}: word count outside 900-1400')
+            check(not page.referrals and not page.ad_slots, f'{path}: platform checks must not contain referrals or ad slots')
+            check(page.correction and {'/contact/', '/report/'} <= set(page.links), f'{path}: correction or report link missing')
+            info = schema.get('Article', {})
+            check(page.meta.get('og:type') == 'article' and all(re.fullmatch(r'\d{4}-\d{2}-\d{2}', info.get(key, ''))
+                  for key in ('datePublished', 'dateModified')), f'{path}: article metadata or dates missing')
+            faq = schema.get('FAQPage', {}).get('mainEntity', [])
+            check(3 <= len(faq) <= 4 and all(q.get('@type') == 'Question' and q.get('name') and q.get('acceptedAnswer', {}).get('text')
+                  for q in faq), f'{path}: FAQPage schema missing or invalid')
+            print(f'{path} {len(page.body_words)} words; {len(official)} official sources')
         else:
             check(not page.ad_slots, f'{path}: ad space outside article')
         for link in page.links:

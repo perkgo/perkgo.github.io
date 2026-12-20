@@ -5,6 +5,7 @@
 <ul class="tags">{{ range .Data.Terms.Alphabetical }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} ({{ .Count }})</a></li>{{ else }}<li>No published entries yet.</li>{{ end }}</ul>
 {{ else }}
 {{ $items := .RegularPages.ByWeight }}{{ if eq .Section "scams" }}{{ $items = sort .RegularPages "Params.archive_date" "desc" }}{{ end }}
+{{ if eq .Section "checks" }}{{ $items = sort .RegularPages.ByWeight "Date" "desc" }}{{ end }}
 {{ if $items }}<div class="grid">{{ range $i, $page := $items }}{{ partial "card.html" (dict "page" $page "heading" "h2" "featured" (eq $i 0)) }}{{ end }}</div>{{ else if ne .Section "scams" }}<div class="empty"><p>No entries yet.</p></div>{{ end }}
 {{ end }}
 {{ if eq .Section "scams" }}<nav class="tags" aria-label="Archive filters"><a href="{{ "/platform/" | relURL }}">Platforms</a><a href="{{ "/scam-type/" | relURL }}">Scam types</a></nav>{{ end }}

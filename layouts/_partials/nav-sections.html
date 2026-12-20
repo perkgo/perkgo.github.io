@@ -1,3 +1,3 @@
-{{ range (slice (dict "path" "/scams/" "label" "Scams") (dict "path" "/guides/" "label" "Guides") (dict "path" "/cashback/" "label" "Cashback")) -}}
+{{ range (slice (dict "path" "/scams/" "label" "Scams") (dict "path" "/guides/" "label" "Guides") (dict "path" "/cashback/" "label" "Cashback") (dict "path" "/checks/" "label" "Checks")) -}}
 <a href="{{ .path | relURL }}"{{ if or (eq $.page.RelPermalink .path) (and $.sectionCurrent (eq (printf "/%s/" $.page.Section) .path)) }} aria-current="page"{{ end }}>{{ .label }}</a>
 {{ end -}}

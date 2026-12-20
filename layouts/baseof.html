@@ -6,7 +6,7 @@
   {{ $title := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) }}
   {{ $description := .Description | default site.Params.description }}
   {{ $url := .Permalink | default ("404.html" | absURL) }}
-  {{ $article := and .IsPage (in (slice "guides" "cashback" "scams") .Section) }}
+  {{ $article := and .IsPage (in (slice "guides" "cashback" "scams" "checks") .Section) }}
   <title>{{ $title }}</title>
   <meta name="description" content="{{ $description }}">
   {{ if eq .Kind "404" }}<meta name="robots" content="noindex, follow">{{ end }}
@@ -33,7 +33,7 @@
 <header class="masthead"><div class="wrap mastrow">
   <a class="brand" href="{{ "/" | relURL }}"><img src="{{ "mark.svg" | relURL }}" width="34" height="34" alt="">Perkgo<span>.</span></a>
   <nav class="menu" aria-label="Main navigation">
-    {{ partial "nav-sections.html" (dict "page" . "sectionCurrent" false) }}
+    {{ partial "nav-sections.html" (dict "page" . "sectionCurrent" (eq .Section "checks")) }}
     <a class="nav-report" href="{{ "/report/" | relURL }}"{{ if eq .RelPermalink "/report/" }} aria-current="page"{{ end }}>Report a scam</a>
   </nav>
   <div class="mobile-nav">
