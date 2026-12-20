@@ -1,0 +1,3 @@
+{{ range (slice (dict "path" "/scams/" "label" "Scams") (dict "path" "/guides/" "label" "Guides") (dict "path" "/cashback/" "label" "Cashback")) -}}
+<a href="{{ .path | relURL }}"{{ if eq $.RelPermalink .path }} aria-current="page"{{ end }}>{{ .label }}</a>
+{{ end -}}

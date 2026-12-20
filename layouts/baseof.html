@@ -32,10 +32,16 @@
 <header class="masthead"><div class="wrap mastrow">
   <a class="brand" href="{{ "/" | relURL }}"><img src="{{ "mark.svg" | relURL }}" width="34" height="34" alt="">Perkgo<span>.</span></a>
   <nav class="menu" aria-label="Main navigation">
-    {{ range (slice (dict "path" "/scams/" "label" "Scams") (dict "path" "/guides/" "label" "Guides") (dict "path" "/cashback/" "label" "Cashback") (dict "path" "/report/" "label" "Report a scam")) }}
-    <a href="{{ .path | relURL }}"{{ if eq $.RelPermalink .path }} aria-current="page"{{ end }}{{ if eq .path "/report/" }} class="nav-report"{{ end }}>{{ .label }}</a>
-    {{ end }}
+    {{ partial "nav-sections.html" . }}
+    <a class="nav-report" href="{{ "/report/" | relURL }}"{{ if eq .RelPermalink "/report/" }} aria-current="page"{{ end }}>Report a scam</a>
   </nav>
+  <div class="mobile-nav">
+    <a class="nav-report" href="{{ "/report/" | relURL }}" aria-label="Report a scam"{{ if eq .RelPermalink "/report/" }} aria-current="page"{{ end }}>Report</a>
+    <details class="mobile-menu">
+      <summary><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2 5h16M2 10h16M2 15h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</summary>
+      <nav aria-label="Main navigation">{{ partial "nav-sections.html" . }}</nav>
+    </details>
+  </div>
 </div></header>
 <main id="main">{{ block "main" . }}{{ end }}</main>
 <footer class="footer"><div class="wrap footrow">

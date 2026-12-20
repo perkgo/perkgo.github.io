@@ -1,3 +1,14 @@
 {{ $p := .page }}
 {{ $heading := .heading | default "h3" }}
-<article class="card"><p class="eyebrow">{{ $p.CurrentSection.Title }}</p>{{ if eq $heading "h2" }}<h2><a href="{{ $p.RelPermalink }}">{{ $p.LinkTitle }}</a></h2>{{ else }}<h3><a href="{{ $p.RelPermalink }}">{{ $p.LinkTitle }}</a></h3>{{ end }}<p>{{ $p.Description }}</p><span class="card-arrow" aria-hidden="true">&#8599;</span></article>
+<article class="card {{ if .featured }}card-featured{{ else }}card-compact{{ end }}">
+  {{ if .featured }}<p class="eyebrow">{{ $p.CurrentSection.Title }}</p>{{ end }}
+  {{ if eq $heading "h2" }}<h2><a href="{{ $p.RelPermalink }}">{{ $p.LinkTitle }}</a></h2>{{ else }}<h3><a href="{{ $p.RelPermalink }}">{{ $p.LinkTitle }}</a></h3>{{ end }}
+  {{ if .featured }}<p class="card-summary">{{ $p.Description }}</p>{{ else if not $p.Date.IsZero }}<time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "Jan 2, 2006" }}</time>{{ end }}
+  {{ if eq $p.Section "scams" }}
+    <ul class="badges" aria-label="Case status and platforms">
+      {{ if in (slice "reported" "inactive") $p.Params.status }}<li>{{ $p.Params.status | humanize }}</li>{{ end }}
+      {{ $names := dict "telegram" "Telegram" "whatsapp" "WhatsApp" }}
+      {{ range $p.Params.platform }}<li>{{ index $names (lower .) | default (humanize .) }}</li>{{ end }}
+    </ul>
+  {{ end }}
+</article>

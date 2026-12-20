@@ -7,6 +7,7 @@ timeZone = 'Asia/Singapore'
 
 [params]
   description = 'Check whether an online earning offer is real, spot task scams, and use cashback without getting caught out.'
+  showAdPlaceholders = false
   analyticsMeasurementId = 'G-27GF34BG0E'
 
 [taxonomies]

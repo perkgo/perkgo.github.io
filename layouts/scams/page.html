@@ -11,7 +11,6 @@
 <div class="wrap article-wrap">
   {{ partial "pagehead.html" . }}
   <div class="article-grid"><article class="prose">
-  <div class="verdict"><strong>{{ if .Draft }}Draft example: no entity assessed{{ else if eq .Params.status "inactive" }}Shows signs of a scam{{ else }}Reported as a scam{{ end }}</strong><p>{{ if .Draft }}Unpublished formatting specimen, not a report about an actual account. {{ end }}Last checked: <time datetime="{{ .Params.last_checked }}">{{ .Params.last_checked }}</time>.</p></div>
   <h2>Identifiers</h2>
   {{ with .Params.identifiers }}<div class="table-wrap"><table><thead><tr><th scope="col">Type</th><th scope="col">Value</th></tr></thead><tbody>
   {{ range . }}<tr><td>{{ .type }}</td><td>{{ if eq .type "domain" }}{{ replace .value "." "[.]" }}{{ else }}{{ .value }}{{ end }}</td></tr>{{ end }}
@@ -19,7 +18,7 @@
   {{ if .Params.identifiers }}{{ partial "article-body.html" (dict "page" . "count" 1) }}{{ else }}{{ partial "ad.html" "inline" }}{{ .Content }}{{ end }}
   <h2>Already paid?</h2><p>Stop sending money and use a trusted number or app to contact your payment provider. <a href="{{ "/report/" | relURL }}">Find official reporting routes</a>.</p>
   <h2>Sources</h2>
-  {{ with .Params.sources }}<ul>{{ range . }}<li><a href="{{ .url }}">{{ .name }}</a></li>{{ end }}</ul>{{ else }}<p>No case-specific public sources. Do not publish this draft.</p>{{ end }}
+  {{ with .Params.sources }}<ul class="sources">{{ range . }}<li><a href="{{ .url }}">{{ .name }}</a></li>{{ end }}</ul>{{ else }}<p>No case-specific public sources. Do not publish this draft.</p>{{ end }}
   {{ partial "article-footer.html" . }}
   </article><aside class="rail" aria-hidden="true">{{ partial "ad.html" "rail" }}</aside></div>
 </div>

@@ -10,6 +10,7 @@
   const period = 180 * 24 * 60 * 60 * 1000;
   let choice;
   let loading = false;
+  let openedFromControl = false;
   try {
     const record = JSON.parse(localStorage.getItem(key) || 'null');
     if (record && record.until > Date.now() && ['allow', 'decline'].includes(record.choice)) choice = record.choice;
@@ -23,7 +24,9 @@
     } catch (_) { /* Keep the choice for this page only. */ }
     settings.hidden = true;
     control.setAttribute('aria-expanded', 'false');
-    control.focus();
+    // Return focus to the opener only when the banner was opened from the footer.
+    if (openedFromControl) control.focus({preventScroll: true});
+    openedFromControl = false;
   }
 
   function clearAnalyticsCookies() {
@@ -61,7 +64,8 @@
   control.addEventListener('click', () => {
     settings.hidden = !settings.hidden;
     control.setAttribute('aria-expanded', String(!settings.hidden));
-    if (!settings.hidden) decline.focus();
+    openedFromControl = !settings.hidden;
+    if (openedFromControl) decline.focus({preventScroll: true});
   });
   decline.addEventListener('click', () => {
     const wasAllowed = choice === 'allow';

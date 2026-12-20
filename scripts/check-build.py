@@ -84,6 +84,7 @@ def route(path, root):
 
 def main():
     root = Path(sys.argv[1] if len(sys.argv) > 1 else 'public')
+    ad_placeholders = bool(re.search(r"(?m)^[ \t]*showAdPlaceholders[ \t]*=[ \t]*true[ \t]*(?:#.*)?$", Path("hugo.toml").read_text()))
     pages = {}
     errors = []
     checks = 0
@@ -138,7 +139,12 @@ def main():
         if is_article:
             article = schema.get('Article', {})
             check(all(re.fullmatch(r'\d{4}-\d{2}-\d{2}', article.get(key,'')) for key in ('datePublished','dateModified')), f'{path}: article dates missing')
-            check(len(page.ad_slots) == 3 and 'ad-inline' in page.ad_slots[0][0] and page.ad_slots[0][1] == 2, f'{path}: incorrect ad placeholders')
+            if ad_placeholders:
+                # A case verdict is in the header, not in the article paragraph count.
+                intro_paragraphs = 1 if path.startswith('/scams/') else 2
+                check(len(page.ad_slots) == 3 and 'ad-inline' in page.ad_slots[0][0] and page.ad_slots[0][1] == intro_paragraphs, f'{path}: incorrect ad placeholders')
+            else:
+                check(not page.ad_slots, f'{path}: ad placeholders must be absent while disabled')
             check(page.correction and '/contact/' in page.links, f'{path}: correction link missing')
             if path.startswith('/guides/'):
                 guides += 1
