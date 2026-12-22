@@ -4,7 +4,7 @@
 
   const summary = menu.querySelector('summary');
   // Keep this in step with the desktop navigation breakpoint in site.css.
-  const desktop = window.matchMedia('(min-width: 700px)');
+  const desktop = window.matchMedia('(min-width: 1100px)');
   const close = () => { menu.open = false; };
   const outside = (event) => !event.composedPath().includes(menu);
 

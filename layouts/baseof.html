@@ -38,7 +38,7 @@
   <a class="brand" href="{{ "/" | relURL }}"><img src="{{ "mark.svg" | relURL }}" width="34" height="34" alt="">Perkgo<span>.</span></a>
   <nav class="menu" aria-label="Main navigation">
     {{ partial "nav-sections.html" (dict "page" . "sectionCurrent" (eq .Section "checks")) }}
-    <button type="button" class="nav-help" data-feedback-open aria-haspopup="dialog" aria-controls="feedback-dialog" hidden>Help / Feedback</button>
+    <button type="button" class="nav-help" data-feedback-open aria-haspopup="dialog" aria-controls="feedback-dialog" aria-label="Help / Feedback" hidden>Help</button>
     <a class="nav-report" href="{{ "/report/" | relURL }}"{{ if eq .RelPermalink "/report/" }} aria-current="page"{{ end }}>Report a scam</a>
   </nav>
   <div class="mobile-nav">
