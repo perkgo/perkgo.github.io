@@ -50,8 +50,8 @@ button, summary { font: inherit; cursor: pointer; }
 .mastrow { position: relative; min-height: 63px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); }
 .brand { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; width: max-content; color: var(--ink); font-size: 1.375rem; font-weight: 850; letter-spacing: -.035em; text-decoration: none; }
 .masthead-brand picture { display: block; }
-.masthead-brand img { display: block; width: auto; height: 34px; }
-@media (min-width: 700px) { .masthead-brand img { height: 42px; } }
+.masthead-brand img { display: block; width: auto; height: 44px; }
+@media (min-width: 700px) { .masthead-brand img { height: 54px; } }
 .brand span { color: var(--link); margin-inline-start: calc(-1 * var(--s2)); }
 .menu { display: none; }
 .mobile-nav { display: flex; align-items: center; gap: var(--s2); margin-inline-start: auto; }
@@ -185,7 +185,7 @@ h3 { font-size: var(--h3); font-weight: 700; line-height: 1.3; }
 @media (max-width: 359px) {
   :root { --gutter: var(--s3); }
   .mastrow, .mobile-nav { gap: var(--s1); }
-  .masthead-brand img { height: 30px; }
+  .masthead-brand img { height: clamp(30px, 25vw - 40px, 40px); }
   .mobile-menu summary svg { display: none; }
 }
 @media (max-width: 419px) {
