@@ -27,6 +27,7 @@
   {{ partial "schema.html" (dict "page" . "url" $url "description" $description "article" $article) }}
   {{ with resources.Get "js/analytics.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
   {{ with resources.Get "js/menu.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
+  {{ with resources.Get "js/feedback.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
   {{ if and $article (ne .Section "checks") (partialCached "ad-build-enabled.html" .) }}
     {{ with resources.Get "js/ad-slots.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
   {{ end }}
@@ -37,9 +38,11 @@
   <a class="brand" href="{{ "/" | relURL }}"><img src="{{ "mark.svg" | relURL }}" width="34" height="34" alt="">Perkgo<span>.</span></a>
   <nav class="menu" aria-label="Main navigation">
     {{ partial "nav-sections.html" (dict "page" . "sectionCurrent" (eq .Section "checks")) }}
+    <button type="button" class="nav-help" data-feedback-open aria-haspopup="dialog" aria-controls="feedback-dialog" hidden>Help / Feedback</button>
     <a class="nav-report" href="{{ "/report/" | relURL }}"{{ if eq .RelPermalink "/report/" }} aria-current="page"{{ end }}>Report a scam</a>
   </nav>
   <div class="mobile-nav">
+    <button type="button" class="nav-help" data-feedback-open aria-haspopup="dialog" aria-controls="feedback-dialog" aria-label="Help / Feedback" hidden>Help</button>
     <a class="nav-report" href="{{ "/report/" | relURL }}" aria-label="Report a scam"{{ if eq .RelPermalink "/report/" }} aria-current="page"{{ end }}>Report</a>
     <details class="mobile-menu">
       <summary><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2 5h16M2 10h16M2 15h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</summary>
@@ -57,5 +60,6 @@
 <button type="button" class="analytics-control" data-analytics-control aria-controls="analytics-choice" aria-expanded="false" hidden>Analytics settings</button>
 </div></footer>
 {{ partial "analytics-choice.html" . }}
+{{ partial "feedback.html" . }}
 </body>
 </html>

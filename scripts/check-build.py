@@ -253,7 +253,9 @@ def main():
         schema = {node['@type']: node for item in page.schemas for node in json.loads(item)['@graph']}
         check({'Organization','BreadcrumbList'} <= schema.keys(), f'{path}: Organization or BreadcrumbList missing')
         is_article = path.count('/') == 3 and path.startswith(('/guides/','/cashback/','/scams/'))
-        expected_scripts = ('analytics', 'menu', 'ad-slots') if ad_placeholders and is_article else ('analytics', 'menu')
+        expected_scripts = ('analytics', 'menu', 'feedback')
+        if ad_placeholders and is_article:
+            expected_scripts += ('ad-slots',)
         for script_name in expected_scripts:
             pattern = rf'/js/{script_name}\.min\.[a-f0-9]+\.js'
             scripts = [(script, in_head) for script, in_head in page.scripts
@@ -275,6 +277,8 @@ def main():
         check(len(page.scripts) == len(expected_scripts), f'{path}: unexpected script')
         page_markup = files[path].read_text()
         check('data-analytics-settings=' + MEASUREMENT_ID in page_markup and 'data-analytics-control' in page_markup, f'{path}: consent UI or measurement ID missing')
+        check('feedback-dialog' in page.ids and 'feedback-message' in page.ids and 'feedback-email' in page.ids,
+              f'{path}: feedback form markup missing')
         check('adsbygoogle.js' not in page_markup and 'www.googletagmanager.com' not in page_markup, f'{path}: tag must not load directly in page markup')
         check(page.ad_template_count == (3 if ad_placeholders and is_article else 0), f'{path}: unexpected inert slot templates')
         if is_article:

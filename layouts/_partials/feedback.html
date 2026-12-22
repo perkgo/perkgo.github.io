@@ -1,0 +1,17 @@
+<dialog id="feedback-dialog" class="feedback-dialog" aria-labelledby="feedback-title">
+  <div class="feedback-heading">
+    <h2 id="feedback-title">Help / Feedback</h2>
+    <button type="button" class="feedback-close" data-feedback-close>Close</button>
+  </div>
+  <p class="feedback-intro">Tell us what went wrong or what we could improve on Perkgo.</p>
+  <form class="feedback-form" method="post" data-feedback-form>
+    <label for="feedback-message">Message</label>
+    <textarea id="feedback-message" name="message" rows="4" required maxlength="2000" aria-describedby="feedback-note"></textarea>
+    <label for="feedback-email">Email (optional)</label>
+    <input type="email" id="feedback-email" name="email" maxlength="200" autocomplete="email">
+    <input type="text" class="feedback-trap" name="website" aria-hidden="true" tabindex="-1" autocomplete="off">
+    <small class="feedback-note" id="feedback-note">Your current page address is included. Don't send passwords, payment details or verification codes.</small>
+    <button type="submit" class="feedback-submit" disabled>Send feedback</button>
+    <p class="feedback-status" role="status" aria-live="polite" aria-atomic="true" data-feedback-status></p>
+  </form>
+</dialog>
