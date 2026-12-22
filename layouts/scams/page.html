@@ -29,7 +29,7 @@
   {{ end }}
 {{ end }}
 <div class="wrap article-wrap">
-  {{ partial "pagehead.html" . }}
+  <div class="article-grid">{{ partial "pagehead.html" . }}</div>
   <div class="article-grid"><article class="prose">
   {{ if not $example }}
   <section class="case-glance" aria-labelledby="at-a-glance"><h2 id="at-a-glance">At a glance</h2><ul>{{ range .Params.glance }}<li><strong>{{ .label }}:</strong> {{ .detail }}</li>{{ end }}</ul></section>
