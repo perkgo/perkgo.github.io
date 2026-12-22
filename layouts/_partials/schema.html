@@ -11,7 +11,7 @@
   {{ end }}
   {{ $crumb = $crumb | append (dict "@type" "ListItem" "position" (add 1 (len $crumb)) "name" $p.Title "item" .url) }}
 {{ end }}
-{{ $graph := slice (dict "@type" "Organization" "@id" $org "name" site.Title "url" $home "logo" ("mark.svg" | absURL)) (dict "@type" "BreadcrumbList" "itemListElement" $crumb) }}
+{{ $graph := slice (dict "@type" "Organization" "@id" $org "name" site.Title "url" $home "logo" (printf "%s?v=2" ("favicon-512x512.png" | absURL))) (dict "@type" "BreadcrumbList" "itemListElement" $crumb) }}
 {{ if .article }}
   {{ $graph = $graph | append (dict "@type" "Article" "headline" $p.Title "description" .description "mainEntityOfPage" .url "inLanguage" "en-US" "author" (dict "@id" $org) "publisher" (dict "@id" $org) "datePublished" ($p.Date.Format "2006-01-02") "dateModified" ($p.Lastmod.Format "2006-01-02")) }}
 {{ end }}

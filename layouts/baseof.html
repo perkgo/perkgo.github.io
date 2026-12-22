@@ -22,7 +22,9 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Perkgo: Check online earning offers before you act.">
   <meta name="theme-color" content="#152823">
-  <link rel="icon" href="{{ "mark.svg" | relURL }}" type="image/svg+xml">
+  <link rel="icon" href="{{ "favicon.ico" | relURL }}?v=2" sizes="16x16 32x32 48x48" type="image/x-icon">
+  {{ range slice 16 32 48 }}<link rel="icon" href="{{ printf "favicon-%dx%d.png" . . | relURL }}?v=2" sizes="{{ . }}x{{ . }}" type="image/png">{{ end }}
+  <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}?v=2" sizes="180x180">
   {{ with resources.Get "css/site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
   {{ partial "schema.html" (dict "page" . "url" $url "description" $description "article" $article) }}
   {{ with resources.Get "js/analytics.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
@@ -35,7 +37,12 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead"><div class="wrap mastrow">
-  <a class="brand" href="{{ "/" | relURL }}"><img src="{{ "mark.svg" | relURL }}" width="34" height="34" alt="">Perkgo<span>.</span></a>
+  <a class="brand masthead-brand" href="{{ "/" | relURL }}">
+    <picture>
+      <source srcset="{{ "perkgo-header.webp" | relURL }}?v=2" type="image/webp">
+      <img src="{{ "perkgo-header.png" | relURL }}?v=2" width="320" height="136" alt="PerkGo">
+    </picture>
+  </a>
   <nav class="menu" aria-label="Main navigation">
     {{ partial "nav-sections.html" (dict "page" . "sectionCurrent" (eq .Section "checks")) }}
     <button type="button" class="nav-help" data-feedback-open aria-haspopup="dialog" aria-controls="feedback-dialog" aria-label="Help / Feedback" hidden>Help</button>
