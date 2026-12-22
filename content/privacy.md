@@ -1,6 +1,6 @@
 ---
 title: Privacy
-description: How Perkgo handles optional analytics, Google AdSense verification, and editorial emails.
+description: How Perkgo handles optional analytics, Google AdSense verification, the Help / Feedback form, and editorial emails.
 ---
 
 ## Optional Google Analytics
@@ -15,6 +15,14 @@ Perkgo lists Google AdSense in its ads.txt file for site verification. It does n
 
 ## Information you send us
 
+### Editorial email
+
 If you email the editorial contact, we may use your message to handle the tip or correction. Don't send account passwords, card details, identification documents, bank records, verification codes, or wallet credentials. Our [reporting directory](/report/) links to official services that handle individual fraud reports. Their own privacy notices apply when you use their sites.
+
+### Help / Feedback form
+
+The form sends your message, the site's address and page path (without query parameters or fragments), the page language, and your email address if you choose to include it. Don't include passwords, payment details, or verification codes.
+
+Google Apps Script processes submissions, stores them in a Google Sheet managed by Perkgo, and emails a notification to the site administrator. We use submissions only to handle feedback. We do not sell them to third parties or use them for advertising. To request deletion, use the editorial email listed on our [Contact page](/contact/). See [Google's Privacy Policy](https://policies.google.com/privacy).
 
 If you have a privacy question about Perkgo, see [Contact](/contact/).

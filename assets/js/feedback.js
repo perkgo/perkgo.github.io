@@ -2,7 +2,7 @@
   'use strict';
 
   // Set to the reviewed Google Apps Script /exec URL when it is available.
-  const FEEDBACK_ENDPOINT = '';
+  const FEEDBACK_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyBM_zaEyf9raOdTHmFBx_cjL6PHvj75z-HKddUursdlXIM5qHCnnernb92MiwUD6ZS/exec';
   const dialog = document.querySelector('#feedback-dialog');
   if (!dialog || typeof dialog.showModal !== 'function') return;
   const form = dialog.querySelector('[data-feedback-form]');
@@ -52,7 +52,7 @@
         headers: {'Content-Type': 'text/plain;charset=utf-8'},
         body: JSON.stringify({
           message: message.value,
-          page: location.href,
+          page: location.origin + location.pathname,
           locale: document.documentElement.lang || 'en',
           tool: '',
           email: email.value,
