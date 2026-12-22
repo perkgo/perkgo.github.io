@@ -1,5 +1,6 @@
 ---
 title: 'Scam recovery scams: why "we can get your money back" is a second scam'
+seo_title: "Scam Recovery Scams: Spot a Fake Refund Offer"
 description: Spot fake refund and recovery offers, verify a contact independently, and protect yourself from a second loss.
 date: 2026-12-20
 lastmod: 2026-12-20

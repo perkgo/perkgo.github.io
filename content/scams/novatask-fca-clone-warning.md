@@ -65,6 +65,7 @@ faq:
 - question: Did the FCA publish a loss figure?
   answer: The FCA notice identifies the clone's contacts and regulatory status. It does not state a victim-loss amount.
 related_guide: online-earning-offer-checklist
+related_guide_context: "Find the real firm and contact it independently rather than trusting a copied registration number."
 related_cases:
 - codify-media-hub-impersonation
 - great-ape-digital-impersonation
@@ -102,4 +103,4 @@ The FCA identifies the unauthorised clone and distinguishes it from the genuine 
 
 ## If you were contacted or paid
 
-Use the FCA Firm Checker through the regulator's site rather than a link from the message. Tell your bank or payment provider immediately if money moved. In England, Wales or Northern Ireland, contact [Report Fraud](https://www.reportfraud.police.uk/) and [send the clone details to the FCA](https://www.fca.org.uk/consumers/report-scam). The FCA warns about recovery firms that impersonate legitimate businesses. Read [the reporting directory](/report/) and [the recovery-scam guide](/guides/scam-recovery-scams/).
+Use the FCA Firm Checker through the regulator's site rather than a link from the message. Tell your bank or payment provider immediately if money moved. In England, Wales or Northern Ireland, contact [Report Fraud](https://www.reportfraud.police.uk/) and [send the clone details to the FCA](https://www.fca.org.uk/consumers/report-scam). The FCA warns about recovery firms that impersonate legitimate businesses.

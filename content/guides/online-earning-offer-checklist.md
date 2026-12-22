@@ -1,5 +1,6 @@
 ---
 title: 'Is it legit? A 10-point checklist for online money-making offers'
+seo_title: "Is It Legit? 10 Checks for Online Earning Offers"
 description: Ten checks for evaluating a side hustle, rewards program, or online job before you give it money or personal information.
 date: 2026-12-20
 lastmod: 2026-12-20
@@ -25,6 +26,8 @@ Try to describe what you would deliver, to whom, and why that person would pay y
 ## 4. Follow the direction of the money
 
 Write down who pays whom at every stage. If an alleged employer needs you to send money to unlock work or earnings, that is a reason to stop. An ordinary cashback offer generally involves a purchase from a retailer with published eligibility rules. That's different from paying the contact to retrieve a balance. If you can't identify who receives a payment and what you get for it, don't make it. Don't send a test transfer to establish trust.
+
+For examples of checking the retailer, renewal terms and cashback route before paying, see the [Asda Mobile UK eSIM](/cashback/topcashback-asda-mobile-uk-esim/) and [Lebara UK SIM-only](/cashback/topcashback-lebara-uk-sim/) walkthroughs.
 
 ## 5. Find the written payout terms
 

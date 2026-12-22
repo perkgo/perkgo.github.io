@@ -1,5 +1,6 @@
 ---
 title: 'Hertfordshire app optimisation: Reported fake job offer'
+seo_title: "Hertfordshire App Optimisation Job: Police Warning"
 description: Police accounts say seven people in Hertfordshire reported losing more than £200,000 after being drawn into supposed app-based work.
 date: 2026-12-20
 lastmod: 2026-12-20
@@ -47,6 +48,7 @@ faq:
 - question: Do the two £70,000 losses sit outside the group total?
   answer: No. The statement says seven residents reported more than £200,000 in total, including the two people who reported £70,000 each.
 related_guide: online-earning-offer-checklist
+related_guide_context: "Check who is offering the app work and who is supposed to pay whom."
 related_cases:
 - albertai-product-review-job
 - codify-media-hub-impersonation
@@ -85,4 +87,4 @@ The council site carries the police account, and the BBC separately quotes the f
 
 ## If you were contacted or paid
 
-In Hertfordshire, call your bank using a trusted number and file with [Report Fraud](https://www.reportfraud.police.uk/). Keep the texts and a record of any matching payment; an account nickname or app label is useful evidence even if it is not a verifiable company name. If someone says they can restore your app balance in exchange for a transfer, treat it as a fresh approach. Read [reporting help](/report/) and [how to recognise a recovery scam](/guides/scam-recovery-scams/).
+In Hertfordshire, call your bank using a trusted number and file with [Report Fraud](https://www.reportfraud.police.uk/). Keep the texts and a record of any matching payment; an account nickname or app label is useful evidence even if it is not a verifiable company name. If someone says they can restore your app balance in exchange for a transfer, treat it as a fresh approach.

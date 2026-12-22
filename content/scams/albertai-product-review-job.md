@@ -1,5 +1,6 @@
 ---
 title: 'AlbertAI review job: Allegations in a federal court case'
+seo_title: "AlbertAI Review Job: Federal Court Allegations"
 description: A federal civil complaint alleges that an apparent product-review job led to a US$372,000 loss. A preliminary order did not resolve the case.
 date: 2026-12-20
 lastmod: 2026-12-20
@@ -52,6 +53,7 @@ faq:
 - question: Was the website connected with the real Albert AI?
   answer: The complaint says the real Albert AI told the plaintiff that albertai[.]click was not associated with it.
 related_guide: online-earning-offer-checklist
+related_guide_context: "Check whether a review job still matches the original offer when the recruiter changes the terms."
 related_cases:
 - new-york-product-review-job-scam
 - codify-media-hub-impersonation
@@ -90,4 +92,4 @@ A complaint sets out what the plaintiff alleges. On 10 July 2025, the court gran
 
 ## If you were contacted or paid
 
-Save both the initial application and the messages that changed the job. Tell the bank or exchange promptly which transactions you authorised under the apparent offer. In the US, contact [FTC ReportFraud](https://reportfraud.ftc.gov/) and [FBI IC3](https://www.ic3.gov/). Ignore private offers to release funds supposedly held by a court. See [where to report](/report/) and [warnings about recovery fraud](/guides/scam-recovery-scams/).
+Save both the initial application and the messages that changed the job. Tell the bank or exchange promptly which transactions you authorised under the apparent offer. In the US, contact [FTC ReportFraud](https://reportfraud.ftc.gov/) and [FBI IC3](https://www.ic3.gov/). Ignore private offers to release funds supposedly held by a court.

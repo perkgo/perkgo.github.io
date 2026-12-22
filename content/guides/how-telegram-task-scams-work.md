@@ -40,6 +40,8 @@ A displayed withdrawal request or a screenshot showing a pending payout is not p
 
 Use the records from your own bank, wallet, or payment service to tell what actually happened. List the transfers that left your account separately from the sum the site claimed you earned. Keeping those separate makes it easier to explain the incident to your provider or an official reporting agency. If you have more than one transfer receipt, save each receipt and identify which transfer it belongs to.
 
+For contrast, the TopCashback US guides on [missing cashback claims](/cashback/topcashback-missing-cashback-claim/) and [payout methods and timing](/cashback/topcashback-payout-methods-times/) show two separate processes for a purchase reward: a claim you can follow through official support and a payout you can check against your own records.
+
 ## A short checklist for the moment something feels wrong
 
 - Did you get an unsolicited offer from someone whose role you can't confirm outside the chat?

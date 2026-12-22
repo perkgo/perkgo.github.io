@@ -1,5 +1,6 @@
 ---
 title: "Is Prolific legit? Who runs it, how study payments work, and what to check"
+seo_title: "Is Prolific Legit? Study Payments and Safety"
 description: "Prolific is a real research platform. Learn what the waitlist, approval, and PayPal cash-out actually mean and how to spot suspicious studies or messages."
 date: 2026-12-20
 lastmod: 2026-12-20
@@ -171,6 +172,8 @@ The normal withdrawal threshold is a combined **£6 or US$6**, with approved GBP
 5. Don't rely on a promised bonus to justify a fee or an unrelated request for personal data.
 6. Check whether a reward is pending, approved or rejected before treating it as a failed PayPal withdrawal.
 
+Use the [online offer checklist](/guides/online-earning-offer-checklist/) to verify who is contacting you and check whether the payment and personal-information requests fit the offer.
+
 ## If you were contacted or paid
 
-For a genuine payment dispute, save the study ID and submission and withdrawal status and use participant support. For a suspicious in-platform study, use its report button. For an off-platform payment to an impersonator, save messages and receipts, stop paying and contact your bank or payment service. Use [where to report a scam](/report/) for your country. The [ShareGain fake Amazon job case](/scams/sharegain-fake-amazon-job/) is an unrelated example of impersonation, and the [scam recovery guide](/guides/scam-recovery-scams/) explains why you should refuse an upfront recovery fee.
+For a genuine payment dispute, save the study ID and submission and withdrawal status and use participant support. For a suspicious in-platform study, use its report button. For an off-platform payment to an impersonator, save messages and receipts, stop paying and contact your bank or payment service. Use [where to report a scam](/report/) for your country. The [ShareGain fake Amazon job case](/scams/sharegain-fake-amazon-job/) is an unrelated example of impersonation. Refuse any upfront recovery fee.

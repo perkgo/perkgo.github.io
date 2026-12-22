@@ -20,6 +20,8 @@ GA4 measurement ID `G-27GF34BG0E` uses opt-in worldwide. The tag does not load o
 
 ## Editorial checks
 
+See the [SEO playbook](docs/SEO-PLAYBOOK.md) for topic selection, internal links, and search metadata.
+
 - Keep slugs lowercase and hyphenated; do not rename published URLs.
 - Put scam case files in `content/scams/`. Copy the draft specimen; replace its dates with verified case dates. `platform` and `scam_type` are lists. Set `draft: false` only when both checks pass: (1) at least one publicly verifiable official record (police, regulator, attorney general, court filing, or an FCA or IOSCO warning), or at least two independent sources reporting on the case firsthand; and (2) at least three specific facts directly verifiable in those sources, such as names, domains, amounts, dates, steps, or platforms. Reprints and mirrors do not count separately. A company’s own fraud warning and a security company’s original research can count as independent sources. Otherwise leave `draft: true`. Never link to a scam destination.
 - Put platform checks in `content/checks/`. Use `last_checked`, `lastmod`, `verdict`, `verdict_reason`, `faq`, and a `sources` list with an ID, publisher, title, date, URL, source kind and the facts supported. `official` is reserved for the platform operator's own verified pages; classify court/registry records, original reporting and review profiles separately. Add verified operator source hosts for each new route to `CHECK_OFFICIAL_HOSTS` in `scripts/check-build.py`. Public checks require a rendered verdict, at least two distinct operator sources, and no ads or referral links. Keep unresolved checks as drafts.

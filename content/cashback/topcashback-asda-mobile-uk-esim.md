@@ -1,5 +1,6 @@
 ---
 title: 'Asda Mobile UK eSIM: A one-month backup without a long contract'
+seo_title: "Asda Mobile UK eSIM Cashback Guide"
 description: Check Asda Mobile’s 3 GB pay-as-you-go price, compare the direct and Confused.com cashback routes, and manage renewal and inactivity.
 date: 2026-12-20
 lastmod: 2026-12-20
@@ -37,6 +38,8 @@ If you want the number to stay useful after the bundle ends, don't rely on incom
 ## Step 4: Track the order, not just the amount
 
 Look in Earnings for the transaction. **Tracked** means it appeared; pending or **In Progress** means the retailer is still processing it. The reward is only ready to withdraw at **Available**, sometimes called payable. The Confused.com terms say that progress begins after a 90-day validation process, not that the reward will pay out then. Its terms also say to submit a missing claim within 100 days of purchase. If the order never appears, use the UK claims page and don't wait for the validation period to end. Save your order details, selected route and the offer terms as they appeared at purchase.
+
+If a similar offer comes from an unfamiliar sender, use the [online offer checklist](/guides/online-earning-offer-checklist/) to check the seller and terms independently.
 
 ## Official sources
 

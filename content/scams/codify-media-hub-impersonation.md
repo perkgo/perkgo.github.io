@@ -1,5 +1,6 @@
 ---
 title: 'Codify Media Hub: Reported marketing-job impersonation'
+seo_title: "Codify Media Hub: Reported Fake Marketing Job"
 description: ABC News reported a fake marketing role, and the real company warned about recruitment messages using its name.
 date: 2026-12-20
 lastmod: 2026-12-20
@@ -55,6 +56,7 @@ faq:
 - question: What was the A$18,000 amount?
   answer: ABC described it as a deposit demand for the next task that the job seeker could not meet, not as the reported total loss.
 related_guide: online-earning-offer-checklist
+related_guide_context: "Verify a recruiter through the company’s genuine channels before accepting marketing tasks."
 related_cases:
 - great-ape-digital-impersonation
 - sellfy-software-task-scam-australia
@@ -92,4 +94,4 @@ ABC's interview and message review establish what the job seeker was told and wh
 
 ## If you were contacted or paid
 
-In Australia, notify your bank and the cryptocurrency exchange you used, and report the offer to [Scamwatch](https://www.scamwatch.gov.au/report-a-scam). Keep the text, WhatsApp messages and proof of payment, especially the messages attaching a payment to an "interbrand" task. Do not trust an offer to make the support portal release the balance for a charge. See [reporting contacts](/report/) and [ways to spot recovery scams](/guides/scam-recovery-scams/).
+In Australia, notify your bank and the cryptocurrency exchange you used, and report the offer to [Scamwatch](https://www.scamwatch.gov.au/report-a-scam). Keep the text, WhatsApp messages and proof of payment, especially the messages attaching a payment to an "interbrand" task. Do not trust an offer to make the support portal release the balance for a charge.

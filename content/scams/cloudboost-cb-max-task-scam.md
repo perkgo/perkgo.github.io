@@ -63,6 +63,7 @@ faq:
 - question: Did anyone get money out?
   answer: A participant told KRIS 6 that she initially withdrew US$510. That early payment is distinct from later withdrawals the participant said were blocked.
 related_guide: paid-to-like-videos-scam
+related_guide_context: "See why a pay-to-like offer or an initial payout does not make a later deposit request safe."
 related_cases:
 - shopee-assistant-job-scam-singapore
 - sellfy-software-task-scam-australia
@@ -102,4 +103,4 @@ ABC7 and KRIS 6 interviewed different participants. Their accounts support the p
 
 ## If you were contacted or paid
 
-Protect any funds you still control rather than paying for a tier change. Save the old and new platform names alongside receipts before blocking the sender. US readers can report to [FTC ReportFraud](https://reportfraud.ftc.gov/) and [FBI IC3](https://www.ic3.gov/). Be wary of anyone who says they can migrate a balance for a fee. See [where to report](/report/) and [how recovery scams work](/guides/scam-recovery-scams/).
+Protect any funds you still control rather than paying for a tier change. Save the old and new platform names alongside receipts before blocking the sender. US readers can report to [FTC ReportFraud](https://reportfraud.ftc.gov/) and [FBI IC3](https://www.ic3.gov/). Be wary of anyone who says they can migrate a balance for a fee.

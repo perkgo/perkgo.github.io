@@ -1,5 +1,6 @@
 ---
 title: 'Fake Shopee Assistant job: Singapore police advisory'
+seo_title: "Fake Shopee Assistant Job: Singapore Advisory"
 description: Singapore Police and Shopee reported at least 46 victims and at least S$753,000 in losses in their May 2023 joint advisory.
 date: 2026-12-20
 lastmod: 2026-12-20
@@ -64,6 +65,7 @@ faq:
 - question: How large were the losses in the advisory?
   answer: As of 22 May 2023, the joint Singapore Police and Shopee advisory said at least 46 people had lost at least S$753,000 since March.
 related_guide: paid-to-like-videos-scam
+related_guide_context: "Spot the same pay-to-do-tasks pattern in likes, clicks and other simple online jobs."
 related_cases:
 - cloudboost-cb-max-task-scam
 - sharegain-fake-amazon-job
@@ -103,4 +105,4 @@ The May 2023 advisory reported at least 46 victims and at least S$753,000 in los
 
 ## If you were contacted or paid
 
-Tell your bank which account received the payment, and report the contact to the messaging app and to Shopee through its own support. In Singapore, use [ScamShield](https://www.scamshield.gov.sg/) to check suspicious messages and [lodge a police report](https://www.police.gov.sg/e-services/lodge-police-report) if money was lost. Someone posing as a mentor can also pose as a recovery agent. Use [the reporting directory](/report/) and [the recovery-scam guide](/guides/scam-recovery-scams/) rather than a link from the sender.
+Tell your bank which account received the payment, and report the contact to the messaging app and to Shopee through its own support. In Singapore, use [ScamShield](https://www.scamshield.gov.sg/) to check suspicious messages and [lodge a police report](https://www.police.gov.sg/e-services/lodge-police-report) if money was lost. Someone posing as a mentor can also pose as a recovery agent.

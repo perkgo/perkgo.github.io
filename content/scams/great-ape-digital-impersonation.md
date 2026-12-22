@@ -1,5 +1,6 @@
 ---
 title: 'Great Ape Digital impersonation: Reported fake ad job'
+seo_title: "Great Ape Digital: Reported Fake Advertising Job"
 description: A local news investigation reviewed messages offering remote advertising work under an impersonated company name.
 date: 2026-12-20
 lastmod: 2026-12-20
@@ -53,6 +54,7 @@ faq:
 - question: What does the BBB account corroborate?
   answer: It documents a separate reported impersonation using a similar name and a different domain, with fees and a locked account. It does not corroborate the Maryland loss amount.
 related_guide: online-earning-offer-checklist
+related_guide_context: "Check if a remote advertising recruiter really represents the agency they name."
 related_cases:
 - codify-media-hub-impersonation
 - sellfy-software-task-scam-australia
@@ -91,4 +93,4 @@ WMAR reviewed the Maryland messages and reported that the site used there was no
 
 ## If you were contacted or paid
 
-Save the messages showing the changing fee and tell the cost to your bank and the service that handled your Bitcoin purchase. In the US, send the evidence to [FTC ReportFraud](https://reportfraud.ftc.gov/) and [FBI IC3](https://www.ic3.gov/). Do not pay someone who promises to undo the freeze from the same chat. Start with [reporting contacts](/report/) and the [recovery-scam guide](/guides/scam-recovery-scams/).
+Save the messages showing the changing fee and tell the cost to your bank and the service that handled your Bitcoin purchase. In the US, send the evidence to [FTC ReportFraud](https://reportfraud.ftc.gov/) and [FBI IC3](https://www.ic3.gov/). Do not pay someone who promises to undo the freeze from the same chat.

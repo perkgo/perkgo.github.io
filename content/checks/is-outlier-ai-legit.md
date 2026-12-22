@@ -1,6 +1,7 @@
 ---
 title: "Is Outlier AI legit? Who runs it, how pay works, and fake Outlier recruiters"
-description: "Outlier is a real Scale AI platform and some contributors report being paid. Check how its pay works, what workers dispute, and whether a recruiter is genuine."
+seo_title: "Is Outlier AI Legit? Pay and Fake Recruiters"
+description: "Outlier is a real Scale AI platform. See what contributors report about pay, what they dispute, and how to check if a recruiter is genuine."
 date: 2026-12-20
 lastmod: 2026-12-20
 last_checked: '2026-12-20'
@@ -175,8 +176,10 @@ On December 20, 2026, the [BBB profile](#source-bbb) showed an F rating, citing 
 5. Keep your password and verification codes private. Submit identity documents only through a flow you began from the official dashboard.
 6. Save a copy of the project's stated rate and payment terms. Check whether those terms cover onboarding and what happens if work runs over the allotted time.
 
+If an unsolicited offer turns into work in a chat group or a request for a deposit, see [how Telegram task scams work](/guides/how-telegram-task-scams-work/) before acting on it.
+
 ## If you were contacted or paid
 
 If you're owed money for work on Outlier, save the task IDs, stated rate, timestamps, payment ledger and support ticket numbers. Send those to dashboard support, without posting confidential task materials publicly. If you sent money to someone posing as a recruiter, stop paying, save the messages and receipts, and contact your bank or payment provider promptly. If you shared a password, change it from the real site and protect other accounts that used it.
 
-Use [where to report a scam](/report/) for your country. For examples of job impersonation, see the [ShareGain fake Amazon job case](/scams/sharegain-fake-amazon-job/) and the [Hertfordshire app optimisation case](/scams/hertfordshire-app-optimisation-job-scam/). Neither case concerns Outlier. Avoid anyone who promises to get your money back for an upfront fee; see [scam recovery scams](/guides/scam-recovery-scams/).
+Use [where to report a scam](/report/) for your country. For examples of job impersonation, see the [ShareGain fake Amazon job case](/scams/sharegain-fake-amazon-job/) and the [Hertfordshire app optimisation case](/scams/hertfordshire-app-optimisation-job-scam/). Neither case concerns Outlier. Avoid anyone who promises to get your money back for an upfront fee.

@@ -49,6 +49,7 @@ faq:
 - question: Did the bank recover the A$240,000?
   answer: The bank told news.com.au that it had tried and had not recovered the funds at the time of that report.
 related_guide: online-earning-offer-checklist
+related_guide_context: "Check the recruiter and the payment terms before starting supposed software tasks."
 related_cases:
 - codify-media-hub-impersonation
 - great-ape-digital-impersonation
@@ -87,4 +88,4 @@ The A$240,000 is the loss reported by the family in April 2023. It includes mone
 
 ## If you were contacted or paid
 
-Tell your Australian bank and any exchange used as soon as possible, and send a report to [Scamwatch](https://www.scamwatch.gov.au/report-a-scam). Preserve the WhatsApp demand and the transfer references, including evidence from anyone who lent money. Be suspicious of someone offering to restore an account reputation score or trace crypto for an upfront fee. Use [these reporting routes](/report/) and [the guide to recovery fraud](/guides/scam-recovery-scams/).
+Tell your Australian bank and any exchange used as soon as possible, and send a report to [Scamwatch](https://www.scamwatch.gov.au/report-a-scam). Preserve the WhatsApp demand and the transfer references, including evidence from anyone who lent money. Be suspicious of someone offering to restore an account reputation score or trace crypto for an upfront fee.

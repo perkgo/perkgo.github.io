@@ -3,8 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  {{ $title := cond .IsHome (printf "Task Scams, Platform Checks & Cashback Guides | %s" site.Title) (printf "%s | %s" .Title site.Title) }}
+  {{ $pageTitle := .Params.seo_title | default .Title }}
+  {{ $title := cond .IsHome (printf "Task Scams, Platform Checks & Cashback Guides | %s" site.Title) (printf "%s | %s" $pageTitle site.Title) }}
   {{ $description := .Description | default site.Params.description }}
+  {{ if and (eq .Kind "term") (not .Description) }}
+    {{ if eq .Parent.RelPermalink ("/platform/" | relURL) }}
+      {{ $description = printf "Browse scam reports involving %s, with warning signs and steps to take if you were targeted." .Title }}
+    {{ else }}
+      {{ $description = printf "Read Perkgo's %s case reports to spot recurring warning signs and find the right reporting route." (replace (lower .Title) "-" " ") }}
+    {{ end }}
+  {{ end }}
   {{ $url := .Permalink | default ("404.html" | absURL) }}
   {{ $article := and .IsPage (in (slice "guides" "cashback" "scams" "checks") .Section) }}
   <title>{{ $title }}</title>
@@ -64,7 +72,8 @@
 <a href="{{ "/about/" | relURL }}">About</a><a href="{{ "/contact/" | relURL }}">Contact</a><a href="{{ "/privacy/" | relURL }}">Privacy</a><a href="{{ "/terms/" | relURL }}">Terms</a><a href="{{ "/editorial-policy/" | relURL }}">Editorial policy</a>
 <a href="{{ "/affiliate-disclosure/" | relURL }}">Affiliate disclosure</a>
 </nav>
-<button type="button" class="analytics-control" data-analytics-control aria-controls="analytics-choice" aria-expanded="false" hidden>Analytics settings</button>
+<div><button type="button" class="analytics-control" data-analytics-control aria-controls="analytics-choice" aria-expanded="false" hidden>Analytics settings</button>
+<p class="sr-only" data-analytics-status role="status"></p></div>
 </div></footer>
 {{ partial "analytics-choice.html" . }}
 {{ partial "feedback.html" . }}

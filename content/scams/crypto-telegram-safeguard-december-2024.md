@@ -1,5 +1,6 @@
 ---
 title: 'Fake Safeguard verification: December 2024 bot report'
+seo_title: "Fake Safeguard: December 2024 Telegram Bot Report"
 description: A security researcher linked an impersonated Telegram verification bot to software that could compromise crypto wallets.
 date: 2026-12-20
 lastmod: 2026-12-20
@@ -46,6 +47,7 @@ faq:
 - question: Was there a membership fee?
   answer: The reports describe a fake verification step and risk to devices and wallets. They do not establish a standard membership fee.
 related_guide: how-to-report-a-telegram-scam
+related_guide_context: "Report a fake verification invite without reopening the bot or following its prompts."
 related_cases:
 - crypto-telegram-safeguard-january-2025
 - crypto-fake-defi-support-channels
@@ -84,4 +86,4 @@ Cointelegraph interviewed Scam Sniffer and reports the December bot name and beh
 
 ## If you were contacted or paid
 
-Report the invitation on the platform where it was sent. If you suspect that your device or wallet was affected, stop interacting with the group and use a clean device to get help from your wallet provider or exchange through official support. Report theft to local police or the fraud service where you live. Ignore offers to restore wallet access for an advance fee. See [reporting options](/report/) and [how to recognise a recovery fraud approach](/guides/scam-recovery-scams/).
+Report the invitation on the platform where it was sent. If you suspect that your device or wallet was affected, stop interacting with the group and use a clean device to get help from your wallet provider or exchange through official support. Report theft to local police or the fraud service where you live. Ignore offers to restore wallet access for an advance fee.

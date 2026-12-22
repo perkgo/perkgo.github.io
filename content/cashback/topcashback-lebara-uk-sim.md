@@ -1,5 +1,6 @@
 ---
 title: 'Lebara UK SIM-only cashback: Pick one comparison route'
+seo_title: "Lebara UK SIM-Only Cashback: Compare Routes"
 description: Compare Uswitch and Confused.com before taking out a low-data Lebara SIM-only plan, with separate checks for eSIM and renewal.
 date: 2026-12-20
 lastmod: 2026-12-20
@@ -39,6 +40,8 @@ For a 30-day rolling plan, open the MyLebara website or app, select the correct 
 ## Step 4: Follow the cashback in Earnings
 
 Once it is **tracked**, the order shows in Earnings. **In Progress** covers transactions that older screens called pending or confirmed; neither means you can withdraw. **Available** is the current label for cashback ready to pay out, sometimes called payable. Both comparison offers say cashback starts to progress after a 90-day validation period, not that it pays out on day 90. If the order doesn't track, both require a Missing Cashback Claim within 100 days of purchase. Don't wait 90 days to investigate an order that never appeared. Keep the provider confirmation and record which comparison route you actually used.
+
+For an unfamiliar comparison site or cashback offer, use the [online offer checklist](/guides/online-earning-offer-checklist/) to verify who is selling the plan and which terms apply.
 
 ## Official sources
 

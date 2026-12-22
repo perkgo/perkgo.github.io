@@ -1,5 +1,6 @@
 ---
 title: 'Lyca Mobile US: Check the cashback before buying a backup line'
+seo_title: "Lyca Mobile US Prepaid Cashback Guide"
 description: Compare Lyca Mobile’s 18 GB prepaid price with the TopCashback US offer and its cap, then check activation and auto-renewal.
 date: 2026-12-20
 lastmod: 2026-12-20
@@ -37,6 +38,8 @@ In My LycaMobile, go to **Manage Payment**, expand **Auto-Renewal** and turn off
 ## Step 4: Track the purchase and save the paperwork
 
 Open Earnings in the US account. **Tracked** means an entry exists. Pending or **In Progress** means it is still under review; even an approved purchase may not yet be available to withdraw. **Available** is the payout-ready stage often called payable. The merchant page gives up to seven days as a tracking guide and says to submit a Missing Cash Back Claim within 100 days of ordering if it doesn't track. Save the order number, date, amount and offer terms so you don't have to reconstruct them later. The US offer does not state a 90-day validation period.
+
+A retailer purchase with stated reward terms is different from paying a contact to get wages. See the [paid-to-like scam guide](/guides/paid-to-like-videos-scam/) if a supposed cashback or job offer asks for a transfer instead.
 
 ## Official sources
 

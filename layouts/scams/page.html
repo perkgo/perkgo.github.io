@@ -42,8 +42,7 @@
   {{ with .Params.faq }}<section aria-labelledby="faq"><h2 id="faq">FAQ</h2>{{ range . }}<h3>{{ .question }}</h3><p>{{ .answer }}</p>{{ end }}</section>{{ end }}
   </div>
   {{ if not $example }}
-  <h2 id="related">Related</h2><ul class="case-related">
-  {{ with site.GetPage (printf "/guides/%s" .Params.related_guide) }}<li>Guide: <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ else }}{{ errorf "Missing related guide: %s" $case.File.Path }}{{ end }}
+  <h2 id="related">Related reports</h2><ul class="case-related">
   {{ range .Params.related_cases }}
     {{ with site.GetPage (printf "/scams/%s" .) }}
       {{ $same := intersect ($case.Params.scam_type | default slice) (.Params.scam_type | default slice) }}
@@ -54,6 +53,19 @@
   {{ end }}
   <h2 id="sources">Sources</h2>
   {{ with .Params.sources }}<ul class="sources case-sources">{{ range . }}<li><a href="{{ .url }}">{{ .name }}</a> ({{ .date_label }}). {{ .supports }}</li>{{ end }}</ul>{{ else }}<p>No case-specific public sources. Do not publish this draft.</p>{{ end }}
+  {{ if not $example }}
+  <section aria-labelledby="next-steps" data-case-next-steps>
+    <h2 id="next-steps">What to read next</h2>
+    <ul>
+      {{ with site.GetPage (printf "/guides/%s" .Params.related_guide) }}
+        {{ if not $case.Params.related_guide_context }}{{ errorf "Missing related guide context: %s" $case.File.Path }}{{ end }}
+        <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>: {{ $case.Params.related_guide_context }}</li>
+      {{ else }}{{ errorf "Missing related guide: %s" $case.File.Path }}{{ end }}
+      <li><a href="{{ "/report/" | relURL }}">Where to report a scam</a>: Find the official route for your country and what to do if you already paid.</li>
+      <li><a href="{{ "/guides/scam-recovery-scams/" | relURL }}">How to spot a recovery scam</a>: Check any offer to get your money or access back before you respond.</li>
+    </ul>
+  </section>
+  {{ end }}
   {{ partial "article-footer.html" . }}
   </article><aside class="rail" aria-hidden="true">{{ partial "ad.html" "rail" }}</aside></div>
 </div>

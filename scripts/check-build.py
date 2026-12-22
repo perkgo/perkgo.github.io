@@ -72,6 +72,8 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.meta, self.links, self.ids, self.schemas = {}, [], set(), []
+        self.titles, self.descriptions = [], []
+        self.in_title = self.is_redirect = False
         self.scripts, self.ad_slots, self.body_words, self.headers = [], [], [], []
         self.ad_template_count = 0
         self.in_ad_template = False
@@ -94,8 +96,19 @@ class Page(HTMLParser):
             self.in_head = True
         if tag == 'html':
             self.lang = a.get('lang')
+        if self.in_head and tag == 'title':
+            self.titles.append('')
+            self.in_title = True
         if tag == 'meta':
             self.meta[a.get('name') or a.get('property')] = a.get('content', '')
+            if self.in_head:
+                if (a.get('name') or '').strip().casefold() == 'description':
+                    # HTMLParser already decodes character references in attribute values.
+                    self.descriptions.append(a.get('content') or '')
+                if (a.get('http-equiv') or '').strip().casefold() == 'refresh' and re.fullmatch(
+                    r'0\s*;\s*url\s*=\s*\S.*', (a.get('content') or '').strip(), re.IGNORECASE
+                ):
+                    self.is_redirect = True
         if tag == 'link' and a.get('rel') == 'canonical':
             self.canonical = a.get('href')
         if tag == 'script':
@@ -165,6 +178,8 @@ class Page(HTMLParser):
             self.case_copy.append('\n')
         if self.case_depth and tag == 'div':
             self.case_depth -= 1
+        if tag in {'title', 'head'}:
+            self.in_title = False
         if tag == 'head':
             self.in_head = False
         if tag == 'script':
@@ -173,6 +188,9 @@ class Page(HTMLParser):
             self.in_article = self.in_body_copy = False
 
     def handle_data(self, text):
+        if self.in_title:
+            # HTMLParser also decodes character references in title text.
+            self.titles[-1] += text
         if self.check_verdict_depth:
             self.check_verdict_text.append(text)
         if self.in_disclosure:
@@ -190,6 +208,29 @@ def route(path, root):
     return '/' + (rel.removesuffix('index.html') if rel.endswith('index.html') else rel)
 
 
+def check_seo(pages, check):
+    seen = {'title': {}, 'description': {}}
+    checked = 0
+    for path, page in sorted(pages.items()):
+        if path == '/404.html' or page.is_redirect:
+            continue
+        checked += 1
+        for field, limit, values in (('title', 60, page.titles), ('description', 155, page.descriptions)):
+            check(len(values) == 1, f'{path}: SEO expected one {field}, found {len(values)}')
+            if len(values) != 1:
+                continue
+            text = values[0].strip()
+            check(bool(text), f'{path}: SEO {field} is empty')
+            if not text:
+                continue
+            check(len(text) <= limit, f'{path}: SEO {field} is {len(text)} characters (maximum {limit})')
+            key = ' '.join(text.split()).casefold()
+            previous = seen[field].setdefault(key, path)
+            check(previous == path, f'{path}: SEO duplicate {field} (also on {previous})')
+    check(checked > 0, 'SEO: no indexable HTML pages found')
+    return checked
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output_dir', nargs='?', default='public', type=Path)
@@ -204,7 +245,9 @@ def main():
         if route(file, root) in VERIFY_FILES:
             continue
         page = Page()
-        page.feed(file.read_text())
+        with file.open(encoding='utf-8') as markup:
+            page.feed(markup.read())
+            page.close()
         pages[route(file, root)] = page
     files = {route(file, root): file for file in root.rglob('*') if file.is_file()}
 
@@ -227,6 +270,9 @@ def main():
                 if previous != path:
                     check(False, f'{previous} and {path}: duplicate case sentence with {len(sentence)} words: {" ".join(sentence)}')
 
+    seo_pages = check_seo(pages, check)
+    # Hugo aliases are redirect documents, not content pages or sitemap entries.
+    pages = {path: page for path, page in pages.items() if not page.is_redirect}
     required = REQUIRED | VERIFY_FILES
     check(required <= files.keys(), f'Missing required output: {required - files.keys()}')
     if required - files.keys():
@@ -373,6 +419,7 @@ def main():
     if errors:
         print('\n'.join(errors), file=sys.stderr)
         raise SystemExit(1)
+    print(f'PASS: SEO metadata on {seo_pages} indexable HTML pages')
     print(f'PASS: {len(pages)} HTML pages, {link_count} internal reference occurrences, {checks} checks')
 
 

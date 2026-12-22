@@ -51,6 +51,7 @@ faq:
 - question: Did the downloaded file contain the real game?
   answer: ESET reported that the file it examined included spyware and did not offer the game's features.
 related_guide: how-to-report-a-telegram-scam
+related_guide_context: "Report a channel that promoted a suspicious download without opening the file again."
 related_cases:
 - crypto-telegram-safeguard-december-2024
 - crypto-telegram-safeguard-january-2025
@@ -88,4 +89,4 @@ ESET provides the channel name, the date of reporting and the spyware finding. B
 
 ## If you were contacted or paid
 
-Do not reopen the file to check it. If it was installed, seek help from a trusted device support provider and use a separate device to contact your mobile carrier or bank if messages or payments look wrong. Report the channel in Telegram and contact local police for suspected theft. Treat paid offers to repair the device or recover crypto with caution. Start with [reporting help](/report/) and [the recovery-scam guide](/guides/scam-recovery-scams/).
+Do not reopen the file to check it. If it was installed, seek help from a trusted device support provider and use a separate device to contact your mobile carrier or bank if messages or payments look wrong. Report the channel in Telegram and contact local police for suspected theft. Treat paid offers to repair the device or recover crypto with caution.

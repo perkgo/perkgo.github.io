@@ -1,5 +1,6 @@
 ---
 title: 'Fake DeFi support groups: Reported Telegram impersonation'
+seo_title: "Fake DeFi Support Groups on Telegram"
 description: Security Alliance and a collaborating researcher found look-alike support groups whose requests could put crypto assets at risk.
 date: 2026-12-20
 lastmod: 2026-12-20
@@ -55,6 +56,7 @@ faq:
 - question: Did the published warning identify a standard fee?
   answer: No. It documents support impersonation and threats to wallets, not a uniform fee for a service.
 related_guide: how-to-report-a-telegram-scam
+related_guide_context: "Save and report a look-alike support group in Telegram without reusing its links."
 related_cases:
 - crypto-telegram-safeguard-december-2024
 - crypto-telegram-safeguard-january-2025
@@ -93,4 +95,4 @@ Security Alliance's December 2025 warning says it tracked close to four thousand
 
 ## If you were contacted or paid
 
-Go to the actual project's publicly listed support without reusing details from the chat. Use official wallet or exchange support to get help with suspicious approvals or transfers, and report to Telegram and the authority where you live. Save the support chat without posting any wallet secrets. Do not pay a stranger who says they can recover assets tied to a support case. See the [reporting directory](/report/) and [the guide to recovery fraud](/guides/scam-recovery-scams/).
+Go to the actual project's publicly listed support without reusing details from the chat. Use official wallet or exchange support to get help with suspicious approvals or transfers, and report to Telegram and the authority where you live. Save the support chat without posting any wallet secrets. Do not pay a stranger who says they can recover assets tied to a support case.

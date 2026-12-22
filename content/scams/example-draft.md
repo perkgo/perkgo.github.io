@@ -1,5 +1,6 @@
 ---
 title: "Example: Telegram task scam report (unpublished template)"
+seo_title: "Telegram Task Scam Report: Draft Template"
 description: An unpublished example showing the archive format, without inventing an account, domain, or incident.
 date: 2026-12-20
 lastmod: 2026-12-20

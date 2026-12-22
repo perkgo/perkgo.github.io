@@ -1,5 +1,6 @@
 ---
 title: 'Sharegain: Reported fake Amazon order-processing job'
+seo_title: "Sharegain: Reported Fake Amazon Job"
 description: Edmonton police confirmed more than C$84,000 in local losses and estimated more than C$1.2 million across Canada.
 date: 2026-12-20
 lastmod: 2026-12-20
@@ -59,6 +60,7 @@ faq:
 - question: Did anyone get money back?
   answer: Global News reported that police recovered about C$200,000. It did not establish how much of that had been paid back to individual victims.
 related_guide: how-telegram-task-scams-work
+related_guide_context: "Recognise when a fake order-processing job turns a payout into a deposit or tax demand."
 related_cases:
 - shopee-assistant-job-scam-singapore
 - new-york-product-review-job-scam
@@ -98,4 +100,4 @@ Global News reported that Sharegain operated from August 2021 to May 2022 and th
 
 ## If you were contacted or paid
 
-If you are in Canada, contact your bank and file a report with your local police and the [Canadian Anti-Fraud Centre](https://antifraudcentre.ca/report-signalez-eng.htm). Keep the original job pitch, account history and later tax messages; the change in explanation is part of the record. Do not pay someone who says they have access to recovered funds. Read our [reporting options](/report/) and [recovery-scam guide](/guides/scam-recovery-scams/).
+If you are in Canada, contact your bank and file a report with your local police and the [Canadian Anti-Fraud Centre](https://antifraudcentre.ca/report-signalez-eng.htm). Keep the original job pitch, account history and later tax messages; the change in explanation is part of the record. Do not pay someone who says they have access to recovered funds.

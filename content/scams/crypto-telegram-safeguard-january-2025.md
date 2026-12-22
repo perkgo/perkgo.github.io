@@ -1,5 +1,6 @@
 ---
 title: 'Fake Safeguard verification: January 2025 look-alikes'
+seo_title: "Fake Safeguard: January 2025 Telegram Look-Alikes"
 description: Security researchers described Telegram look-alike verification bots involved in an account-compromise campaign.
 date: 2026-12-20
 lastmod: 2026-12-20
@@ -54,6 +55,7 @@ faq:
 - question: Did the bots offer paid work?
   answer: The reports describe purported verification for crypto communities, not an employment or wage offer.
 related_guide: how-to-report-a-telegram-scam
+related_guide_context: "Save and report the look-alike invite without returning to the bot for more evidence."
 related_cases:
 - crypto-telegram-safeguard-december-2024
 - crypto-fake-defi-support-channels
@@ -91,4 +93,4 @@ Morphisec documented the delivery path and the look-alike names. Scam Sniffer se
 
 ## If you were contacted or paid
 
-Leave the chat and report the invite. If you followed the check, ask a trusted device-support service for help and use a separate, trusted device when contacting your financial provider. Keep the invite or message for law enforcement rather than returning to the bot to gather more evidence. A claim to recover wallet funds should not be a reason to share access or pay. Read [where to report](/report/) and [what a recovery scam looks like](/guides/scam-recovery-scams/).
+Leave the chat and report the invite. If you followed the check, ask a trusted device-support service for help and use a separate, trusted device when contacting your financial provider. Keep the invite or message for law enforcement rather than returning to the bot to gather more evidence. A claim to recover wallet funds should not be a reason to share access or pay.

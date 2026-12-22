@@ -1,6 +1,7 @@
 ---
 title: 'FEMITBOT: Reported fake earnings in Telegram Mini Apps'
-description: A Telegram Mini App can show a balance without having any money behind it. CTM360 reported offers that asked users to pay before they could withdraw supposed earnings.
+seo_title: "FEMITBOT: Reported Fake Earnings on Telegram"
+description: "CTM360 reported Telegram Mini Apps that showed fake earnings and asked users to pay before withdrawing. Learn what the report verified."
 date: 2026-12-20
 lastmod: 2026-12-20
 platform:
@@ -77,6 +78,7 @@ faq:
 - question: Did BleepingComputer independently verify a victim's loss?
   answer: The article credits CTM360's investigation and does not report a separate victim-level loss figure.
 related_guide: how-telegram-task-scams-work
+related_guide_context: "Check the difference between a dashboard balance and money you can actually withdraw."
 related_cases:
 - crypto-fake-defi-support-channels
 - crypto-telegram-safeguard-december-2024
@@ -115,4 +117,4 @@ CTM360's original research supplies the evidence for the historical identifiers 
 
 ## If you were contacted or paid
 
-Report the account inside Telegram without sending it more information. If you transferred money, contact your payment provider and report to the fraud authority where you live; the research doesn't establish one victim jurisdiction. If you installed anything, seek device support from a trusted source and use another trusted device to protect your accounts. Avoid anyone offering to unlock a balance or restore your device for an upfront crypto payment. See [official reporting routes](/report/) and [warnings about recovery offers](/guides/scam-recovery-scams/).
+Report the account inside Telegram without sending it more information. If you transferred money, contact your payment provider and report to the fraud authority where you live; the research doesn't establish one victim jurisdiction. If you installed anything, seek device support from a trusted source and use another trusted device to protect your accounts. Avoid anyone offering to unlock a balance or restore your device for an upfront crypto payment.

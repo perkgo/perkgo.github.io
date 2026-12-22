@@ -1,5 +1,6 @@
 ---
 title: 'TopCashback US: How to file a missing cashback claim'
+seo_title: "TopCashback US: File a Missing Cashback Claim"
 description: Find out when to file a Missing Cash Back Claim, what to check first, and how long a review may take on TopCashback US.
 date: 2026-12-20
 lastmod: 2026-12-20
@@ -33,6 +34,8 @@ Don't treat 100 days as a guaranteed deadline or as a reason to wait. TopCashbac
 TopCashback checks whether the claim contains enough information and sends it to the retailer's affiliate network for investigation. Its help page says this can take **two to three months**, because the retailer needs to verify the purchase. The separate claims-timing page says TopCashback may spend a week or two grouping claims before sending them on. Those are descriptions of the process, not dates to add together or a promised completion date.
 
 Use the existing claim ticket to see the result. A rejection can occur because the retailer assigned the purchase to another referral site or determined it was ineligible. TopCashback says it may not know the reason in every case. Check the ticket and respond if it asks for more information. Filing a claim requests a review; it does not establish entitlement to a payment.
+
+If a chat contact demands a transfer to open a claim or release a balance, stop and use official support. The [Telegram task scam guide](/guides/how-telegram-task-scams-work/) explains why a balance on a screen is not proof of money owed.
 
 ## Official TopCashback US Help sources
 

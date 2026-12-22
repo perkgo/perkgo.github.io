@@ -1,6 +1,7 @@
 ---
 title: "Is DataAnnotation.tech legit? Who pays, what workers report, and fake offers"
-description: "DataAnnotation has paid real contractors, but approval, work availability and payouts are separate questions. Check the terms and verify recruitment messages."
+seo_title: "Is DataAnnotation.tech Legit? Pay and Fake Offers"
+description: "DataAnnotation has paid real contractors, but approval, work and payouts are separate questions. Check the terms and verify recruitment messages."
 date: 2026-12-20
 lastmod: 2026-12-20
 last_checked: '2026-12-20'
@@ -137,6 +138,8 @@ The official FAQ describes qualification tests but does not state a universal pa
 5. Check whether an assignment actually exists in your account before treating a promised rate as real.
 6. Save your accepted project's rate, task IDs and payout status. Separate a dispute over real work from a demand to pay someone posing as support.
 
+Before responding to a recruiter, use the [online offer checklist](/guides/online-earning-offer-checklist/) to find the company independently and compare the message with its actual application process.
+
 ## If you were contacted or paid
 
-If money is missing from real work, document the task and the payout request and use the official support route. Keep confidential task materials out of public complaints. If money went to someone who approached you outside the official process, stop paying, retain receipts and messages, and contact your bank or payment service. Use [Perkgo's reporting guide](/report/) to pick the right agency. The [ShareGain impersonation case](/scams/sharegain-fake-amazon-job/) illustrates why a real company name doesn't verify a job offer. See [scam recovery scams](/guides/scam-recovery-scams/) if someone offers reimbursement for a fee.
+If money is missing from real work, document the task and the payout request and use the official support route. Keep confidential task materials out of public complaints. If money went to someone who approached you outside the official process, stop paying, retain receipts and messages, and contact your bank or payment service. Use [Perkgo's reporting guide](/report/) to pick the right agency. The [ShareGain impersonation case](/scams/sharegain-fake-amazon-job/) illustrates why a real company name doesn't verify a job offer. Do not pay someone who offers reimbursement for an upfront fee.

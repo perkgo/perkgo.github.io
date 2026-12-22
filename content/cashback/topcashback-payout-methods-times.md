@@ -1,5 +1,6 @@
 ---
 title: 'TopCashback US: Payout methods and how long they take'
+seo_title: "TopCashback US Payout Methods and Timing"
 description: See US cashback payout methods, typical delivery times, and what to check if a TopCashback payment hasn't arrived.
 date: 2026-12-20
 lastmod: 2026-12-20
@@ -37,6 +38,8 @@ See the options offered for your account before you choose. TopCashback US says 
 Start by checking whether the request shows in your account and what method you selected. For ACH in particular, the dedicated help page says TopCashback usually processes requests every few days, sends an email after processing, and expects payment to arrive within five business days after that. The general table doesn't spell out this processing step, so use the ACH-specific explanation when assessing an ACH payment. The PayPal help page gives a usual 1–2 business days and says both TopCashback and PayPal send confirmations.
 
 If it is still late, submit a support ticket through TopCashback US with the information needed to identify your payout. Don't provide a password, one-time code, or sign-in screen to someone who says they can release it for you. A delayed platform payout is a support question, not a reason to pay a third party.
+
+An unsolicited transfer request to release a payout is a different situation. See [how Telegram task scams work](/guides/how-telegram-task-scams-work/) if someone asks you to pay them to unlock a displayed reward.
 
 ## Official TopCashback US Help sources
 

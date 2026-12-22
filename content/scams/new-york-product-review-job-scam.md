@@ -1,5 +1,6 @@
 ---
 title: 'New York product-review job texts: Reported task scam'
+seo_title: "New York Product Review Texts: Reported Task Scam"
 description: New York’s attorney general announced a freeze of about US$2.2 million in cryptocurrency tied to an alleged remote-work scheme.
 date: 2026-12-20
 lastmod: 2026-12-20
@@ -61,6 +62,7 @@ faq:
 - question: What kind of work did the texts offer?
   answer: The state described remote work involving product reviews, with a registration bonus and commissions offered in one documented example.
 related_guide: online-earning-offer-checklist
+related_guide_context: "Check an unexpected review job before sharing details or sending a deposit."
 related_cases:
 - albertai-product-review-job
 - sharegain-fake-amazon-job
@@ -99,4 +101,4 @@ In January 2025, the attorney general announced that approximately US$2.2 millio
 
 ## If you were contacted or paid
 
-Contact the exchange or bank you used through its own app or phone number. Keep the recruitment texts and transfer confirmations together so you can show how the two are connected. In the US, report to [FTC ReportFraud](https://reportfraud.ftc.gov/) and the [FBI's Internet Crime Complaint Center](https://www.ic3.gov/). A stranger who claims to control frozen funds and demands a release fee should not receive another payment. See [reporting help](/report/) and [how to spot a recovery scam](/guides/scam-recovery-scams/).
+Contact the exchange or bank you used through its own app or phone number. Keep the recruitment texts and transfer confirmations together so you can show how the two are connected. In the US, report to [FTC ReportFraud](https://reportfraud.ftc.gov/) and the [FBI's Internet Crime Complaint Center](https://www.ic3.gov/). A stranger who claims to control frozen funds and demands a release fee should not receive another payment.

@@ -1,5 +1,6 @@
 ---
 title: Paid to like videos or watch YouTube? How the scam works
+seo_title: "Paid to Like Videos? How the Scam Works"
 description: Check a paid-to-like or video-watching offer before you share details, sign up, or send any money.
 date: 2026-12-20
 lastmod: 2026-12-20
@@ -27,6 +28,8 @@ A real initial payment doesn't settle the question either. Scamwatch warns that 
 People can earn online through employment, freelance contracts, research studies, or cashback on eligible purchases. That does not make every message using the word reward legitimate. The useful distinction is whether the roles of everyone involved are clear. In a research study, for example, you would want to know which institution is responsible and have a way to check the study through that institution. On a cashback platform, the purchase is from a retailer under stated eligibility terms, not a transfer to a chat contact to unlock wages.
 
 If a message says you will make money from YouTube, ask what that phrase means. Is this an actual employment offer from a named business? An invitation to do marketing work? Or just an anonymous person promising money for clicking? Don't assume YouTube pays people simply because a Telegram profile or a message said so. Start with the service or business named in the offer, using contact details you find independently. If you can't verify the claim, leaving the offer alone is a complete answer.
+
+The [Lyca Mobile US cashback walkthrough](/cashback/topcashback-lyca-mobile-us/) shows what that difference looks like in practice: a prepaid phone plan bought from a retailer under written offer terms, rather than a payment for access to supposed earnings.
 
 ## Questions to ask before you give up any information
 
