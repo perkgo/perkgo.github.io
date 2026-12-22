@@ -16,7 +16,7 @@ GitHub Actions builds and uploads `public/` on pushes to `main` and supports man
 
 ## Analytics and search verification
 
-GA4 measurement ID `G-27GF34BG0E` uses opt-in worldwide. The tag does not load on first visit or after declining; advertising consent stays denied and analytics advertising features are off in the tag. Keep Google Signals and analytics advertising sharing off in the linked GA4 property. Check the privacy notice against actual property settings before publishing. Google and Bing verification files in `static/` are emitted at the site root. The repository owner handles verification and sitemap submission in those dashboards.
+GA4 measurement ID `G-27GF34BG0E` uses Google Consent Mode v2 with regional defaults. On a first visit, the tag can send cookieless signals in default-denied regions (EU/EEA, GB, CH, CA, TR, RU); the unmatched default allows analytics cookies. A saved opt-out prevents loading the tag. Advertising consent stays denied and analytics advertising features are off in the tag. Keep Google Signals and analytics advertising sharing off in the linked GA4 property. Check the privacy notice against actual property settings before publishing. Google and Bing verification files in `static/` are emitted at the site root. The repository owner handles verification and sitemap submission in those dashboards.
 
 ## Editorial checks
 

@@ -322,7 +322,8 @@ def main():
                         check(BASE in script_file.read_text(), f'{path}: slot controller must target production origin')
         check(len(page.scripts) == len(expected_scripts), f'{path}: unexpected script')
         page_markup = files[path].read_text()
-        check('data-analytics-settings=' + MEASUREMENT_ID in page_markup and 'data-analytics-control' in page_markup, f'{path}: consent UI or measurement ID missing')
+        check('data-analytics-settings=' + MEASUREMENT_ID in page_markup and all(marker in page_markup for marker in ('data-analytics-control', 'data-analytics-off', 'data-analytics-decline', 'data-analytics-allow')),
+              f'{path}: consent UI or measurement ID missing')
         check('feedback-dialog' in page.ids and 'feedback-message' in page.ids and 'feedback-email' in page.ids,
               f'{path}: feedback form markup missing')
         check('adsbygoogle.js' not in page_markup and 'www.googletagmanager.com' not in page_markup, f'{path}: tag must not load directly in page markup')

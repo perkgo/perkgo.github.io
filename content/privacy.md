@@ -3,11 +3,13 @@ title: Privacy
 description: How Perkgo handles optional analytics, Google AdSense verification, the Help / Feedback form, and editorial emails.
 ---
 
-## Optional Google Analytics
+## Google Analytics
 
-With your permission, Perkgo uses Google Analytics 4 to understand how people use the site. It can measure which pages you visit, when you visit, and general browser or device information. Google Analytics can use cookies to distinguish visits and may process that information on Google's systems. Perkgo uses these measurements to improve the site and does not enable advertising personalization through this tag.
+Perkgo uses Google Analytics 4 to measure site use, such as pages viewed and general browser or device information. We deny advertising consent everywhere and disable Google Signals and ads personalization in the site tag.
 
-Analytics is off everywhere unless you select **Allow analytics**. Until then, Perkgo does not load the Google Analytics tag or send it analytics data. Declining does not limit access to the site. When analytics is on, select **Turn off analytics** in the footer to stop further collection in that browser and clear any Google Analytics cookies the site can access. This does not undo data already sent. To change your choice later, use **Analytics settings** in the footer. We store your choice in this browser for up to 180 days. If the browser will not save it, the site tells you and applies your choice to the current page. See [how Google uses information from sites that use its services](https://policies.google.com/technologies/partner-sites?hl=en) for more information.
+Google applies our regional settings when its tag loads. In the EU and the rest of the European Economic Area, the United Kingdom, Switzerland, Canada, Türkiye, and Russia, Analytics does not read or write analytics cookies by default. The tag can still send limited signals to Google without analytics cookies, before you make a choice. These signals may include information such as browser details, screen resolution, and your IP address as part of the request. Google can use these signals to help estimate site usage. In other regions, and when no listed region matches, analytics cookies are allowed by default.
+
+Select **Allow analytics** to allow analytics cookies in this browser. Select **Turn off analytics** in the footer to stop Google Analytics for this browser and clear the Google Analytics cookies Perkgo can access. This does not undo information already sent. The site keeps a saved Turn off choice until you change it in **Analytics settings** or clear this site's stored data. An explicit Allow choice is kept for up to 180 days. If the browser cannot save a change you make, the site warns you. You can use the site without allowing analytics. See [how Google uses information from sites that use its services](https://policies.google.com/technologies/partner-sites?hl=en).
 
 ## Google AdSense and cookies
 

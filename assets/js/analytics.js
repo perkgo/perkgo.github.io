@@ -2,54 +2,86 @@
   'use strict';
   const settings = document.querySelector('[data-analytics-settings]');
   const control = document.querySelector('[data-analytics-control]');
+  const off = document.querySelector('[data-analytics-off]');
   const decline = document.querySelector('[data-analytics-decline]');
   const allow = document.querySelector('[data-analytics-allow]');
   const status = document.querySelector('[data-analytics-status]');
-  if (!settings || !control || !decline || !allow || !status) return;
+  if (location.origin !== 'https://perkgo.github.io' || !settings || !control || !off || !decline || !allow || !status) return;
+
   const id = settings.dataset.analyticsSettings;
   const key = 'perkgo.analytics.v1';
+  const fallbackKey = key + '.withdrawn';
+  const probeKey = key + '.probe';
   const period = 180 * 24 * 60 * 60 * 1000;
-  let choice = readChoice(true);
-  let loading = false;
+  // EU/EEA (EU 27 + IS, LI, NO), plus GB, CH, CA, TR, RU.
+  const regions = [
+    'AT', 'BE', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GR',
+    'HR', 'HU', 'IE', 'IS', 'IT', 'LI', 'LT', 'LU', 'LV', 'MT', 'NL', 'NO',
+    'PL', 'PT', 'RO', 'SE', 'SI', 'SK', 'GB', 'CH', 'CA', 'TR', 'RU'
+  ];
+  const ads = {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'};
+  const denied = {analytics_storage: 'denied', ...ads};
+  const granted = {analytics_storage: 'granted', ...ads};
+  let choice = readChoice();
+  let configured = false;
+  let tag;
   let openedFromControl = false;
-  window['ga-disable-' + id] = choice !== 'allow';
+  const disable = 'ga-disable-' + id;
 
-  function readChoice(checkAllowStorage = false) {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window[disable] = choice === 'decline' || choice === 'unavailable';
+  // Queue regional and global defaults before any measurement command or script request.
+  window.gtag('consent', 'default', {...denied, region: regions});
+  window.gtag('consent', 'default', granted);
+  if (choice === 'allow') window.gtag('consent', 'update', granted);
+  if (window[disable]) window.gtag('consent', 'update', denied);
+
+  function readChoice() {
     try {
-      const saved = localStorage.getItem(key);
-      const record = JSON.parse(saved || 'null');
-      if (!record || !(record.until > Date.now()) || !['allow', 'decline'].includes(record.choice)) return;
-      // An old Allow must not start analytics in a browser unable to save a withdrawal.
-      if (checkAllowStorage && record.choice === 'allow') localStorage.setItem(key, saved);
-      return record.choice;
-    } catch (_) { /* Leave analytics off if storage is unavailable. */ }
+      if (localStorage.getItem(fallbackKey) === 'yes') return 'decline';
+      const record = JSON.parse(localStorage.getItem(key) || 'null');
+      // Honor existing refusals even after their old expiry so the new global default does not override them.
+      if (record && record.choice === 'decline') return 'decline';
+      // Without a writable choice store, do not start on a default or a previously saved Allow.
+      if (localStorage.getItem(probeKey) !== null) localStorage.removeItem(probeKey);
+      localStorage.setItem(probeKey, '1');
+      if (localStorage.getItem(probeKey) !== '1') return 'unavailable';
+      localStorage.removeItem(probeKey);
+      if (record && record.choice !== 'allow') return 'unavailable';
+      if (record && record.choice === 'allow' && record.until > Date.now()) return 'allow';
+      return 'default';
+    } catch (_) { return 'unavailable'; }
   }
 
-  function persist(value) {
+  function saveChoice(value) {
     try {
-      localStorage.setItem(key, JSON.stringify({choice: value, until: Date.now() + period}));
-      return readChoice() === value;
-    } catch (_) { return false; }
+      localStorage.setItem(key, JSON.stringify(value === 'allow' ? {choice: value, until: Date.now() + period} : {choice: value}));
+      if (value === 'allow') localStorage.removeItem(fallbackKey);
+      if (readChoice() === value) return true;
+    } catch (_) { /* A separate denial marker can replace a stale Allow if the normal write fails. */ }
+    if (value === 'decline') {
+      try {
+        localStorage.setItem(fallbackKey, 'yes');
+        return readChoice() === 'decline';
+      } catch (_) { /* If both writes fail, keep this page off and show a warning. */ }
+    }
+    return false;
   }
 
   function render() {
-    const isOn = choice === 'allow';
-    const label = isOn ? 'Turn off analytics' : 'Analytics settings';
-    if (control.textContent !== label) control.textContent = label;
-    if (isOn) {
-      control.removeAttribute('aria-expanded');
-      control.removeAttribute('aria-controls');
-    } else {
-      control.setAttribute('aria-controls', settings.id);
-      control.setAttribute('aria-expanded', String(!settings.hidden));
-    }
+    off.hidden = choice === 'decline' || choice === 'unavailable';
+    control.setAttribute('aria-expanded', String(!settings.hidden));
   }
 
   function finish(value) {
+    const restoreFocus = openedFromControl || settings.contains(document.activeElement) || document.activeElement === off;
     choice = value;
     settings.hidden = true;
     render();
-    if (openedFromControl || settings.contains(document.activeElement)) control.focus({preventScroll: true});
+    if (restoreFocus) {
+      control.focus({preventScroll: true});
+    }
     openedFromControl = false;
   }
 
@@ -62,11 +94,12 @@
           document.cookie = name + '=; Max-Age=0; Path=/; Domain=' + location.hostname;
         }
       }
-    } catch (_) { /* Cookie access can be blocked separately from choice storage. */ }
+    } catch (_) { /* The browser may block cookie access. */ }
   }
 
   function stop() {
-    window['ga-disable-' + id] = true;
+    window[disable] = true;
+    window.gtag('consent', 'update', denied);
     clearAnalyticsCookies();
   }
 
@@ -77,73 +110,73 @@
 
   function withdraw() {
     stop();
-    const saved = persist('decline');
-    let cleared = false;
-    if (!saved) {
-      // If writing is blocked, try to remove the old Allow rather than reloading it.
-      try {
-        localStorage.removeItem(key);
-        cleared = localStorage.getItem(key) === null;
-      } catch (_) { /* Keep analytics off for this page. */ }
-    }
+    const saved = saveChoice('decline');
     finish('decline');
-    if (saved) report('Analytics is off.');
-    else if (cleared) report('Analytics is off. Your choice could not be saved, so you may be asked again.', true);
-    else report('Analytics is off on this page. Your choice could not be saved. To keep analytics off, clear this site’s stored data.', true);
+    report(saved ? 'Analytics is off.' : 'Analytics is off on this page. Your browser did not save the change. Check your browser settings before leaving this page.', !saved);
   }
 
   function start() {
-    window['ga-disable-' + id] = false;
-    if (loading) {
-      window.gtag('consent', 'update', {analytics_storage: 'granted'});
-      return;
+    if (tag) return;
+    if (!configured) {
+      configured = true;
+      window.gtag('js', new Date());
+      window.gtag('config', id, {allow_google_signals: false, allow_ad_personalization_signals: false});
     }
-    loading = true;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('consent', 'default', {analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
-    window.gtag('consent', 'update', {analytics_storage: 'granted'});
-    window.gtag('js', new Date());
-    window.gtag('config', id, {allow_google_signals: false, allow_ad_personalization_signals: false});
-    const tag = document.createElement('script');
+    tag = document.createElement('script');
     tag.async = true;
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+    tag.addEventListener('error', () => {
+      tag.remove();
+      tag = undefined;
+      window[disable] = true;
+      if (choice !== 'decline') report('Google Analytics could not load on this page.', true);
+    }, {once: true});
     document.head.appendChild(tag);
   }
 
   control.hidden = false;
-  settings.hidden = Boolean(choice);
+  settings.hidden = choice !== 'default';
   render();
   control.addEventListener('click', () => {
-    if (choice === 'allow') {
-      withdraw();
-      return;
-    }
     settings.hidden = !settings.hidden;
     openedFromControl = !settings.hidden;
     render();
     if (openedFromControl) decline.focus({preventScroll: true});
   });
+  off.addEventListener('click', withdraw);
   decline.addEventListener('click', withdraw);
   allow.addEventListener('click', () => {
-    const saved = persist('allow');
+    if (!saveChoice('allow')) {
+      stop();
+      finish('unavailable');
+      report('Analytics is off on this page because your browser could not save your choice.', true);
+      return;
+    }
     finish('allow');
+    window[disable] = false;
+    window.gtag('consent', 'update', granted);
     start();
-    report(saved ? 'Analytics is on.' : 'Analytics is on for this page only. Your choice could not be saved.', !saved);
+    report('Analytics is allowed.');
   });
 
   function honorWithdrawal() {
-    if (choice !== 'allow' || readChoice(true) === 'allow') return;
+    if (choice !== 'allow' && choice !== 'default') return;
+    const saved = readChoice();
+    if (saved === 'allow' || (saved === 'default' && choice === 'default')) return;
     stop();
     finish('decline');
     report('Analytics is off.');
   }
   window.addEventListener('storage', (event) => {
-    if (event.key === key || event.key === null) honorWithdrawal();
+    if (event.key === key || event.key === fallbackKey || event.key === null) honorWithdrawal();
   });
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) honorWithdrawal();
   });
-  if (choice === 'allow') start();
-  else clearAnalyticsCookies();
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') honorWithdrawal();
+  });
+
+  if (window[disable]) clearAnalyticsCookies();
+  else start();
 })();
