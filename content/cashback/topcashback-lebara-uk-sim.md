@@ -3,7 +3,7 @@ title: 'Lebara UK SIM-only cashback: Pick one comparison route'
 seo_title: "Lebara UK SIM-Only Cashback: Compare Routes"
 description: Compare Uswitch and Confused.com before taking out a low-data Lebara SIM-only plan, with separate checks for eSIM and renewal.
 date: 2026-12-20
-lastmod: 2026-12-20
+lastmod: 2026-12-23
 weight: 4
 ---
 
@@ -13,9 +13,9 @@ Cashback can cover the first month and more if the order qualifies and the rewar
 
 ## Choose the route before you choose the SIM
 
-**Last checked: 20 December 2026.** TopCashback UK listed **£12 for SIM Only Purchase** on its **Uswitch Mobile** page and **£17 for SIM Purchase** on its **Confused.com Sim Only** page. Those are the category rates at the time of writing, not confirmations that a particular Lebara deal will pay. The separate TopCashback listing named **Uswitch Mobile Comparison - SIM Only Contracts** did not show the same rate. Use the page with the live offer and don't substitute a similar listing.
+**Last checked: 23 December 2026.** TopCashback UK listed **£12 for SIM Only Purchase** on its [Uswitch Mobile page](https://www.topcashback.co.uk/uswitch-mobile-comparison/) and **£10 for SIM Purchase** on its [Confused.com Sim Only page](https://www.topcashback.co.uk/confused-mobile-simo-only/). The **£24** on the Uswitch Mobile page is for **Handset Purchase**, not SIM-only. The separate listing named **Uswitch Mobile Comparison - SIM Only Contracts** did not show a cashback rate. These are separate listings, and the category rates do not confirm that a particular Lebara order qualifies.
 
-Uswitch listed a rolling Lebara 5 GB deal at **£1.48 a month for three months, then £4.95**. Lebara's own page for the Uswitch offer showed the same price and schedule. The public **Compare deals** link on Confused.com sent us to Uswitch, where the Lebara listing showed the same advertised price. That isn't a test of a tracked Confused.com purchase, and it does not establish that the £17 applies to the plan. At the time of writing, check the merchant page for the current cashback and confirm the term and both prices at Lebara checkout. A higher cashback headline doesn't make up for the wrong contract.
+Uswitch and Lebara's own Uswitch offer page both listed a one-month rolling 5 GB plan at **£1.48 a month for the first three months, then £4.95 a month**. Confused.com's public comparison points to Uswitch. Seeing the same plan on Uswitch does not verify a Confused.com cashback click-through or a payout on that plan. Recheck the current category rate, the plan term and both prices before ordering.
 
 Both TopCashback comparison offers limit members to **one rewarded transaction per channel in 18 months**, subject to the individual offer terms. Both also exclude existing customers of the chosen provider and plan upgrades. The separate channel limits don't make an existing Lebara customer new again. Check your earlier cashback activity, and skip this offer if you don't meet the conditions.
 

@@ -3,7 +3,7 @@ title: 'Asda Mobile UK eSIM: A one-month backup without a long contract'
 seo_title: "Asda Mobile UK eSIM Cashback Guide"
 description: Check Asda Mobile’s 3 GB pay-as-you-go price, compare the direct and Confused.com cashback routes, and manage renewal and inactivity.
 date: 2026-12-20
-lastmod: 2026-12-20
+lastmod: 2026-12-23
 weight: 5
 ---
 
@@ -13,7 +13,9 @@ Don't order it merely to collect cashback. A comparison-site offer may cover the
 
 ## Make sure your route sells the plan you want
 
-**Last checked: 20 December 2026.** Asda Mobile's site showed **£5 for its 3 GB one-month pay-as-you-go bundle**. Its direct basket showed both physical SIM and eSIM options at a £5 basket total; that check did not involve payment. The [direct Asda Mobile listing on TopCashback UK](https://www.topcashback.co.uk/asda-mobile/) showed **£1** for that bundle. The [Confused.com listing on TopCashback UK](https://www.topcashback.co.uk/confused-mobile-simo-only/) separately showed **£17** for its **SIM Purchase** category. They are different routes; clicking one doesn't qualify you for the other. Uswitch also showed a £5 one-month Asda plan marked eSIM compatible. We could not confirm that the exact plan qualifies for the £17 through the tracked Confused.com route. At the time of writing, check the merchant page for the current category rate and check the provider checkout for the exact product.
+**Last checked: 23 December 2026.** Asda Mobile listed its **3 GB one-month pay-as-you-go bundle at £5**. The [direct Asda Mobile listing on TopCashback UK](https://www.topcashback.co.uk/asda-mobile/) showed **£1 cashback** for the bundle's first purchase, not later renewals. Asda's direct basket showed **physical SIM and eSIM** choices and a £5 total before payment. Confirm your SIM type before you pay.
+
+The [Confused.com listing on TopCashback UK](https://www.topcashback.co.uk/confused-mobile-simo-only/) separately showed **£10** for its **SIM Purchase** category. Uswitch also listed a £5 one-month Asda 3 GB plan marked eSIM compatible. That listing does not confirm that the exact eSIM order qualifies for £10 through the Confused.com link. The £1 and £10 are for different routes and cannot be combined. Recheck the category rate on TopCashback and the plan in Asda's basket before ordering.
 
 The Confused.com offer is for new customers of their chosen provider, not an upgrade to an existing line. TopCashback lists a limit of **one rewarded transaction per member in 18 months** on that channel. It excludes telephone applications and unapproved voucher codes. It also says the cashback calculation excludes VAT, delivery and other fees. If you've recently received Confused.com SIM cashback for any provider, read the current offer terms before you count on it for Asda.
 
@@ -25,7 +27,7 @@ Use your existing TopCashback UK account if you have one. New members can sign u
 
 ## Step 2: Follow a single click-through and check for eSIM
 
-On TopCashback, open the Confused.com **Sim Only** offer and follow its cashback link to the comparison page. Confused.com’s public comparison points to Uswitch for deal listings; start from the cashback link rather than opening Uswitch directly. Look for Asda Mobile, a one-month term and 3 GB of data. If that bundle isn't listed, you can go directly to Asda or use its own TopCashback listing, but don't carry the Confused.com amount into that decision. Don't replace a one-month bundle with a contract because the first payment happens to match.
+On TopCashback, open the Confused.com **Sim Only** offer and follow its cashback link to the comparison page. Confused.com’s public comparison points to Uswitch for deal listings; start from the cashback link rather than opening Uswitch directly. Look for Asda Mobile, a one-month term and 3 GB of data. If the exact bundle isn't listed or you can't confirm the cashback route, you can still buy directly from Asda or start again from Asda's own TopCashback listing. Don't count on the Confused.com rate if you do. Don't replace a one-month bundle with a contract because the first payment happens to match.
 
 Keep the purchase in the same browser session and finish online. In Asda’s basket, confirm the exact term, allowance and total. Choose **eSIM** only if it appears for that order and your handset supports it. If it doesn't appear and a physical SIM won't work for you, stop before paying. After purchase, follow Asda's order and account instructions to find the activation QR code. Use your handset's **Add eSIM** option, then test a call and mobile data. Don't assume that any QR code can be reused on another phone; check Asda's support instructions first.
 
