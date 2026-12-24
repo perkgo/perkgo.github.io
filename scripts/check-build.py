@@ -49,6 +49,7 @@ CHECK_VERDICTS = {
 CHECK_OFFICIAL_HOSTS = {
     '/checks/is-outlier-ai-legit/': {'outlier.ai', 'app.outlier.ai', 'scale.com'},
     '/checks/is-dataannotation-tech-legit/': {'www.dataannotation.tech', 'app.dataannotation.tech'},
+    '/checks/is-pi-datalab-legit/': {'minepi.com', 'tasks.datalab.minepi.com'},
     '/checks/is-prolific-legit/': {'www.prolific.com', 'prolific.notion.site', 'participant-help.prolific.com', 'researcher-help.prolific.com'},
 }
 SENTENCE_BOUNDARY = re.compile(r"(?<=[.!?])\s+|\n+")

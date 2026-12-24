@@ -3,8 +3,8 @@ title: "Is DataAnnotation.tech legit? Who pays, what workers report, and fake of
 seo_title: "Is DataAnnotation.tech Legit? Pay and Fake Offers"
 description: "DataAnnotation has paid real contractors, but approval, work and payouts are separate questions. Check the terms and verify recruitment messages."
 date: 2026-12-20
-lastmod: 2026-12-20
-last_checked: '2026-12-20'
+lastmod: 2026-12-24
+last_checked: '2026-12-24'
 slug: is-dataannotation-tech-legit
 draft: false
 weight: 20
@@ -17,8 +17,8 @@ faq:
     answer: "No. DataAnnotation says it contacts applicants if they pass its review and there is work that matches their skills. The public FAQ does not promise a response to every applicant."
   - question: "Does DataAnnotation charge an application or verification fee?"
     answer: "No. Its Trust & Safety page says it never asks you for money. Open the real site yourself and start there if you are unsure about an invitation."
-  - question: "Can I check a recruiter by their email address alone?"
-    answer: "No. The published support and privacy addresses use @dataannotation.tech, but that is not a verified list of every recruitment sender. Check the route from the official site rather than relying on the message."
+  - question: "Do I need to file a claim in the DataAnnotation settlement?"
+    answer: "The notice says eligible participants do not need to file a claim to take part. January 23, 2027 is listed for class opt-outs and workweek challenges, not payouts. Written objection dates conflict. Check with Simpluris before January 15 if you want to object."
 sources:
   - id: terms
     kind: official
@@ -79,10 +79,31 @@ sources:
   - id: settlement
     kind: primary
     publisher: Simpluris, settlement administrator
-    title: San Francisco Superior Court case CGC-25-625502
-    date: 2026; checked Dec 20, 2026
+    title: FAQ for Cavalier v. Surge Labs, Inc., et al.
+    date: checked Dec 24, 2026
     url: https://cavalierdatechsettlement.com/faq/
-    supports: "California wage-and-hour allegations, Surge’s denial, proposed settlement and preliminary approval."
+    supports: "Allegations, denial, preliminary approval, administrator contact and the FAQ's January 23 written-objection date."
+  - id: settlement-dates
+    kind: primary
+    publisher: Simpluris, settlement administrator
+    title: Important Dates
+    date: checked Dec 24, 2026
+    url: https://cavalierdatechsettlement.com/dates/
+    supports: "January 23 dates and scheduled final approval hearing."
+  - id: settlement-notice
+    kind: primary
+    publisher: San Francisco Superior Court notice, hosted by Simpluris
+    title: Court-approved long form notice in case CGC-25-625502
+    date: checked Dec 24, 2026
+    url: https://cw.simpluris.com/docs/public/downloads/SCH3/LONG_FORM_NOTICE
+    supports: "Eligibility, workweek challenge and opt-out dates, January 15 in Section 7 versus January 23 in the summary, and no claim required for eligible participants."
+  - id: preliminary-order
+    kind: primary
+    publisher: San Francisco Superior Court
+    title: Preliminary approval order in case CGC-25-625502
+    date: Oct 19, 2026
+    url: https://cw.simpluris.com/docs/public/downloads/SCH3/PRELIMINARY_APPROVAL_ORDER
+    supports: "Paragraph 13 sets a 45-day response window without giving the calendar deadline."
   - id: bbb
     kind: reviews
     publisher: Better Business Bureau
@@ -101,6 +122,14 @@ sources:
 
 DataAnnotation.tech is a real platform for AI training work. Reporting includes workers who say they were paid. The platform also warns that other people have used its name to commit fraud. A real contributor's payout says nothing about whether the person who messaged you represents the company. Likewise, a genuine application can go unanswered without being a fake application.
 
+## DataAnnotation settlement: opt-out and objection deadlines
+
+**Written objections: check with Simpluris before January 15, 2027.** The official [settlement notice](#source-settlement-notice) lists January 15 in Section 7 and January 23 in its summary. The [administrator FAQ](#source-settlement) and [dates page](#source-settlement-dates) also list January 23. The court's [preliminary order](#source-preliminary-order) gives a 45-day window without naming a date. If you plan to object in writing, check with Simpluris using the contact details in FAQ 9 or with class counsel. Don't wait past January 15 while the dates conflict.
+
+**Class opt-outs and workweek challenges: January 23, 2027.** The notice, FAQ and dates page agree. This is not a claim or payout deadline. Eligible participants do not need to file a claim to take part. If the workweek count on your notice looks wrong, ask Simpluris how to challenge it and keep copies of your records. You cannot opt out of the separate California Private Attorneys General Act (PAGA) portion.
+
+The proposed settlement in *Cavalier v. Surge Labs*, case CGC-25-625502, concerns California residents classified as independent contractors who worked as data annotators or in similar roles during the covered periods. Check your own notice for eligibility. Surge denies the wage-and-hour allegations. The administrator lists the final approval hearing for **March 5, 2027**. Preliminary approval is not a ruling that Surge broke the law or proof that a payment has been made.
+
 ## Who runs it
 
 The contributor app's published [Terms of Use](#source-terms) name **Surge Labs, Inc.**, a Delaware corporation, as the company for which contractors provide data-labeling services. The [Privacy Policy](#source-privacy) refers to DataAnnotation Tech and says it is headquartered in the United States. The public documents identify a contracting company and its state of incorporation. They do not establish a separate ultimate parent, so we do not assign one. Check the agreement actually shown to you if it differs from the public copy.
@@ -118,7 +147,6 @@ The official FAQ describes qualification tests but does not state a universal pa
 - **Some contractors have been paid.** [The New York Times](#source-nyt) interviewed a DataAnnotation worker who described being paid for AI work. [Business Insider](#source-insider) interviewed another contractor who described being paid for active assignment time rather than all time spent at the desk. Neither account measures the experience of the overall workforce.
 - **Payouts, sparse projects and account suspensions.** On December 20, 2026, [Trustpilot](#source-trustpilot) showed 3.7/5 from 2,010 reviews. Some users reported reliable payouts. Others reported pending or missing money, long gaps without projects, sudden restrictions, unpaid qualifications or unanswered support messages. These are individual reports, not verified findings. Don't infer why a specific account was closed from someone else's review.
 - **BBB.** On the same date the [BBB profile](#source-bbb) showed an F and listed 20 complaints over three years, including 16 in the preceding 12 months. One review described a suspension with an explanation that did not identify a specific problem. The rating is BBB's opinion, not a court judgment or a count of everyone with an issue.
-- **Wage-and-hour dispute.** The [official settlement administrator](#source-settlement) describes alleged wage-and-hour violations involving California data annotators classified as independent contractors. Surge denies violating wage laws. The court had preliminarily approved a proposed settlement; the administrator listed the final approval hearing for March 5, 2027. That is not a finding of liability or proof any settlement payment has been made.
 
 ## Real vs fake
 
