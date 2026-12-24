@@ -4,9 +4,15 @@ linkTitle: How to report a Telegram scam
 slug: how-to-report-a-telegram-scam
 description: Report the message in Telegram, tell your payment provider, and find the official fraud-reporting route for your country.
 date: 2026-12-20
-lastmod: 2026-12-20
+lastmod: 2026-12-24
 weight: 3
 ---
+
+## UK: If the fraud is happening now
+
+**Call local police: 999 in an emergency or 101 in a non-emergency.** If the fraud is happening now, [Report Fraud says to stop using its online form](https://www.reportfraud.police.uk/reporting-a-fraud/) and call police instead.
+
+**Northern Ireland:** [Contact PSNI directly](https://www.psni.police.uk/safety-and-support/keeping-safe/scams-and-fraud/reporting-fraud) on 101 (999 in an emergency) if the fraud happened within the last 24 hours, the victim is vulnerable, you know the suspect and they live in Northern Ireland, or police need to act quickly to preserve evidence or prevent a loss.
 
 If you sent money, contact the bank, card issuer, or payment service you used before spending time on reporting forms. Open the app yourself or use a number you already trust, such as the number on your card. Tell the provider you suspect fraud and ask what it can do for that specific transaction. Stop sending payments or information to the Telegram contact.
 
@@ -34,7 +40,7 @@ Use [FTC ReportFraud](https://reportfraud.ftc.gov/) to report the scam to the Fe
 
 ### United Kingdom: Report Fraud, formerly Action Fraud
 
-If you are in England, Wales, or Northern Ireland, use the current [Report Fraud](https://www.reportfraud.police.uk/) service. Older instructions may still say Action Fraud; use the official current link instead of looking up an old form through an ad. For Scotland, the UK service directs people to report via 101. If you have already filed a report, follow any official instructions attached to your case reference. Do not trust a new message claiming it can reopen your case for a fee.
+For routine reports in England, Wales, or Northern Ireland, use [Report Fraud](https://www.reportfraud.police.uk/). See the [situations that need a call to police instead](#uk-if-the-fraud-is-happening-now). Older instructions may still say Action Fraud; use the official current link instead of looking up an old form through an ad. For Scotland, the UK service directs people to report via 101. If you have already filed a report, follow any official instructions attached to your case reference. Do not trust a new message claiming it can reopen your case for a fee.
 
 ### Canada: Canadian Anti-Fraud Centre and local police
 

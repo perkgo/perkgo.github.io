@@ -3,6 +3,12 @@ title: How to report a scam
 description: Official reporting channels in the United States, United Kingdom, Canada, and Australia, plus what to do if you already paid.
 ---
 
+## UK: If the fraud is happening now
+
+**Call local police: 999 in an emergency or 101 in a non-emergency.** If the fraud is happening now, [Report Fraud says to stop using its online form](https://www.reportfraud.police.uk/reporting-a-fraud/) and call police instead.
+
+**Northern Ireland:** [Contact PSNI directly](https://www.psni.police.uk/safety-and-support/keeping-safe/scams-and-fraud/reporting-fraud) on 101 (999 in an emergency) if the fraud happened within the last 24 hours, the victim is vulnerable, you know the suspect and they live in Northern Ireland, or police need to act quickly to preserve evidence or prevent a loss.
+
 ## If you sent money, contact the provider first
 
 Stop sending payments. Use your provider's official app, website, or a number you already trust. Tell them what happened and ask what options apply to that transaction. If you shared credentials, follow the affected service's official process for securing the account. If anyone is in immediate danger, contact local emergency services.
@@ -19,7 +25,7 @@ For Telegram, use the message's **Report** option. See the [Telegram FAQ](https:
 
 ### United Kingdom
 
-[Report Fraud](https://www.reportfraud.police.uk/), formerly Action Fraud, for England, Wales, and Northern Ireland. In Scotland, report via 101.
+[Report Fraud](https://www.reportfraud.police.uk/), formerly Action Fraud, for routine reports in England, Wales, and Northern Ireland. See the [situations that need a call to police instead](#uk-if-the-fraud-is-happening-now). In Scotland, report via 101.
 
 ### Canada
 

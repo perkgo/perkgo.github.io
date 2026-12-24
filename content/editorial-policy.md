@@ -5,7 +5,12 @@ description: How Perkgo verifies evidence, describes reports, handles correction
 
 ## Case reports
 
-Case reports need at least three distinct, publicly checkable sources that support the information being reported. A case without that support stays unpublished. We describe supported behavior as reported or as showing signs of a scam. We do not accuse a named person or invent accounts, destinations, amounts, or incidents. Dates reflect when an observation was made and when evidence was last checked.
+Before we publish a case report, we require both:
+
+- **Evidence from at least one publicly verifiable official record or at least two independent sources with firsthand evidence.** Official records can include police or regulator notices and court filings. A company's own fraud warning or a security firm's original investigation can count as a firsthand source. Reprints and mirrors don't count as separate sources.
+- **At least three specific facts readers can verify in those sources,** such as dates, names, amounts, or how the offer was made.
+
+A case without that support stays unpublished. We describe supported behavior as reported or as showing signs of a scam. We do not accuse a named person or invent accounts, destinations, amounts, or incidents. Dates reflect when an observation was made and when evidence was last checked.
 
 Identifiers are included only when supported and useful for recognition. We present reported domains as defanged text, not links. We don't publish scam links, invite codes, QR codes, or private information. If we use a supplied screenshot, we remove personal details before publication.
 
