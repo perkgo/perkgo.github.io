@@ -1,16 +1,17 @@
 ---
 title: 'New York product-review job texts: Reported task scam'
 seo_title: "New York Product Review Texts: Reported Task Scam"
-description: New York’s attorney general announced a freeze of about US$2.2 million in cryptocurrency tied to an alleged remote-work scheme.
+description: New York announced a US$2.2 million crypto freeze in an alleged product-review job scam. No distribution to victims was verified.
 date: 2026-12-20
-lastmod: 2026-12-20
+lastmod: 2026-12-24
 platform:
 - sms
+- whatsapp
 scam_type:
 - task-scam
 - fake-job
 first_seen: 2024-01
-last_checked: '2026-12-20'
+last_checked: '2026-12-24'
 status: reported
 draft: false
 identifiers: []
@@ -21,14 +22,14 @@ sources:
   url: https://ag.ny.gov/press-release/2025/attorney-general-james-stops-text-message-scam-targeting-vulnerable-new-yorkers
   origin: ny-oag
   official_record: attorney-general
-  supports: Recruitment by unsolicited text; USDC and USDT; about US$2.2 million frozen; one loss above US$100,000.
+  supports: Unsolicited texts; USDC and USDT; about US$2.2 million frozen; one loss above US$100,000; invitation to file a complaint.
 - key: s01
   name: New York Supreme Court, Queens County
   date_label: '2025-06-09'
   url: https://www.nycourts.gov/reporter/3dseries/2025/2025_25143.htm
   origin: ny-court
   official_record: court
-  supports: Procedural ruling on how to serve notice; it does not order victim repayments.
+  supports: Procedural ruling on service of notice recounts alleged recruitment via unsolicited texts and WhatsApp. It does not establish victim repayments.
 - key: s03
   name: New York Attorney General, civil complaint
   date_label: '2025-01-09'
@@ -47,13 +48,13 @@ impersonated:
 - Digistore24
 glance:
 - label: Platform
-  detail: SMS
+  detail: SMS and WhatsApp cited in the state's allegations.
 - label: Region
   detail: US, primarily New York
 - label: Time
   detail: 2024 activity alleged; public action began January 2025.
 - label: Loss
-  detail: About US$2.2 million frozen, not refunded; the New York attorney general reported one loss above US$100,000.
+  detail: No distribution to victims verified. The attorney general reported one loss above US$100,000.
 - label: Status
   detail: Civil case; June 2025 decision addressed service of notice.
 faq:
@@ -79,7 +80,7 @@ evidence_facts:
 
 ## What the offer looked like
 
-The New York attorney general described unsolicited texts promising flexible remote work. The supposed job was to review products and collect commissions. In one case, the state says a job seeker was offered a registration bonus and 25 percent commissions during a mandatory training period. A person presented as a trainer helped the applicant get set up. The training and the website made the offer feel like an organised workplace, even though the state alleged that the working accounts and product reviews were fake.
+The New York attorney general described unsolicited texts promising flexible remote work. The June 2025 court ruling on service of notice also recounts the state's allegations of recruitment through private WhatsApp messages. The supposed job was to review products and collect commissions. In one case, the state says a job seeker was offered a registration bonus and 25 percent commissions during a mandatory training period. A person presented as a trainer helped the applicant get set up. The training and the website made the offer feel like an organised workplace, even though the state alleged that the working accounts and product reviews were fake.
 
 The complaint records Digistore24 branding in the alleged impersonation. Seeing a recognisable name on a work dashboard was not the same as getting an offer from that company. The source of a job offer matters more than the logo on the page a recruiter supplies.
 
@@ -101,4 +102,4 @@ In January 2025, the attorney general announced that approximately US$2.2 millio
 
 ## If you were contacted or paid
 
-Contact the exchange or bank you used through its own app or phone number. Keep the recruitment texts and transfer confirmations together so you can show how the two are connected. In the US, report to [FTC ReportFraud](https://reportfraud.ftc.gov/) and the [FBI's Internet Crime Complaint Center](https://www.ic3.gov/). A stranger who claims to control frozen funds and demands a release fee should not receive another payment.
+Contact the exchange or bank you used through its own app or phone number. Keep the recruitment messages and transfer confirmations together so you can show how the two are connected. If you're in New York and received this kind of fake remote-work offer, the attorney general's office directs victims to its [financial fraud complaint form](https://ag.ny.gov/financial-fraud-complaint-form). Filing a complaint does not guarantee repayment. In the US, report to [FTC ReportFraud](https://reportfraud.ftc.gov/) and the [FBI's Internet Crime Complaint Center](https://www.ic3.gov/). A stranger who claims to control frozen funds and demands a release fee should not receive another payment.

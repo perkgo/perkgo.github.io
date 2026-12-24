@@ -18,7 +18,7 @@ faq:
   - question: "Does DataAnnotation charge an application or verification fee?"
     answer: "No. Its Trust & Safety page says it never asks you for money. Open the real site yourself and start there if you are unsure about an invitation."
   - question: "Do I need to file a claim in the DataAnnotation settlement?"
-    answer: "The notice says eligible participants do not need to file a claim to take part. January 23, 2027 is listed for class opt-outs and workweek challenges, not payouts. Written objection dates conflict. Check with Simpluris before January 15 if you want to object."
+    answer: "The notice says eligible participants do not need to file a claim to take part. January 23, 2027 is the standard deadline listed for class opt-outs and workweek challenges, not payouts. If your notice was re-mailed, confirm your deadline with Simpluris. Written objection dates conflict, so check with Simpluris before January 15."
 sources:
   - id: terms
     kind: official
@@ -96,14 +96,14 @@ sources:
     title: Court-approved long form notice in case CGC-25-625502
     date: checked Dec 24, 2026
     url: https://cw.simpluris.com/docs/public/downloads/SCH3/LONG_FORM_NOTICE
-    supports: "Eligibility, workweek challenge and opt-out dates, January 15 in Section 7 versus January 23 in the summary, and no claim required for eligible participants."
+    supports: "Eligibility, workweek challenge and opt-out dates, January 15 in Section 7 versus January 23 in the summary, and no claim required for eligible participants. Sections 7 and 8 explain how participating class members can object at the hearing without a prior written objection."
   - id: preliminary-order
     kind: primary
     publisher: San Francisco Superior Court
     title: Preliminary approval order in case CGC-25-625502
     date: Oct 19, 2026
     url: https://cw.simpluris.com/docs/public/downloads/SCH3/PRELIMINARY_APPROVAL_ORDER
-    supports: "Paragraph 13 sets a 45-day response window without giving the calendar deadline."
+    supports: "Paragraph 13 sets a 45-calendar-day response window from the initial mailing and gives class members whose notices were re-mailed an additional 14 calendar days."
   - id: bbb
     kind: reviews
     publisher: Better Business Bureau
@@ -124,11 +124,13 @@ DataAnnotation.tech is a real platform for AI training work. Reporting includes 
 
 ## DataAnnotation settlement: opt-out and objection deadlines
 
-**Written objections: check with Simpluris before January 15, 2027.** The official [settlement notice](#source-settlement-notice) lists January 15 in Section 7 and January 23 in its summary. The [administrator FAQ](#source-settlement) and [dates page](#source-settlement-dates) also list January 23. The court's [preliminary order](#source-preliminary-order) gives a 45-day window without naming a date. If you plan to object in writing, check with Simpluris using the contact details in FAQ 9 or with class counsel. Don't wait past January 15 while the dates conflict.
+**Written objections: check with Simpluris before January 15, 2027.** The official [settlement notice](#source-settlement-notice) says January 15 in Section 7 and January 23 in its summary. The [administrator FAQ](#source-settlement) and [dates page](#source-settlement-dates) also say January 23. The [preliminary order](#source-preliminary-order) sets a 45-day window. Don't wait past January 15 while the dates conflict. See FAQ 9 for how to reach Simpluris or class counsel.
 
-**Class opt-outs and workweek challenges: January 23, 2027.** The notice, FAQ and dates page agree. This is not a claim or payout deadline. Eligible participants do not need to file a claim to take part. If the workweek count on your notice looks wrong, ask Simpluris how to challenge it and keep copies of your records. You cannot opt out of the separate California Private Attorneys General Act (PAGA) portion.
+**Class opt-outs and workweek challenges: standard deadline January 23, 2027.** The notice, FAQ and dates page agree. This isn't a payout deadline. Eligible participants need not file a claim. Ask Simpluris how to challenge an incorrect workweek count and keep copies of your records. You cannot opt out of the separate California Private Attorneys General Act (PAGA) portion.
 
-The proposed settlement in *Cavalier v. Surge Labs*, case CGC-25-625502, concerns California residents classified as independent contractors who worked as data annotators or in similar roles during the covered periods. Check your own notice for eligibility. Surge denies the wage-and-hour allegations. The administrator lists the final approval hearing for **March 5, 2027**. Preliminary approval is not a ruling that Surge broke the law or proof that a payment has been made.
+**If your class notice was re-mailed:** Paragraph 13 of the [preliminary order](#source-preliminary-order) gives affected class members an extra 14 calendar days for workweek challenges, class opt-outs and objections. Ask Simpluris to confirm your individual deadline. Don't assume it is 14 days after a date listed above or after you received the notice.
+
+The proposed settlement in *Cavalier v. Surge Labs*, case CGC-25-625502, covers California residents classified as independent contractors who did data annotation or similar work during the specified periods. Check your notice for eligibility. Surge denies the wage-and-hour allegations. The administrator lists the final approval hearing for **March 5, 2027**. Sections 7 and 8 of the [court-approved notice](#source-settlement-notice) allow participating class members to object orally even without a written objection. Confirm the hearing date with Simpluris or class counsel. Preliminary approval proves neither wrongdoing nor payment.
 
 ## Who runs it
 

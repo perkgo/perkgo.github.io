@@ -4,7 +4,7 @@ seo_title: "Appbot Job Scam: Fake App Optimization Offers"
 description: "Appbot says it doesn't offer jobs on WhatsApp. Check its official careers page and don't pay to start app optimization work or unlock wages."
 date: 2026-12-24
 lastmod: 2026-12-24
-platform: [whatsapp, website]
+platform: [telegram, whatsapp, website]
 scam_type: [task-scam, fake-job]
 first_seen: '2024-02-03'
 last_checked: '2026-12-24'
@@ -18,7 +18,7 @@ glance:
 - label: Before you reply
   detail: Go to appbot.co/jobs/ yourself. Do not pay to start work or unlock wages.
 - label: Platform
-  detail: WhatsApp recruitment and a separate task dashboard in public accounts.
+  detail: One public account starts on Telegram and moves to WhatsApp. Another starts on WhatsApp. The tasks used a separate dashboard.
 - label: Offer
   detail: App optimization work or raising app store ratings for pay.
 - label: Time
@@ -43,7 +43,7 @@ sources:
   date_label: February 3, 2024
   url: https://www.reddit.com/r/Scams/comments/1aho5b4/appbot_is_a_scam_that_is_kinda_not_a_scam_but_its/
   origin: reddit-feb-author
-  supports: The poster's account of a WhatsApp pitch, a training dashboard, a personal deposit and a demand to cover a negative balance.
+  supports: The poster's account of initial Telegram contact, a handoff to WhatsApp, a training dashboard, a personal deposit and a demand to cover a negative balance.
 - key: reddit-mar
   name: Firsthand r/Scams post, March
   date_label: March 14, 2024
@@ -68,6 +68,8 @@ evidence_facts:
 - source: appbot-warning
   fact: The warning lists App Optimization and ASO Expert among titles impersonators use.
 - source: reddit-feb
+  fact: The February poster says the first message came through Telegram, then the conversation moved to WhatsApp.
+- source: reddit-feb
   fact: The February poster says the training account required clicking through sets of app tasks.
 - source: reddit-feb
   fact: The February poster reports being asked to pay after the dashboard showed a negative balance.
@@ -75,13 +77,13 @@ evidence_facts:
   fact: The March poster describes a promise of pay in USDT for app store ratings tasks.
 ---
 
-If someone on WhatsApp offers you an Appbot job doing app optimization, don't follow their link or pay to start. Appbot says it does not approach people on WhatsApp or similar services to offer work. Type `appbot.co` yourself and start with the [official careers page](https://appbot.co/jobs/). The warning is about people using the company's name, not about the genuine Appbot running the offer.
+If someone on WhatsApp or Telegram offers you an Appbot job doing app optimization, don't follow their link or pay to start. Appbot says it does not approach people on WhatsApp or similar services to offer work. Type `appbot.co` yourself and start with the [official careers page](https://appbot.co/jobs/). The warning is about people using the company's name, not about the genuine Appbot running the offer.
 
 ## What the fake job offer looks like
 
 Appbot's warning lists titles such as "App Optimization," "ASO Expert" and "App Growth Specialist." One person posting on March 14, 2024, described a WhatsApp message about remote work and a handoff to someone claiming the work was for Appbot. They said the pitch promised USDT for short daily tasks that would supposedly help app store ratings. The post describes an approach, not a deposit or a loss.
 
-The February 3, 2024, poster described a training dashboard where names of apps appeared and the worker clicked through sets of tasks. They said they put in their own money after training. When the dashboard showed a negative balance, both the recruiter and purported support told them to cover it. That is the poster's account; we could not verify the transactions or a final loss.
+The February 3, 2024, poster said the first job message came through Telegram and that they were referred to someone on WhatsApp. They described a training dashboard where names of apps appeared and the worker clicked through sets of tasks. They said they put in their own money after training. When the dashboard showed a negative balance, both the recruiter and purported support told them to cover it. That is the poster's account; we could not verify the transactions or a final loss.
 
 ## Why the dashboard is not proof of wages
 
@@ -93,4 +95,4 @@ Appbot confirms the impersonation pattern in its warning, which is marked **edit
 
 ## If you were contacted or paid
 
-If you only received a message, don't use the sign-up link. Save the message and report the account in WhatsApp. Appbot's help article explains how to alert the company about a site using its name. If you sent money, stop sending it, keep the chat and transaction records, and contact the bank or payment service you used. Keep screenshots of the payment request and any demands for more. Don't pay someone offering to recover the money for a fee.
+If you only received a message, don't use the sign-up link. Save the message and report the account in the app where it contacted you. Appbot's help article explains how to alert the company about a site using its name. If you sent money, stop sending it, keep the chat and transaction records, and contact the bank or payment service you used. Keep screenshots of the payment request and any demands for more. Don't pay someone offering to recover the money for a fee.

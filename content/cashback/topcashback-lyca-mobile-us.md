@@ -3,7 +3,7 @@ title: 'Lyca Mobile US: Check the cashback before buying a backup line'
 seo_title: "Lyca Mobile US Prepaid Cashback Guide"
 description: Compare Lyca Mobile’s 18 GB prepaid price with the TopCashback US offer and its cap, then check activation and auto-renewal.
 date: 2026-12-20
-lastmod: 2026-12-20
+lastmod: 2026-12-24
 weight: 3
 ---
 
@@ -35,6 +35,8 @@ Use TopCashback US for a US purchase. If you're already a member, sign in rather
 
 In My LycaMobile, go to **Manage Payment**, expand **Auto-Renewal** and turn off the slider. Check that it remains off and save the confirmation alongside your order. If you can't confirm the setting, contact Lyca before the next charge. Turning off future renewal isn't the same as returning the order. The public cashback terms don't say that turning it off guarantees approval, so don't assume your cashback is protected either way.
 
+**Keeping it as a backup?** Lyca's plan terms say the SIM and assigned number expire after 60 days of non-use. Its [inactivity FAQ](https://www.lycamobile.us/en/faq/i-have-not-used-my-lyca-mobile-for-a-while-and-it-has-now-stopped-working-why-is-this/) says the clock is based on making calls or sending messages and that an automatically deactivated number cannot be reactivated. If you need to keep the number, don't leave it unused or assume data-only use counts.
+
 ## Step 4: Track the purchase and save the paperwork
 
 Open Earnings in the US account. **Tracked** means an entry exists. Pending or **In Progress** means it is still under review; even an approved purchase may not yet be available to withdraw. **Available** is the payout-ready stage often called payable. The merchant page gives up to seven days as a tracking guide and says to submit a Missing Cash Back Claim within 100 days of ordering if it doesn't track. Save the order number, date, amount and offer terms so you don't have to reconstruct them later. The US offer does not state a 90-day validation period.
@@ -48,6 +50,7 @@ A retailer purchase with stated reward terms is different from paying a contact 
 - [Lyca Mobile US: service terms and fees](https://www.lycamobile.us/en/termscondition/)
 - [Lyca Mobile US: eSIM setup](https://www.lycamobile.us/en/esim-usa/)
 - [Lyca Mobile US: manage auto-renewal](https://www.lycamobile.us/blog/en/how-to-enable-lyca-mobile-auto-renewal/)
+- [Lyca Mobile US: 60-day inactivity and reactivation FAQ](https://www.lycamobile.us/en/faq/i-have-not-used-my-lyca-mobile-for-a-while-and-it-has-now-stopped-working-why-is-this/)
 - [TopCashback US: cashback statuses](https://www.topcashback.com/help/cash-back-statuses/)
 
 ## Related guides

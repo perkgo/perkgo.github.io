@@ -47,7 +47,7 @@ sources:
     title: Terms of Service
     date: checked Dec 24, 2026
     url: https://stratacaptures.com/terms
-    supports: "Review and payment rules for recorded time, permission and privacy rules, independent work, and the permanent license over uploads."
+    supports: "Review and payment rules, recording restrictions on logos and brands, no edited or duplicate uploads, and the permanent license over uploads."
   - id: rate-report
     kind: independent
     publisher: Crypto.news
@@ -77,7 +77,13 @@ The first task pays in PI; [Pi's beta announcement](#source-beta) describes the 
 
 Strata says you keep ownership of the footage. The [terms](#source-strata-terms) also say that uploading grants Strata a **permanent, worldwide, royalty-free license** to use, copy, edit and license the footage to its customers, including for AI training and evaluation. The terms let you stop recording or delete your account. Don't assume closing your account takes back a license that the terms describe as permanent.
 
-Strata requires original recordings of your own work, permission from anyone else seen or heard, no recordings of children, and no private details or personal information on screen. Look at what the camera would pick up as you move and listen for voices in the background. Move mail, work badges, screens, and anything else that could identify someone out of view before starting. Don't film in a place where you don't have permission to record. If you can't make a clean recording without exposing someone else's information, skip the task.
+### Before you record
+
+- **Check the frame.** Keep logos and brands out of shot, even when they don't reveal personal information. Move mail, work badges, and screens with private details out of view. Check what the camera will pick up as you move.
+- **Check who can be seen or heard.** Get permission from other people who may appear or be heard. Don't record children or film where you don't have permission.
+- **Record your own work and upload it once, unedited.** Don't upload edited footage, the same recording twice, or footage you didn't make. If you can't keep private details out of the original recording, skip the task.
+
+[Strata's terms](#source-strata-terms) say recordings that break its terms or recording guide are not paid.
 
 ## How to check an offer sent to you
 

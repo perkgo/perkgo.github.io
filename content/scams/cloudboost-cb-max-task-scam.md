@@ -2,7 +2,7 @@
 title: 'CloudBoost and CB Max: Reported video-task scam'
 description: Two local news investigations describe pay-to-like offers that turned into cryptocurrency deposits and blocked withdrawals.
 date: 2026-12-20
-lastmod: 2026-12-20
+lastmod: 2026-12-24
 platform:
 - website
 scam_type:
@@ -10,8 +10,8 @@ scam_type:
 - like-for-pay
 - fake-job
 first_seen: '2025-07-23'
-last_checked: '2026-12-20'
-status: inactive
+last_checked: '2026-12-24'
+status: reported
 draft: false
 identifiers:
 - type: domain
@@ -52,14 +52,14 @@ glance:
 - label: Region
   detail: United States, with cases reported in Texas and Illinois
 - label: Time
-  detail: Participants told ABC7 it closed in August 2025.
+  detail: Participants told ABC7 the original CloudBoost operation closed in August 2025.
 - label: Loss
   detail: Nearly US$37,000, one participant's estimate to ABC7.
 - label: Status
-  detail: Reported inactive for the original operation; CB Max was named separately.
+  detail: Original CloudBoost operation reportedly closed; CB Max's current status is unverified.
 faq:
 - question: Is CloudBoost still running?
-  answer: ABC7's interviewees said the operation shut down in August 2025. KRIS 6 separately reported moves to CB Max; that does not establish that any named site is operating today.
+  answer: ABC7's interviewees said the original CloudBoost operation shut down in August 2025. KRIS 6 separately reported moves to CB Max; that does not establish that any named site is operating today.
 - question: Did anyone get money out?
   answer: A participant told KRIS 6 that she initially withdrew US$510. That early payment is distinct from later withdrawals the participant said were blocked.
 related_guide: paid-to-like-videos-scam
@@ -88,7 +88,7 @@ Hearing about a job from a friend made this case more persuasive than a cold mes
 
 The participant interviewed by KRIS 6 said she put in US$510 and initially got that deposit back. ABC7 reported another participant's account of starting with a US$500 cryptocurrency deposit. People interviewed by ABC7 described moving through tiers, with the idea that putting in more would bring better earnings. The reports describe cryptocurrency deposits but do not establish one common token or exchange for every person.
 
-The Better Business Bureau representative interviewed by KRIS 6 said some people encountered additional demands described as taxes or processing fees. She also described moves to a replacement platform called CB Max, where withdrawals were still denied. ABC7's interviewees said the operation shut down in August 2025 and they could no longer cash out. One person estimated a loss of nearly US$37,000; KRIS 6's interviewee separately reported losing about US$15,000.
+The Better Business Bureau representative interviewed by KRIS 6 said some people encountered additional demands described as taxes or processing fees. She also described moves to a replacement platform called CB Max, where withdrawals were still denied. ABC7's interviewees said the original CloudBoost operation shut down in August 2025 and they could no longer cash out. One person estimated a loss of nearly US$37,000; KRIS 6's interviewee separately reported losing about US$15,000.
 
 ## Why this one is a red flag
 
@@ -99,7 +99,7 @@ The Better Business Bureau representative interviewed by KRIS 6 said some people
 
 ## What the record shows
 
-ABC7 and KRIS 6 interviewed different participants. Their accounts support the pattern, but their loss figures are individual estimates rather than a total. The domains in the identifiers table come from public BBB submissions; those entries do not establish common ownership or whether the domains still resolve. The inactive label refers to the CloudBoost operation described as closed in August 2025, not every name it used.
+ABC7 and KRIS 6 interviewed different participants. Their accounts support the pattern, but their loss figures are individual estimates rather than a total. The domains in the identifiers table come from public BBB submissions; those entries do not establish common ownership or whether the domains still resolve. The reported shutdown concerns the original CloudBoost operation. The sources do not establish whether CB Max is active or inactive today.
 
 ## If you were contacted or paid
 
