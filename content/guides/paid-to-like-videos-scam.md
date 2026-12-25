@@ -3,7 +3,7 @@ title: Paid to like videos or watch YouTube? How the scam works
 seo_title: "Paid to Like Videos? How the Scam Works"
 description: Check a paid-to-like or video-watching offer before you share details, sign up, or send any money.
 date: 2026-12-20
-lastmod: 2026-12-20
+lastmod: 2026-12-25
 weight: 2
 ---
 
@@ -59,4 +59,3 @@ It is also worth checking whether you reused a password or gave the same details
 
 - [FBI Internet Crime Complaint Center: Scammers Defraud Individuals via Work-From-Home Scams](https://www.ic3.gov/PSA/2024/PSA240604/), for simple tasks, fake earnings interfaces, and payment demands.
 - [Scamwatch: Jobs and employment scams](https://www.scamwatch.gov.au/types-of-scams/jobs-and-employment-scams), for job offer warning signs and the possibility of an initial small payment.
-- [Federal Trade Commission: Paying to get paid (PDF)](https://search.ftc.gov/system/files/ftc_gov/pdf/task-scams-spotlight-2024.pdf), for reported offers to pay people to like videos and the later demands for deposits.

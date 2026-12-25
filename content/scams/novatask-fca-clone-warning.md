@@ -2,7 +2,7 @@
 title: 'NovaTask: FCA clone-firm warning'
 description: The UK’s financial regulator warned that NovaTask was impersonating a registered firm. This is a clone warning, not a verified job-loss case.
 date: 2026-12-20
-lastmod: 2026-12-20
+lastmod: 2026-12-25
 platform:
 - telegram
 - website
@@ -103,4 +103,4 @@ The FCA identifies the unauthorised clone and distinguishes it from the genuine 
 
 ## If you were contacted or paid
 
-Use the FCA Firm Checker through the regulator's site rather than a link from the message. Tell your bank or payment provider immediately if money moved. In England, Wales or Northern Ireland, contact [Report Fraud](https://www.reportfraud.police.uk/) and [send the clone details to the FCA](https://www.fca.org.uk/consumers/report-scam). The FCA warns about recovery firms that impersonate legitimate businesses.
+Use the FCA Firm Checker through the regulator's site rather than a link from the message. Tell your bank or payment provider immediately if money moved. If the fraud is happening now or another urgent exception applies, [call local police instead of using the online form](/report/#uk-if-the-fraud-is-happening-now). For routine reports in England, Wales or Northern Ireland, contact [Report Fraud](https://www.reportfraud.police.uk/) and [send the clone details to the FCA](https://www.fca.org.uk/consumers/report-scam). The FCA warns about recovery firms that impersonate legitimate businesses.

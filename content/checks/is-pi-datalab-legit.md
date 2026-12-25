@@ -3,7 +3,7 @@ title: "Does Pi DataLab pay? What to know before recording"
 seo_title: "Does Pi DataLab Pay? What to Know Before Recording"
 description: "Pi DataLab's first video task lists PI, not cash. Check who can take part, what counts for payment, and what rights Strata gets when you upload."
 date: 2026-12-24
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 last_checked: '2026-12-24'
 slug: is-pi-datalab-legit
 draft: false
@@ -16,9 +16,9 @@ faq:
   - question: "Can everyone see the Strata Captures task?"
     answer: "No. Pi Network says the first task is limited to eligible participants in selected regions. Open Pi DataLab from the Pi Browser home page and see what is offered to your account."
   - question: "Is the reported $8 an hourly wage?"
-    answer: "No. Crypto.news attributes the figure to a rate seen in one verified Nigerian account for one hour of approved English-language footage. It is not an hour of labor, a universal rate, or proof that anyone received a payment."
+    answer: "No. Crypto.news attributes the figure to a rate seen in one verified Nigerian account for one hour of approved footage with English narration. It is not an hour of labor, a universal rate, or proof that anyone received a payment."
   - question: "Who can use the videos I upload?"
-    answer: "Strata says you keep ownership, but uploading gives it a permanent, worldwide, royalty-free license to use, edit and license the recording to its customers. Check what is visible or audible before you upload."
+    answer: "Strata says you keep ownership, but uploading gives it a permanent, worldwide, royalty-free license to use, edit and license the recording to its customers. Strata's privacy policy says your team keeps recordings you already uploaded even if you delete your account. Check what is visible or audible before you upload."
 sources:
   - id: beta
     kind: official
@@ -47,14 +47,21 @@ sources:
     title: Terms of Service
     date: checked Dec 24, 2026
     url: https://stratacaptures.com/terms
-    supports: "Review and payment rules, recording restrictions on logos and brands, no edited or duplicate uploads, and the permanent license over uploads."
+    supports: "Review and payment rules, requirement to record your own real work anew with Strata Captures, recording restrictions on logos and brands, no edited or duplicate uploads, and the permanent license over uploads."
+  - id: strata-privacy
+    kind: primary
+    publisher: Strata Captures
+    title: Privacy Policy
+    date: checked Dec 25, 2026
+    url: https://stratacaptures.com/privacy
+    supports: "Deleting an account does not remove existing uploads; the contributor's team keeps those recordings as paid work."
   - id: rate-report
     kind: independent
     publisher: Crypto.news
     title: Reporting on the quoted rate for approved footage
     date: checked Dec 24, 2026
     url: https://crypto.news/pi-networks-ai-task-offers-up-to-8-what-does-an-hour-buy/
-    supports: "Attributes the $8 figure to TechMedia Africa's observation of one verified account in Nigeria. Not a record of a completed payment."
+    supports: "Attributes the $8 figure to TechMedia Africa's observation of one verified account in Nigeria for approved footage with English narration. Not a record of a completed payment."
 ---
 
 Pi DataLab is a real Pi Network beta. Pi says its first task, a video project for Strata Captures, pays eligible contributors in **PI for approved footage**, not cash. Seeing the offer, uploading a clip and actually receiving PI are three different things. If the task appears in your account, read the rate, review rules and recording license before you film anything.
@@ -69,19 +76,19 @@ Start on the **Pi Browser home page** and open Pi DataLab there. Pi says the Str
 
 [Strata's terms](#source-strata-terms) say each recording is reviewed and only time that passes review is paid, at the rate set for the contributor's team. Pi says the first task pays through Pi Network in PI. Pi DataLab's [participant page](#source-participant) describes monthly payments in general. That does not tell you when a particular Strata submission will be reviewed or on what day it will be paid. We found no independent verification of a completed payout for approved footage on this exact task.
 
-**The quoted $8 is not a wage for an hour of work.** [Crypto.news](#source-rate-report) attributes it to TechMedia Africa's observation of one verified Nigerian account, where the listed offer was $8 in PI for one approved hour of English-language footage. It is not a rate confirmed for your account, an earnings report, or a promise of cash. If you spend an hour setting up, filming and uploading but only 20 minutes of footage are accepted, the rate for approved footage applies to those 20 minutes, not the full hour. Check the terms shown in your own task rather than using a headline as a pay estimate.
+**The quoted $8 is not a wage for an hour of work.** [Crypto.news](#source-rate-report) attributes it to TechMedia Africa's observation of one verified Nigerian account, where the listed offer was $8 in PI for one hour of approved footage with English narration. It is not a rate confirmed for your account, an earnings report, or a promise of cash. If you spend an hour setting up, filming and uploading but only 20 minutes of footage are accepted, the rate for approved footage applies to those 20 minutes, not the full hour. Check the terms shown in your own task rather than using a headline as a pay estimate.
 
 The first task pays in PI; [Pi's beta announcement](#source-beta) describes the platform more broadly as designed for PI or other tokens launched on Pi, rather than fiat. A dollar figure used to describe a token reward is different from dollars arriving in a bank account. We can't establish a cash amount you would receive or a universal payout minimum for this project from the sources here.
 
 ## What Strata gets when you upload
 
-Strata says you keep ownership of the footage. The [terms](#source-strata-terms) also say that uploading grants Strata a **permanent, worldwide, royalty-free license** to use, copy, edit and license the footage to its customers, including for AI training and evaluation. The terms let you stop recording or delete your account. Don't assume closing your account takes back a license that the terms describe as permanent.
+Strata says you keep ownership of the footage. The [terms](#source-strata-terms) also say that uploading grants Strata a **permanent, worldwide, royalty-free license** to use, copy, edit and license the footage to its customers, including for AI training and evaluation. Strata's [privacy policy](#source-strata-privacy) says deleting your account does not delete recordings you already uploaded: your team keeps those recordings as paid work.
 
 ### Before you record
 
 - **Check the frame.** Keep logos and brands out of shot, even when they don't reveal personal information. Move mail, work badges, and screens with private details out of view. Check what the camera will pick up as you move.
 - **Check who can be seen or heard.** Get permission from other people who may appear or be heard. Don't record children or film where you don't have permission.
-- **Record your own work and upload it once, unedited.** Don't upload edited footage, the same recording twice, or footage you didn't make. If you can't keep private details out of the original recording, skip the task.
+- **Make a new recording of your own real work with Strata Captures.** Follow its recording guide and upload the footage once, unedited. Don't use old footage or someone else's recording. If you can't keep private details out of the original recording, skip the task.
 
 [Strata's terms](#source-strata-terms) say recordings that break its terms or recording guide are not paid.
 

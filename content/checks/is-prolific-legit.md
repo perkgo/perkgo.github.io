@@ -3,7 +3,7 @@ title: "Is Prolific legit? Who runs it, how study payments work, and what to che
 seo_title: "Is Prolific Legit? Study Payments and Safety"
 description: "Prolific is a real research platform. Learn what the waitlist, approval, and PayPal cash-out actually mean and how to spot suspicious studies or messages."
 date: 2026-12-20
-lastmod: 2026-12-20
+lastmod: 2026-12-25
 last_checked: '2026-12-20'
 slug: is-prolific-legit
 draft: false
@@ -82,7 +82,7 @@ sources:
     title: Why is my participant account on hold?
     date: Aug 14, 2026
     url: https://participant-help.prolific.com/en/articles/445072-why-is-my-participant-account-on-hold
-    supports: "Hold policy, appeal, approved funds and ban on buying or selling accounts."
+    supports: "Hold policy, appeal, cashing out below the usual minimum, pending rewards after approval, and ban on buying or selling accounts."
   - id: safety
     kind: official
     publisher: Prolific Participants
@@ -151,7 +151,7 @@ The normal withdrawal threshold is a combined **£6 or US$6**, with approved GBP
 ## Real complaints
 
 - **Payment evidence and waiting.** In a [Business Insider interview](#source-insider), one participant described receiving income from Prolific but also waiting more than a year for admission. That is one experience, not an estimate of the usual wait or a promise of earnings. Limited assignments are also consistent with Prolific's explanation of how studies are distributed.
-- **Restrictions and payout disputes.** A [BBB Scam Tracker submission](#source-complaint) describes a participant who said they received earlier study payments and were then blocked with no specific explanation. It is a self-report, not a regulator finding. [Prolific's policy](#source-hold) says it does not disclose specific fraud-check details, allows appeals, and says approved funds remain withdrawable even on a hold. Policy does not prove that a particular withdrawal worked.
+- **Restrictions and payout disputes.** A [BBB Scam Tracker submission](#source-complaint) describes a participant who said they received earlier study payments and were then blocked with no specific explanation. It is a self-report, not a regulator finding. [Prolific's policy](#source-hold) says it does not disclose specific fraud-check details and allows appeals. It says that if your account is on hold, you can cash out your approved balance even below the usual £6 or US$6 minimum. Pending rewards become withdrawable once the researcher approves them. This is Prolific's policy, not a guarantee that a particular withdrawal will go through.
 - **Review snapshots.** On December 20, 2026, [Trustpilot](#source-trustpilot) showed 4.5/5 from 16,525 reviews, including accounts of fast payments. On the same day, the [BBB profile](#source-bbb) we could match to Prolific Academic Ltd showed **Not Rated**. BBB said the Dover address was a registered agent and the business was outside that office's service area. No rating is not a clean bill of health. Neither source tells us how often participants go unpaid.
 
 ## Real vs fake
