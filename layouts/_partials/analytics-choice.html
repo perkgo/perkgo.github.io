@@ -1,5 +1,8 @@
 <section class="analytics-choice" id="analytics-choice" data-analytics-settings="{{ site.Params.analyticsMeasurementId }}" aria-labelledby="analytics-title" aria-describedby="analytics-description" hidden>
-  <div class="analytics-copy"><h2 id="analytics-title">Google Analytics choices</h2><a href="{{ "/privacy/" | relURL }}">Privacy</a></div>
-  <p id="analytics-description">Analytics cookies are off by default in some regions and on in others. Google can receive limited signals without cookies. You can turn analytics off here or in the footer.</p>
-  <div class="analytics-actions"><button type="button" data-analytics-decline>Turn off analytics</button><button type="button" data-analytics-allow>Allow analytics</button></div>
+  <div class="wrap analytics-inner">
+    <div class="analytics-copy"><h2 id="analytics-title" tabindex="-1">Analytics choices</h2><a href="{{ "/privacy/" | relURL }}">Privacy</a></div>
+    <button type="button" class="analytics-dismiss" data-analytics-dismiss aria-label="Dismiss analytics notice"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m4 4 8 8m0-8-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    <p id="analytics-description">Analytics cookies vary by region. Google may receive limited data without cookies.</p>
+    <div class="analytics-actions"><button type="button" data-analytics-decline>Turn off analytics</button><button type="button" data-analytics-allow>Allow analytics</button></div>
+  </div>
 </section>

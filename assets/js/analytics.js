@@ -6,7 +6,10 @@
   const decline = document.querySelector('[data-analytics-decline]');
   const allow = document.querySelector('[data-analytics-allow]');
   const status = document.querySelector('[data-analytics-status]');
-  if (location.origin !== 'https://perkgo.github.io' || !settings || !control || !off || !decline || !allow || !status) return;
+  const dismiss = document.querySelector('[data-analytics-dismiss]');
+  const title = document.getElementById('analytics-title');
+  const main = document.getElementById('main');
+  if (location.origin !== 'https://perkgo.github.io' || !settings || !control || !off || !decline || !allow || !status || !dismiss || !title || !main) return;
 
   const id = settings.dataset.analyticsSettings;
   const key = 'perkgo.analytics.v1';
@@ -74,15 +77,23 @@
     control.setAttribute('aria-expanded', String(!settings.hidden));
   }
 
-  function finish(value) {
-    const restoreFocus = openedFromControl || settings.contains(document.activeElement) || document.activeElement === off;
-    choice = value;
+  function closeSettings() {
+    const active = document.activeElement;
+    const focusInSettings = settings.contains(active);
     settings.hidden = true;
     render();
-    if (restoreFocus) {
+    if (focusInSettings) {
+      if (openedFromControl) control.focus();
+      else main.focus({preventScroll: true});
+    } else if (active === off && off.hidden) {
       control.focus({preventScroll: true});
     }
     openedFromControl = false;
+  }
+
+  function finish(value) {
+    choice = value;
+    closeSettings();
   }
 
   function clearAnalyticsCookies() {
@@ -138,10 +149,21 @@
   settings.hidden = choice !== 'default';
   render();
   control.addEventListener('click', () => {
-    settings.hidden = !settings.hidden;
-    openedFromControl = !settings.hidden;
+    if (!settings.hidden && openedFromControl) {
+      closeSettings();
+      return;
+    }
+    settings.hidden = false;
+    openedFromControl = true;
     render();
-    if (openedFromControl) decline.focus({preventScroll: true});
+    settings.scrollIntoView({block: 'start'});
+    title.focus({preventScroll: true});
+  });
+  dismiss.addEventListener('click', closeSettings);
+  settings.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || event.defaultPrevented) return;
+    event.preventDefault();
+    closeSettings();
   });
   off.addEventListener('click', withdraw);
   decline.addEventListener('click', withdraw);

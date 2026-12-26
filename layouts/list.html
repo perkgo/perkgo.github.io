@@ -2,7 +2,7 @@
 <div class="wrap listing"><header class="pagehead"><p class="eyebrow">Perkgo / {{ if in (slice "taxonomy" "term") .Kind }}Topics{{ else }}Library{{ end }}</p><h1>{{ .Title }}</h1><p>{{ .Description | default site.Params.description }}</p></header>
 {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
 {{ if eq .Kind "taxonomy" }}
-<ul class="tags">{{ range .Data.Terms.Alphabetical }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} ({{ .Count }})</a></li>{{ else }}<li>No published entries yet.</li>{{ end }}</ul>
+<ul class="tags">{{ range where .Data.Terms.Alphabetical "Page.Params.canonical_page" nil }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} ({{ .Count }})</a></li>{{ else }}<li>No published entries yet.</li>{{ end }}</ul>
 {{ else }}
 {{ $items := .RegularPages.ByWeight }}{{ if eq .Section "scams" }}{{ $items = sort .RegularPages "Params.archive_date" "desc" }}{{ end }}
 {{ if eq .Section "checks" }}{{ $items = sort .RegularPages.ByWeight "Date" "desc" }}{{ end }}

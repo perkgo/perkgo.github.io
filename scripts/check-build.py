@@ -35,7 +35,9 @@ REFERRAL_URLS = {
 DISCLOSURE = ('Disclosure: this is our TopCashback referral link. If you join through it, '
               'we may get a referral bonus. Your cashback and price stay the same.')
 REQUIRED = {'/', '/about/', '/contact/', '/privacy/', '/terms/', '/editorial-policy/', '/report/', '/guides/', '/cashback/', '/scams/', '/platform/', '/scam-type/', '/ads.txt', '/robots.txt', '/sitemap.xml', '/404.html'}
+CANONICAL_OVERRIDES = {'/scam-type/fake-job/': '/scam-type/task-scam/'}
 REQUIRED |= set(CASHBACK_EXPANSION) | {'/affiliate-disclosure/', '/checks/'}
+REQUIRED |= CANONICAL_OVERRIDES.keys() | CANONICAL_OVERRIDES.values()
 LEGACY = ('sub' + 'rick', 'zrctos' + '278', 'saw' + 'oax')
 WORD = re.compile(r"\b[^\W_]+(?:[’'-][^\W_]+)*\b")
 
@@ -81,6 +83,7 @@ class Page(HTMLParser):
         self.canonical = self.lang = ''
         self.referrals, self.footer_links, self.disclosures = [], [], []
         self.in_footer = self.in_disclosure = False
+        self.in_main, self.main_links = False, []
         self.section = None
         self.in_head = self.in_schema = self.in_article = self.in_body_copy = False
         self.paragraphs = 0
@@ -120,6 +123,8 @@ class Page(HTMLParser):
                 self.scripts.append((a, self.in_head))
         if tag == 'footer':
             self.in_footer = True
+        if tag == 'main':
+            self.in_main = True
         if tag == 'template' and 'data-perkgo-ad-slot' in a:
             self.ad_template_count += 1
             self.in_ad_template = True
@@ -127,6 +132,8 @@ class Page(HTMLParser):
             link = a.get('href') or a.get('src')
             if link:
                 self.links.append(link)
+                if tag == 'a' and self.in_main:
+                    self.main_links.append(link)
                 if tag == 'a' and self.in_footer:
                     self.footer_links.append(link)
                 if tag == 'a' and '/ref/' in urlsplit(link).path:
@@ -173,6 +180,8 @@ class Page(HTMLParser):
             self.check_verdict_depth -= 1
         if tag == 'footer':
             self.in_footer = False
+        if tag == 'main':
+            self.in_main = False
         if tag == 'p':
             self.in_disclosure = False
         if self.case_depth and tag in CASE_BLOCKS:
@@ -228,7 +237,7 @@ def check_seo(pages, check):
             key = ' '.join(text.split()).casefold()
             previous = seen[field].setdefault(key, path)
             check(previous == path, f'{path}: SEO duplicate {field} (also on {previous})')
-    check(checked > 0, 'SEO: no indexable HTML pages found')
+    check(checked > 0, 'SEO: no content HTML pages found')
     return checked
 
 
@@ -293,9 +302,10 @@ def main():
     for path, page in pages.items():
         check(page.footer_links.count('/affiliate-disclosure/') == 1, f'{path}: affiliate disclosure missing from footer')
         check(path in {'/', '/404.html'} or re.fullmatch(r'/(?:[a-z0-9-]+/)+', path), f'Invalid HTML route: {path}')
-        check(page.lang == 'en-US' and page.canonical == BASE + path, f'{path}: incorrect language or canonical')
+        canonical = BASE + CANONICAL_OVERRIDES.get(path, path)
+        check(page.lang == 'en-US' and page.canonical == canonical, f'{path}: incorrect language or canonical')
         check(all(page.meta.get(key) for key in ('description','og:title','og:description','og:type','og:image','og:image:alt')), f'{path}: metadata missing')
-        check(page.meta.get('og:url') == BASE + path and page.meta.get('og:locale') == 'en_US', f'{path}: OG url/locale differs')
+        check(page.meta.get('og:url') == canonical and page.meta.get('og:locale') == 'en_US', f'{path}: OG url/locale differs')
         check(urlsplit(page.meta.get('og:image', '')).path in files, f'{path}: OG image missing')
         schema = {node['@type']: node for item in page.schemas for node in json.loads(item)['@graph']}
         check({'Organization','BreadcrumbList'} <= schema.keys(), f'{path}: Organization or BreadcrumbList missing')
@@ -323,7 +333,7 @@ def main():
                         check(BASE in script_file.read_text(), f'{path}: slot controller must target production origin')
         check(len(page.scripts) == len(expected_scripts), f'{path}: unexpected script')
         page_markup = files[path].read_text()
-        check('data-analytics-settings=' + MEASUREMENT_ID in page_markup and all(marker in page_markup for marker in ('data-analytics-control', 'data-analytics-off', 'data-analytics-decline', 'data-analytics-allow')),
+        check('data-analytics-settings=' + MEASUREMENT_ID in page_markup and all(marker in page_markup for marker in ('data-analytics-control', 'data-analytics-off', 'data-analytics-decline', 'data-analytics-allow', 'data-analytics-dismiss')),
               f'{path}: consent UI or measurement ID missing')
         check('feedback-dialog' in page.ids and 'feedback-message' in page.ids and 'feedback-email' in page.ids,
               f'{path}: feedback form markup missing')
@@ -400,11 +410,25 @@ def main():
             target, fragment = unquote(parts.path), unquote(parts.fragment)
             link_count += 1
             check(target in files, f'{path}: broken internal link {link}')
+            check(target not in CANONICAL_OVERRIDES or link.startswith('#'), f'{path}: use the primary URL instead of {link}')
             if fragment and target in pages:
                 check(fragment in pages[target].ids, f'{path}: broken fragment {link}')
     check(guides >= 5 and cashback >= 2, 'First content batch is incomplete')
     sitemap = {e.text for e in ElementTree.parse(files['/sitemap.xml']).findall('.//{*}loc')}
-    check({BASE + path for path in pages if path != '/404.html'} == sitemap, 'Sitemap does not match the public HTML route set')
+    indexable = pages.keys() - CANONICAL_OVERRIDES.keys() - {'/404.html'}
+    check({BASE + path for path in indexable} == sitemap, 'Sitemap does not match the canonical public HTML routes')
+    for duplicate, primary in CANONICAL_OVERRIDES.items():
+        check(duplicate in pages, f'{duplicate}: retained route must serve HTML, not a redirect')
+        check(primary in indexable, f'{primary}: primary route must be indexable')
+        if duplicate in pages and primary in pages:
+            check('noindex' not in pages[duplicate].meta.get('robots', '').lower(),
+                  f'{duplicate}: consolidation must use canonical, not noindex')
+            primary_cases = [link for link in pages[primary].main_links if CASE_ROUTE.fullmatch(link)]
+            retained_cases = [link for link in pages[duplicate].main_links if CASE_ROUTE.fullmatch(link)]
+            check(bool(primary_cases) and retained_cases == primary_cases,
+                  f'{duplicate}: case list differs from {primary}; review whether these should still consolidate')
+            check(primary in pages[duplicate].main_links, f'{duplicate}: link to primary route missing')
+            check(primary in pages['/scam-type/'].main_links, f'/scam-type/: link to {primary} missing')
     for path, file in files.items():
         if file.suffix in {'.html','.xml','.txt','.css','.svg'}:
             check(not any(value in file.read_text().lower() for value in LEGACY), f'{path}: legacy site marker')
@@ -421,7 +445,7 @@ def main():
     if errors:
         print('\n'.join(errors), file=sys.stderr)
         raise SystemExit(1)
-    print(f'PASS: SEO metadata on {seo_pages} indexable HTML pages')
+    print(f'PASS: SEO metadata on {seo_pages} content HTML pages')
     print(f'PASS: {len(pages)} HTML pages, {link_count} internal reference occurrences, {checks} checks')
 
 

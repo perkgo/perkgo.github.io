@@ -28,7 +28,7 @@
     {{ if or (not .value) (not (in (slice "bot" "channel" "domain") .type)) (strings.Contains .value "://") (strings.Contains (replace .value "[.]" "") ".") (strings.Contains .value "/") }}{{ errorf "Case identifier must be non-clickable and defanged: %s" $case.File.Path }}{{ end }}
   {{ end }}
 {{ end }}
-<div class="wrap article-wrap">
+<div class="wrap article-wrap article-wrap--reading">
   <div class="article-grid">{{ partial "pagehead.html" . }}</div>
   <div class="article-grid"><article class="prose">
   {{ if not $example }}

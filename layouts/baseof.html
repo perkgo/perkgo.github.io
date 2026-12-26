@@ -14,6 +14,13 @@
     {{ end }}
   {{ end }}
   {{ $url := .Permalink | default ("404.html" | absURL) }}
+  {{ with .Params.canonical_page }}
+    {{ with site.GetPage . }}
+      {{ $url = .Permalink }}
+    {{ else }}
+      {{ errorf "Unknown canonical page %q for %s" . $.RelPermalink }}
+    {{ end }}
+  {{ end }}
   {{ $article := and .IsPage (in (slice "guides" "cashback" "scams" "checks") .Section) }}
   <title>{{ $title }}</title>
   <meta name="description" content="{{ $description }}">
@@ -65,7 +72,8 @@
     </details>
   </div>
 </div></header>
-<main id="main">{{ block "main" . }}{{ end }}</main>
+{{ partial "analytics-choice.html" . }}
+<main id="main" tabindex="-1">{{ block "main" . }}{{ end }}</main>
 <footer class="footer"><div class="wrap footrow">
 <div><a class="brand" href="{{ "/" | relURL }}">Perkgo<span>.</span></a><p>Independent guides for safer online decisions.</p></div>
 <nav aria-label="Footer">
@@ -76,7 +84,6 @@
 <button type="button" class="analytics-control" data-analytics-control aria-controls="analytics-choice" aria-expanded="false" hidden>Analytics settings</button></div>
 <p class="sr-only" data-analytics-status role="status"></p></div>
 </div></footer>
-{{ partial "analytics-choice.html" . }}
 {{ partial "feedback.html" . }}
 </body>
 </html>

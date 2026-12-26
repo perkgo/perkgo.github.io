@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{ $article := in (slice "guides" "cashback") .Section }}
-<div class="wrap article-wrap">
+<div class="wrap article-wrap{{ if $article }} article-wrap--reading{{ end }}">
   {{ if $article }}<div class="article-grid">{{ partial "pagehead.html" . }}</div>{{ else }}{{ partial "pagehead.html" . }}{{ end }}
   <div class="{{ if $article }}article-grid{{ end }}"><article class="prose">
   {{ if $article }}{{ partial "article-body.html" (dict "page" . "count" 2) }}{{ else }}{{ .Content }}{{ end }}
