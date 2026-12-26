@@ -51,7 +51,7 @@
         matches.length > limit ? `Showing the first ${limit} of ${matches.length} results.` :
         `${matches.length} ${matches.length === 1 ? 'result' : 'results'}.`;
     } catch {
-      if (current === request) status.textContent = 'Search is unavailable right now. You can still browse by channel or scam type.';
+      if (current === request) status.textContent = 'Search is unavailable right now. Browse the scam archive for channels and scam types.';
     }
   });
   input.addEventListener('search', () => {
@@ -62,5 +62,23 @@
       status.textContent = '';
     }
   });
-  section.hidden = false;
+  section.querySelectorAll('[data-search-example]').forEach(button => {
+    button.addEventListener('click', () => {
+      input.value = button.textContent.trim();
+      form.requestSubmit();
+    });
+  });
+  section.querySelector('.search-no-js').hidden = true;
+  form.hidden = false;
+
+  function focusSearch() {
+    if (location.hash === '#site-search') input.focus({preventScroll: true});
+  }
+  window.addEventListener('hashchange', focusSearch);
+  document.querySelectorAll('.nav-search').forEach(link => {
+    link.addEventListener('click', () => {
+      if (new URL(link.href).pathname === location.pathname) requestAnimationFrame(focusSearch);
+    });
+  });
+  window.addEventListener('pageshow', () => requestAnimationFrame(focusSearch));
 })();

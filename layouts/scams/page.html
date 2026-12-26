@@ -27,9 +27,9 @@
     {{ if or (not .value) (not (in (slice "bot" "channel" "domain") .type)) (strings.Contains .value "://") (strings.Contains (replace .value "[.]" "") ".") (strings.Contains .value "/") }}{{ errorf "Case identifier must be non-clickable and defanged: %s" $case.File.Path }}{{ end }}
   {{ end }}
 {{ end }}
-<div class="wrap article-wrap article-wrap--reading">
+<div class="wrap article-wrap article-wrap--reading article-wrap--toc">
   <div class="article-grid">{{ partial "pagehead.html" . }}</div>
-  <div class="article-grid"><article class="prose"{{ if not .Draft }} data-pagefind-body{{ end }}>
+  <div class="article-grid reading-layout">{{ partial "toc.html" . }}<article class="prose"{{ if not .Draft }} data-pagefind-body{{ end }}>
   {{ if not $example }}
   <section class="case-glance" aria-labelledby="at-a-glance"><h2 id="at-a-glance">At a glance</h2><ul>{{ range .Params.glance }}<li><strong>{{ .label }}:</strong> {{ .detail }}</li>{{ end }}</ul></section>
   {{ end }}
@@ -65,6 +65,7 @@
     </ul>
   </section>
   {{ end }}
+  {{ partial "toc-back.html" . }}
   {{ partial "article-footer.html" . }}
   </article><aside class="rail" aria-hidden="true">{{ partial "ad.html" "rail" }}</aside></div>
 </div>

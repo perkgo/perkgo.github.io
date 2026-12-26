@@ -1,0 +1,3 @@
+<a class="nav-search" href="{{ if not .IsHome }}{{ if eq .RelPermalink ("/scams/" | relURL) }}{{ .RelPermalink }}{{ else }}{{ "/" | relURL }}{{ end }}{{ end }}#site-search" aria-label="Search Perkgo articles">
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/></svg>
+</a>

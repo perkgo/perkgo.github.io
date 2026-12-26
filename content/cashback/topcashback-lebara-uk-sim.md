@@ -5,6 +5,7 @@ description: Compare Uswitch and Confused.com before taking out a low-data Lebar
 date: 2026-12-20
 lastmod: 2026-12-23
 weight: 4
+region: ["uk"]
 ---
 
 If you live in the UK and need a spare number or a small monthly data allowance, a rolling Lebara SIM-only plan can make more sense than a long contract. It suits a second handset or a phone that spends most of its time on Wi-Fi. Start with a physical SIM if your handset takes one and the offer doesn't explicitly include eSIM.

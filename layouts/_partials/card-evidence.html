@@ -1,0 +1,3 @@
+{{ $evidence := .evidence }}
+<li class="evidence--{{ $evidence.badgeTone | default $evidence.tone }}"{{ if and .case (eq .page.Params.verdict "alleged-in-court") }} aria-label="{{ $evidence.badge }}: {{ lower $evidence.label }}"{{ end }}>{{ partial "evidence-icon.html" ($evidence.badgeIcon | default $evidence.icon) }}<span>{{ $evidence.badge }}</span>{{ if $evidence.official }}<span class="evidence-official">Official</span>{{ end }}</li>
+{{ if .page.Draft }}<li>Review draft</li>{{ end }}

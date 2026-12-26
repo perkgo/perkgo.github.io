@@ -1,7 +1,7 @@
 {{ $article := and .IsPage (in (slice "guides" "cashback" "scams") .Section) }}
 <header class="pagehead{{ if $article }} article-head{{ end }}">
   <p class="eyebrow">{{ if not .CurrentSection.IsHome }}<a href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.Title }}</a>{{ else }}Perkgo{{ end }}</p>
-  <h1{{ if $article }} data-pagefind-meta="title"{{ end }}>{{ .Title }}</h1>
+  <h1{{ if .Params.author_profile }} id="person"{{ end }}{{ if $article }} data-pagefind-meta="title"{{ end }}>{{ .Title }}</h1>
   {{ if eq .Section "scams" }}{{ partial "verdict.html" . }}{{ end }}
   <p>{{ .Description }}</p>
   {{ if $article }}{{ partial "review-line.html" . }}{{ end }}

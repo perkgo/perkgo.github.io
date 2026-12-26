@@ -1,0 +1,21 @@
+{{- $p := .page -}}
+{{- $items := slice (dict "name" "Home" "href" site.Home.RelPermalink "url" site.Home.Permalink) -}}
+{{- if not $p.IsHome -}}
+  {{- if and .article $p.CurrentSection (not $p.CurrentSection.IsHome) -}}
+    {{- with $p.CurrentSection -}}{{- $items = $items | append (dict "name" .Title "href" .RelPermalink "url" .Permalink) -}}{{- end -}}
+  {{- end -}}
+  {{- if in (slice "taxonomy" "term") $p.Kind -}}
+    {{- $taxonomy := cond (eq $p.Kind "term") $p.Parent $p -}}
+    {{- $section := "/scams" -}}
+    {{- if eq $taxonomy.Data.Plural "region" -}}{{- $section = "/cashback" -}}{{- end -}}
+    {{- with site.GetPage $section -}}{{- $items = $items | append (dict "name" .Title "href" .RelPermalink "url" .Permalink) -}}{{- end -}}
+    {{- if eq $p.Kind "term" -}}
+      {{- $name := $taxonomy.Title -}}
+      {{- if eq $taxonomy.Data.Plural "platform" -}}{{- $name = "Channels" -}}{{- end -}}
+      {{- if eq $taxonomy.Data.Plural "region" -}}{{- $name = "Regions" -}}{{- end -}}
+      {{- $items = $items | append (dict "name" $name "href" $taxonomy.RelPermalink "url" $taxonomy.Permalink) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $items = $items | append (dict "name" $p.Title "href" $p.RelPermalink "url" (.url | default $p.Permalink)) -}}
+{{- end -}}
+{{- return $items -}}

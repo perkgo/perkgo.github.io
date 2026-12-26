@@ -5,6 +5,7 @@ description: Find out when to file a Missing Cash Back Claim, what to check firs
 date: 2026-12-20
 lastmod: 2026-12-20
 weight: 1
+region: ["us"]
 ---
 
 If a purchase has not appeared in Earnings, TopCashback US says tracking can take up to seven days. If it still hasn't appeared after that, check that you clicked through TopCashback US just before ordering and didn't use an unapproved coupon or promotion. If the purchase should have qualified, file a Missing Cash Back Claim in your account.

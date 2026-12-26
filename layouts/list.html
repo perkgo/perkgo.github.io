@@ -1,15 +1,29 @@
 {{ define "main" }}
-<div class="wrap listing"><header class="pagehead">{{ if eq .Kind "term" }}<nav class="eyebrow topic-trail" aria-label="Breadcrumb"><a href="{{ "/scams/" | relURL }}">Scam reports</a><span aria-hidden="true">›</span><span aria-current="page">{{ .Title }}</span></nav>{{ else }}<p class="eyebrow">Perkgo / {{ if eq .Kind "taxonomy" }}Topics{{ else }}Library{{ end }}</p>{{ end }}<h1>{{ .Title }}</h1><p>{{ .Description | default site.Params.description }}</p></header>
+<div class="wrap listing"><header class="pagehead">{{ if in (slice "term" "taxonomy") .Kind }}{{ partial "breadcrumbs.html" . }}{{ else }}<p class="eyebrow">Perkgo / Library</p>{{ end }}<h1>{{ .Title }}</h1><p>{{ .Description | default site.Params.description }}</p></header>
 {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
 {{ if eq .RelPermalink ("/scams/" | relURL) }}
   {{ partial "archive-search.html" . }}
-  <nav class="archive-browse" aria-label="Browse by channel or type">
-    <p>Browse by channel / type</p>
-    <ul class="tags"><li><a href="{{ "/platform/" | relURL }}">Channels</a></li><li><a href="{{ "/scam-type/" | relURL }}">Scam types</a></li></ul>
+  <nav class="archive-browse" id="browse-topics" aria-label="Browse by channel or type">
+    {{ with site.GetPage "/platform" }}
+    <h2><a href="{{ .RelPermalink }}">Channels</a></h2>
+    {{ partial "term-chips.html" (dict "terms" .Data.Terms.Alphabetical) }}
+    {{ end }}
+    {{ with site.GetPage "/scam_type" }}
+    <h2><a href="{{ .RelPermalink }}">Scam types</a></h2>
+    {{ partial "term-chips.html" (dict "terms" .Data.Terms.ByCount "labels" (dict "task-scam" "Task scam" "like-for-pay" "Like-for-pay" "clone-firm" "Clone firm")) }}
+    {{ end }}
   </nav>
 {{ end }}
+{{ if eq .RelPermalink ("/cashback/" | relURL) }}
+  {{ with site.GetPage "/region" }}
+  <nav class="archive-browse" aria-label="Cashback by region">
+    <h2>Browse by region</h2>
+    {{ partial "term-chips.html" (dict "terms" .Data.Terms.Alphabetical) }}
+  </nav>
+  {{ end }}
+{{ end }}
 {{ if eq .Kind "taxonomy" }}
-<ul class="tags">{{ range where .Data.Terms.Alphabetical "Page.Params.canonical_page" nil }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} ({{ .Count }})</a></li>{{ else }}<li>No published entries yet.</li>{{ end }}</ul>
+{{ partial "term-chips.html" (dict "terms" .Data.Terms.Alphabetical) }}
 {{ else }}
 {{ $items := .RegularPages.ByWeight }}{{ if eq .Section "scams" }}{{ $items = sort .RegularPages "Params.archive_date" "desc" }}{{ end }}
 {{ if eq .Section "checks" }}{{ $items = sort .RegularPages.ByWeight "Date" "desc" }}{{ end }}

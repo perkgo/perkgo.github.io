@@ -5,6 +5,7 @@ description: Compare Lyca Mobile’s 18 GB prepaid price with the TopCashback US
 date: 2026-12-20
 lastmod: 2026-12-24
 weight: 3
+region: ["us"]
 ---
 
 If you live in the US and need a second number or temporary data for an unlocked phone, Lyca Mobile's prepaid plan is worth comparing. It could suit a short gap between carriers or a spare device you keep around for calls and maps. It is less useful if you need reliable service in a particular location and haven't checked coverage there.

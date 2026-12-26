@@ -1,11 +1,19 @@
-{{ $headings := partial "toc-headings.html" .page.Fragments.Headings }}
-{{ if eq .page.Section "checks" }}
-  {{ with .page.Params.faq }}{{ $headings = $headings | append (dict "id" "faq" "title" "FAQ") }}{{ end }}
-  {{ with .page.Params.sources }}{{ $headings = $headings | append (dict "id" "sources" "title" "Sources") }}{{ end }}
+{{ $headings := partial "toc-headings.html" .Fragments.Headings }}
+{{ if eq .Section "scams" }}
+  {{ $start := slice }}{{ $end := slice }}
+  {{ $example := eq .File.ContentBaseName "example-draft" }}
+  {{ if not $example }}{{ $start = $start | append (dict "id" "at-a-glance" "title" "At a glance") }}{{ end }}
+  {{ with .Params.identifiers }}{{ $start = $start | append (dict "id" "identifiers" "title" "Identifiers") }}{{ end }}
+  {{ with .Params.faq }}{{ $end = $end | append (dict "id" "faq" "title" "FAQ") }}{{ end }}
+  {{ if not $example }}{{ $end = $end | append (dict "id" "related" "title" "Related reports") }}{{ end }}
+  {{ $end = $end | append (dict "id" "sources" "title" "Sources") }}
+  {{ if not $example }}{{ $end = $end | append (dict "id" "next-steps" "title" "What to read next") }}{{ end }}
+  {{ $headings = $start | append $headings | append $end }}
+{{ else if eq .Section "checks" }}
+  {{ with .Params.faq }}{{ $headings = $headings | append (dict "id" "faq" "title" "FAQ") }}{{ end }}
+  {{ with .Params.sources }}{{ $headings = $headings | append (dict "id" "sources" "title" "Sources") }}{{ end }}
 {{ end }}
-<nav class="article-toc{{ if .compact }} article-toc--compact{{ end }}" id="contents" tabindex="-1" aria-label="On this page" data-pagefind-ignore>
-  {{ if not .compact }}
+<nav class="article-toc" id="contents" tabindex="-1" aria-label="On this page" data-pagefind-ignore>
   <div class="toc-expanded"><strong>On this page</strong>{{ partial "toc-links.html" $headings }}</div>
-  {{ end }}
   <details class="toc-disclosure"><summary>On this page</summary>{{ partial "toc-links.html" $headings }}</details>
 </nav>

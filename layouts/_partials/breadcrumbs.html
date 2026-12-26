@@ -1,0 +1,5 @@
+<nav class="topic-trail" aria-label="Breadcrumb">
+  <ol>{{ range $i, $item := partial "breadcrumb-items.html" (dict "page" .) }}
+    <li>{{ if $i }}<span aria-hidden="true">›</span>{{ end }}{{ if eq $item.href $.RelPermalink }}<span aria-current="page">{{ $item.name }}</span>{{ else }}<a href="{{ $item.href }}">{{ $item.name }}</a>{{ end }}</li>
+  {{ end }}</ol>
+</nav>

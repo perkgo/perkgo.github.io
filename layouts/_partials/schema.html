@@ -1,19 +1,16 @@
 {{ $p := .page }}
 {{ $home := site.Home.Permalink }}
 {{ $org := printf "%s#organization" $home }}
-{{ $crumb := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" $home) }}
-{{ if not $p.IsHome }}
-  {{ if and .article $p.CurrentSection (not $p.CurrentSection.IsHome) }}
-    {{ $crumb = $crumb | append (dict "@type" "ListItem" "position" 2 "name" $p.CurrentSection.Title "item" $p.CurrentSection.Permalink) }}
-  {{ end }}
-  {{ if eq $p.Kind "term" }}
-    {{ with $p.Parent }}{{ $crumb = $crumb | append (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink) }}{{ end }}
-  {{ end }}
-  {{ $crumb = $crumb | append (dict "@type" "ListItem" "position" (add 1 (len $crumb)) "name" $p.Title "item" .url) }}
+{{ $crumb := slice }}
+{{ range $i, $item := partial "breadcrumb-items.html" . }}
+  {{ $crumb = $crumb | append (dict "@type" "ListItem" "position" (add 1 $i) "name" $item.name "item" $item.url) }}
 {{ end }}
 {{ $graph := slice (dict "@type" "Organization" "@id" $org "name" site.Title "url" $home "logo" (printf "%s?v=2" ("favicon-512x512.png" | absURL))) (dict "@type" "BreadcrumbList" "itemListElement" $crumb) }}
 {{ if .article }}
-  {{ $graph = $graph | append (dict "@type" "Article" "headline" $p.Title "description" .description "mainEntityOfPage" .url "inLanguage" "en-US" "author" (dict "@id" $org) "publisher" (dict "@id" $org) "datePublished" ($p.Date.Format "2006-01-02") "dateModified" ($p.Lastmod.Format "2006-01-02")) }}
+  {{ $graph = $graph | append (dict "@type" "Article" "headline" $p.Title "description" .description "mainEntityOfPage" .url "inLanguage" "en-US" "author" (partial "author-person.html" $p) "publisher" (dict "@id" $org) "datePublished" ($p.Date.Format "2006-01-02") "dateModified" ($p.Lastmod.Format "2006-01-02")) }}
+{{ end }}
+{{ if $p.Params.author_profile }}
+  {{ $graph = $graph | append (dict "@type" "ProfilePage" "mainEntity" (partial "author-person.html" $p)) }}
 {{ end }}
 {{ if and $p.IsPage (in (slice "scams" "checks") $p.Section) $p.Params.faq }}
   {{ $questions := slice }}

@@ -2,6 +2,7 @@
 """Check production. Optionally check every draft using --draft-output DIR."""
 import argparse
 import base64
+from datetime import datetime
 import gzip
 import hashlib
 from html.parser import HTMLParser
@@ -37,7 +38,7 @@ DISCLOSURE = ('Disclosure: this is our TopCashback referral link. If you join th
               'we may get a referral bonus. Your cashback and price stay the same.')
 REQUIRED = {'/', '/about/', '/contact/', '/privacy/', '/terms/', '/editorial-policy/', '/report/', '/guides/', '/cashback/', '/scams/', '/platform/', '/scam-type/', '/ads.txt', '/robots.txt', '/sitemap.xml', '/404.html'}
 CANONICAL_OVERRIDES = {'/scam-type/fake-job/': '/scam-type/task-scam/'}
-REQUIRED |= set(CASHBACK_EXPANSION) | {'/affiliate-disclosure/', '/checks/'}
+REQUIRED |= set(CASHBACK_EXPANSION) | {'/affiliate-disclosure/', '/checks/', '/authors/rob/', '/cashback/region/', '/cashback/region/uk/', '/cashback/region/us/'}
 REQUIRED |= CANONICAL_OVERRIDES.keys() | CANONICAL_OVERRIDES.values()
 LEGACY = ('sub' + 'rick', 'zrctos' + '278', 'saw' + 'oax')
 WORD = re.compile(r"\b[^\W_]+(?:[’'-][^\W_]+)*\b")
@@ -337,18 +338,30 @@ def main():
         canonical = BASE + CANONICAL_OVERRIDES.get(path, path)
         check(page.lang == 'en-US' and page.canonical == canonical, f'{path}: incorrect language or canonical')
         check(all(page.meta.get(key) for key in ('description','og:title','og:description','og:type','og:image','og:image:alt')), f'{path}: metadata missing')
+        check(page.meta.get('twitter:card') == 'summary_large_image', f'{path}: Twitter card missing')
         check(page.meta.get('og:url') == canonical and page.meta.get('og:locale') == 'en_US', f'{path}: OG url/locale differs')
         check(urlsplit(page.meta.get('og:image', '')).path in files, f'{path}: OG image missing')
         schema = {node['@type']: node for item in page.schemas for node in json.loads(item)['@graph']}
         check({'Organization','BreadcrumbList'} <= schema.keys(), f'{path}: Organization or BreadcrumbList missing')
-        is_article = path.count('/') == 3 and path.startswith(('/guides/','/cashback/','/scams/'))
+        is_article = path != '/cashback/region/' and path.count('/') == 3 and path.startswith(('/guides/','/cashback/','/scams/'))
         indexed_article = is_article or bool(CHECK_ROUTE.fullmatch(path))
         if indexed_article:
             article_paths.add(path)
+            author = schema.get('Article', {}).get('author', {})
+            check(author.get('@type') == 'Person' and author.get('name') == 'Rob' and
+                  author.get('url') == BASE + '/authors/rob/' and author.get('@id') == BASE + '/authors/rob/#person', f'{path}: invalid article author')
+            check('/authors/rob/' in page.main_links, f'{path}: byline must link to author profile')
+        if path == '/authors/rob/':
+            person = schema.get('ProfilePage', {}).get('mainEntity', {})
+            check(person.get('@type') == 'Person' and person.get('@id') == BASE + path + '#person' and
+                  person.get('name') == 'Rob' and 'person' in page.ids, f'{path}: invalid author profile')
         check(page.search_bodies == int(indexed_article), f'{path}: incorrect search index opt-in')
         expected_scripts = ('analytics', 'menu', 'feedback')
-        if path == '/scams/':
+        if path in {'/', '/scams/'}:
             expected_scripts += ('archive-search',)
+            check({'site-search', 'search-term'} <= page.ids, f'{path}: article search form missing')
+        if 'contents' in page.ids:
+            expected_scripts += ('article-toc',)
         if ad_placeholders and is_article:
             expected_scripts += ('ad-slots',)
         for script_name in expected_scripts:
@@ -371,6 +384,8 @@ def main():
                         check(BASE in script_file.read_text(), f'{path}: slot controller must target production origin')
         check(len(page.scripts) == len(expected_scripts), f'{path}: unexpected script')
         page_markup = files[path].read_text()
+        if indexed_article:
+            check(all(label in page_markup for label in ('data-article-byline', 'First published:', 'Updated:')), f'{path}: incomplete visible byline')
         check('data-analytics-settings=' + MEASUREMENT_ID in page_markup and all(marker in page_markup for marker in ('data-analytics-control', 'data-analytics-off', 'data-analytics-decline', 'data-analytics-allow', 'data-analytics-dismiss')),
               f'{path}: consent UI or measurement ID missing')
         check('feedback-dialog' in page.ids and 'feedback-message' in page.ids and 'feedback-email' in page.ids,
@@ -452,7 +467,17 @@ def main():
             if fragment and target in pages:
                 check(fragment in pages[target].ids, f'{path}: broken fragment {link}')
     check(guides >= 5 and cashback >= 2, 'First content batch is incomplete')
-    sitemap = {e.text for e in ElementTree.parse(files['/sitemap.xml']).findall('.//{*}loc')}
+    sitemap_xml = ElementTree.parse(files['/sitemap.xml'])
+    sitemap = {e.text for e in sitemap_xml.findall('.//{*}loc')}
+    lastmods = [e.text or '' for e in sitemap_xml.findall('.//{*}lastmod')]
+    check(bool(lastmods), 'Sitemap lastmod values missing')
+    for lastmod in lastmods:
+        try:
+            stamp = datetime.fromisoformat(lastmod)
+            valid = stamp.tzinfo is not None and stamp.isoformat(timespec='seconds') == lastmod
+        except ValueError:
+            valid = False
+        check(valid, f'Sitemap invalid W3C timestamp {lastmod!r}')
     indexable = pages.keys() - CANONICAL_OVERRIDES.keys() - {'/404.html'}
     check({BASE + path for path in indexable} == sitemap, 'Sitemap does not match the canonical public HTML routes')
     for duplicate, primary in CANONICAL_OVERRIDES.items():

@@ -1,12 +1,13 @@
-<div class="checked">
+{{ $person := partial "author-person.html" . }}
+<div class="checked" data-article-byline>
+  <span>By <a rel="author" href="{{ (site.GetPage "/rob").RelPermalink }}">{{ $person.name }}</a></span>
   {{ if .Draft }}<span>Review draft.</span>{{ end }}
+  {{ if not .Date.IsZero }}<span>First published: {{ partial "visible-date.html" .Date }}</span>{{ end }}
+  {{ if not .Lastmod.IsZero }}<span>Updated: {{ partial "visible-date.html" .Lastmod }}</span>{{ end }}
   {{ with .Params.last_checked }}
-    <span>Last checked: {{ partial "visible-date.html" . }}</span>
-    {{ if and (eq $.Section "scams") (not $.Lastmod.IsZero) (ne ((time.AsTime .).Format "2006-01-02") ($.Lastmod.Format "2006-01-02")) }}
-      <span>Updated: {{ partial "visible-date.html" $.Lastmod }}</span>
-    {{ end }}
-  {{ else }}{{ if not .Lastmod.IsZero }}
-    <span>Reviewed {{ partial "visible-date.html" .Lastmod }}</span>
-  {{ end }}{{ end }}
+    {{ if ne ((time.AsTime .).Format "2006-01-02") ($.Lastmod.Format "2006-01-02") }}
+      <span>Last checked: {{ partial "visible-date.html" . }}</span>
+    {{ else }}<span>Last checked on the same date.</span>{{ end }}
+  {{ end }}
   <a href="{{ "/editorial-policy/" | relURL }}">How we check</a>
 </div>

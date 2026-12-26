@@ -1,0 +1,3 @@
+{{- $report := eq .RelPermalink ("/report/" | relURL) -}}
+{{- $supported := or $report (in (slice "guides" "scams" "cashback" "checks") .Section) -}}
+{{- return (and .IsPage $supported (or $report .Params.show_toc (in (slice "scams" "cashback") .Section))) -}}

@@ -5,6 +5,7 @@ description: Check Asda Mobile’s 3 GB pay-as-you-go price, compare the direct 
 date: 2026-12-20
 lastmod: 2026-12-23
 weight: 5
+region: ["uk"]
 ---
 
 If you live in the UK and need a spare line for light use, Asda Mobile's smallest pay-as-you-go bundle is a practical place to start. Think of occasional calls and enough data for maps or messages when your main line isn't available. The one-month plan is a better fit for that job than a 12- or 24-month contract, even if a contract with the same allowance looks equally cheap in the first month.

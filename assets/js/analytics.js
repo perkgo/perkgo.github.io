@@ -83,7 +83,7 @@
     settings.hidden = true;
     render();
     if (focusInSettings) {
-      if (openedFromControl) control.focus();
+      if (openedFromControl) control.focus({preventScroll: true});
       else main.focus({preventScroll: true});
     } else if (active === off && off.hidden) {
       control.focus({preventScroll: true});
@@ -156,7 +156,6 @@
     settings.hidden = false;
     openedFromControl = true;
     render();
-    settings.scrollIntoView({block: 'start'});
     title.focus({preventScroll: true});
   });
   dismiss.addEventListener('click', closeSettings);

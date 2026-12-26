@@ -1,11 +1,17 @@
-<section class="archive-search" aria-labelledby="search-label" data-archive-search data-pagefind-module="{{ "/pagefind/pagefind.js" | relURL }}" hidden>
-  <form role="search" aria-labelledby="search-label">
+<section id="site-search" class="archive-search" tabindex="-1" aria-labelledby="search-label" data-archive-search data-pagefind-module="{{ "/pagefind/pagefind.js" | relURL }}">
+  <form role="search" aria-labelledby="search-label" hidden>
     <label for="search-term" id="search-label">Search Perkgo articles</label>
     <div class="archive-search-row">
       <input id="search-term" name="q" type="search" placeholder="Name or topic" autocomplete="off" required maxlength="120">
       <button type="submit">Search</button>
     </div>
+    {{ if .IsHome }}
+    <div class="search-examples"><span>Try:</span>
+      {{ range slice "Telegram task scam" "Outlier AI" "TopCashback" }}<button type="button" data-search-example>{{ . }}</button>{{ end }}
+    </div>
+    {{ end }}
   </form>
+  <p class="search-no-js">Search needs JavaScript. <a href="{{ "/scams/" | relURL }}#browse-topics">Browse by channel or scam type</a>.</p>
   <p class="search-status" role="status"></p>
   <ul class="search-results" aria-label="Search results" hidden></ul>
 </section>

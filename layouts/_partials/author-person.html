@@ -1,0 +1,3 @@
+{{- $profile := site.GetPage "/rob" -}}
+{{- if not $profile }}{{ errorf "Missing Perkgo author profile" }}{{ end -}}
+{{- return (dict "@type" "Person" "@id" (printf "%s#person" $profile.Permalink) "name" $profile.Title "url" $profile.Permalink) -}}

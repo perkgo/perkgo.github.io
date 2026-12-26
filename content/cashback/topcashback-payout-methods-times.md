@@ -5,6 +5,7 @@ description: See US cashback payout methods, typical delivery times, and what to
 date: 2026-12-20
 lastmod: 2026-12-20
 weight: 2
+region: ["us"]
 ---
 
 On TopCashback US, you can request a payout once cashback is available. TopCashback lists bank transfer, Venmo, PayPal, and gift card redemption in its help pages. The selection in your account is the one to check before you submit a request.

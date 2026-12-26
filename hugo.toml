@@ -13,12 +13,15 @@ timeZone = 'Asia/Singapore'
 [taxonomies]
   platform = 'platform'
   scam_type = 'scam_type'
+  region = 'region'
 
 [permalinks.section]
   scam_type = '/scam-type/'
+  region = '/cashback/region/'
 
 [permalinks.term]
   scam_type = '/scam-type/:slug/'
+  region = '/cashback/region/:slug/'
 
 [markup.goldmark.renderer]
   unsafe = false

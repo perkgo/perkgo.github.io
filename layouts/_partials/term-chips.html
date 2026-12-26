@@ -1,0 +1,7 @@
+<ul class="tags term-chips">
+  {{ range where .terms "Page.Params.canonical_page" nil }}
+    {{ $label := .Page.LinkTitle }}
+    {{ with index ($.labels | default dict) .Page.Data.Term }}{{ $label = . }}{{ end }}
+    <li><a href="{{ .Page.RelPermalink }}">{{ $label }}<span class="chip-count" aria-label="{{ .Count }} {{ if eq .Count 1 }}entry{{ else }}entries{{ end }}">{{ .Count }}</span></a></li>
+  {{ else }}<li>No published entries yet.</li>{{ end }}
+</ul>

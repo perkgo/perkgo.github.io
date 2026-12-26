@@ -7,7 +7,9 @@
   {{ $title := cond .IsHome (printf "Task Scams, Platform Checks & Cashback Guides | %s" site.Title) (printf "%s | %s" $pageTitle site.Title) }}
   {{ $description := .Description | default site.Params.description }}
   {{ if and (eq .Kind "term") (not .Description) }}
-    {{ if eq .Parent.RelPermalink ("/platform/" | relURL) }}
+    {{ if eq .Parent.RelPermalink ("/cashback/region/" | relURL) }}
+      {{ $description = printf "Browse Perkgo's %s cashback guides for payout tips, current offers, and help with missing cashback." .Title }}
+    {{ else if eq .Parent.RelPermalink ("/platform/" | relURL) }}
       {{ $description = printf "Browse scam reports involving %s, with warning signs and steps to take if you were targeted." .Title }}
     {{ else }}
       {{ $description = printf "Read Perkgo's %s case reports to spot recurring warning signs and find the right reporting route." (replace (lower .Title) "-" " ") }}
@@ -36,6 +38,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Perkgo: Check online earning offers before you act.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#152823">
   <link rel="icon" href="{{ "favicon.ico" | relURL }}?v=2" sizes="16x16 32x32 48x48" type="image/x-icon">
   {{ range slice 16 32 48 }}<link rel="icon" href="{{ printf "favicon-%dx%d.png" . . | relURL }}?v=2" sizes="{{ . }}x{{ . }}" type="image/png">{{ end }}
@@ -45,8 +48,11 @@
   {{ with resources.Get "js/analytics.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
   {{ with resources.Get "js/menu.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
   {{ with resources.Get "js/feedback.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
-  {{ if eq .RelPermalink ("/scams/" | relURL) }}
+  {{ if or .IsHome (eq .RelPermalink ("/scams/" | relURL)) }}
     {{ with resources.Get "js/archive-search.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
+  {{ end }}
+  {{ if partial "has-toc.html" . }}
+    {{ with resources.Get "js/article-toc.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
   {{ end }}
   {{ if and $article (ne .Section "checks") (partialCached "ad-build-enabled.html" .) }}
     {{ with resources.Get "js/ad-slots.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
@@ -54,7 +60,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="masthead"><div class="wrap mastrow">
+<header class="masthead" id="top" tabindex="-1"><div class="wrap mastrow">
   <a class="brand masthead-brand" href="{{ "/" | relURL }}">
     <picture>
       <source srcset="{{ "perkgo-header.webp" | relURL }}?v=2" type="image/webp">
@@ -63,30 +69,31 @@
   </a>
   <nav class="menu" aria-label="Main navigation">
     {{ partial "nav-sections.html" (dict "page" . "sectionCurrent" (eq .Section "checks")) }}
-    <button type="button" class="nav-help" data-feedback-open aria-haspopup="dialog" aria-controls="feedback-dialog" aria-label="Help / Feedback" hidden>Help</button>
+    {{ partial "nav-search.html" . }}
     <a class="nav-report" href="{{ "/report/" | relURL }}"{{ if eq .RelPermalink "/report/" }} aria-current="page"{{ end }}>Report a scam</a>
   </nav>
   <div class="mobile-nav">
-    <button type="button" class="nav-help" data-feedback-open aria-haspopup="dialog" aria-controls="feedback-dialog" aria-label="Help / Feedback" hidden>Help</button>
-    <a class="nav-report" href="{{ "/report/" | relURL }}" aria-label="Report a scam"{{ if eq .RelPermalink "/report/" }} aria-current="page"{{ end }}>Report</a>
+    {{ partial "nav-search.html" . }}
+    <a class="nav-report" href="{{ "/report/" | relURL }}"{{ if eq .RelPermalink "/report/" }} aria-current="page"{{ end }}>Report scam</a>
     <details class="mobile-menu">
       <summary><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2 5h16M2 10h16M2 15h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</summary>
       <nav aria-label="Main navigation">{{ partial "nav-sections.html" (dict "page" . "sectionCurrent" true) }}</nav>
     </details>
   </div>
 </div></header>
-{{ partial "analytics-choice.html" . }}
 <main id="main" tabindex="-1">{{ block "main" . }}{{ end }}</main>
 <footer class="footer"><div class="wrap footrow">
 <div><a class="brand" href="{{ "/" | relURL }}">Perkgo<span>.</span></a><p>Independent guides for safer online decisions.</p></div>
 <nav aria-label="Footer">
 <a href="{{ "/about/" | relURL }}">About</a><a href="{{ "/contact/" | relURL }}">Contact</a><a href="{{ "/privacy/" | relURL }}">Privacy</a><a href="{{ "/terms/" | relURL }}">Terms</a><a href="{{ "/editorial-policy/" | relURL }}">Editorial policy</a>
 <a href="{{ "/affiliate-disclosure/" | relURL }}">Affiliate disclosure</a>
+<button type="button" class="analytics-control footer-feedback" data-feedback-open aria-haspopup="dialog" aria-controls="feedback-dialog" hidden>Feedback</button>
 </nav>
 <div><div class="analytics-controls"><button type="button" class="analytics-control" data-analytics-off hidden>Turn off analytics</button>
 <button type="button" class="analytics-control" data-analytics-control aria-controls="analytics-choice" aria-expanded="false" hidden>Analytics settings</button></div>
 <p class="sr-only" data-analytics-status role="status"></p></div>
 </div></footer>
+{{ partial "analytics-choice.html" . }}
 {{ partial "feedback.html" . }}
 </body>
 </html>

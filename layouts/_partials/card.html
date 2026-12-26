@@ -2,20 +2,26 @@
 {{ $heading := .heading | default "h3" }}
 {{ $case := eq $p.Section "scams" }}
 {{ $check := eq $p.Section "checks" }}
-<article class="card {{ if .featured }}card-featured{{ else }}card-compact{{ end }}{{ if $case }} case-archive-card{{ end }}">
-  {{ if .featured }}<p class="eyebrow">{{ $p.CurrentSection.Title }}</p>{{ end }}
+{{ $evidence := dict }}
+{{ if or $case $check }}{{ $evidence = partial "evidence-display.html" $p }}{{ end }}
+<article class="card{{ if .home }} card-home{{ else if .featured }} card-featured{{ else }} card-compact{{ end }}{{ if $case }} case-archive-card{{ end }}">
+  {{ if .home }}
+    {{ if $evidence }}<ul class="badges card-status" aria-label="Status">{{ partial "card-evidence.html" (dict "case" $case "page" $p "evidence" $evidence) }}</ul>
+    {{ else }}<p class="eyebrow card-status">{{ if eq $p.Section "cashback" }}Cashback tutorial{{ else }}Guide{{ end }}</p>{{ end }}
+  {{ else if .featured }}<p class="eyebrow">{{ $p.CurrentSection.Title }}</p>{{ end }}
   {{ if eq $heading "h2" }}<h2><a href="{{ $p.RelPermalink }}">{{ $p.LinkTitle }}</a></h2>{{ else }}<h3><a href="{{ $p.RelPermalink }}">{{ $p.LinkTitle }}</a></h3>{{ end }}
-  {{ if or .featured $case $check }}<p class="card-summary">{{ $p.Description }}</p>{{ end }}
+  {{ if or .home .featured $case $check }}<p class="card-summary">{{ $p.Description }}</p>{{ end }}
   {{ if or $case $check }}
-    {{ $evidence := partial "evidence-display.html" $p }}
-    {{ $platforms := dict "telegram" "Telegram" "whatsapp" "WhatsApp" "sms" "SMS" "website" "Website" "instagram" "Instagram" }}
     <div class="card-meta">
-      <ul class="badges" aria-label="{{ if $case }}Channels and status{{ else }}Verdict{{ end }}">
-        {{ if $case }}{{ range $p.Params.platform }}<li>{{ index $platforms . }}</li>{{ end }}{{ end }}
-        <li class="evidence--{{ $evidence.badgeTone | default $evidence.tone }}"{{ if and $case (eq $p.Params.verdict "alleged-in-court") }} aria-label="{{ $evidence.badge }}: {{ lower $evidence.label }}"{{ end }}>{{ partial "evidence-icon.html" ($evidence.badgeIcon | default $evidence.icon) }}<span>{{ $evidence.badge }}</span>{{ if $evidence.official }}<span class="evidence-official">Official</span>{{ end }}</li>
-        {{ if $p.Draft }}<li>Review draft</li>{{ end }}
-      </ul>
-      {{ with $p.Params.last_checked }}<p class="card-date">Checked {{ partial "visible-date.html" . }}</p>{{ end }}
+      {{ if not .home }}
+        {{ $platforms := dict "telegram" "Telegram" "whatsapp" "WhatsApp" "sms" "SMS" "website" "Website" "instagram" "Instagram" }}
+        <ul class="badges" aria-label="{{ if $case }}Channels and status{{ else }}Verdict{{ end }}">
+          {{ if $case }}{{ range $p.Params.platform }}<li>{{ index $platforms . }}</li>{{ end }}{{ end }}
+          {{ partial "card-evidence.html" (dict "case" $case "page" $p "evidence" $evidence) }}
+        </ul>
+      {{ end }}
+      {{ with $p.Params.last_checked }}<p class="card-date">Checked {{ partial "visible-date.html" . }}</p>
+      {{ else }}{{ if not $p.Date.IsZero }}<p class="card-date">Published {{ partial "visible-date.html" $p.Date }}</p>{{ end }}{{ end }}
     </div>
   {{ else if not $p.Date.IsZero }}
     <p class="card-date">Published {{ partial "visible-date.html" $p.Date }}</p>
