@@ -5,6 +5,7 @@ description: Ten checks for evaluating a side hustle, rewards program, or online
 date: 2026-12-20
 lastmod: 2026-12-20
 weight: 5
+show_toc: true
 ---
 
 When a message promises extra income, start by treating it as an offer to verify, not an opportunity you are already missing. You can check the business, the work, and the way money changes hands without signing up or clicking a link. A legitimate business can still be impersonated, and a genuine offer can still be a poor fit. These checks help you separate those questions.

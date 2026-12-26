@@ -5,6 +5,7 @@ description: Check a paid-to-like or video-watching offer before you share detai
 date: 2026-12-20
 lastmod: 2026-12-25
 weight: 2
+show_toc: true
 ---
 
 An offer to pay you for liking or watching videos can sound like a harmless way to make money in spare time. The task may be real in the narrow sense that there is a video you can watch. That tells you nothing about whether the person offering the job can be trusted, whether you'll get the money they promise, or whether the platform is involved at all.

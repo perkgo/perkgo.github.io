@@ -1,0 +1,10 @@
+{
+  "name": "perkgo-site",
+  "private": true,
+  "scripts": {
+    "build:search": "pagefind --site public --glob \"**/index.html\""
+  },
+  "devDependencies": {
+    "pagefind": "1.6.0"
+  }
+}

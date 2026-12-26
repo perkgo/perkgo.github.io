@@ -5,6 +5,7 @@ description: Spot fake refund and recovery offers, verify a contact independentl
 date: 2026-12-20
 lastmod: 2026-12-20
 weight: 4
+show_toc: true
 ---
 
 A recovery scam targets someone who's already lost money or been exposed to a scam. A person claims they can retrieve the money, sometimes presenting themselves as an investigator, a government official, or a law firm. They may ask for a payment, personal records, or access to your device. You do not have to grant any of those things to find out whether the message is genuine.

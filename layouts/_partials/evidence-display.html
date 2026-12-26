@@ -1,0 +1,18 @@
+{{- /* Verdict describes evidence; archive status can additionally describe activity. */ -}}
+{{- $types := dict
+  "reported-as-scam" (dict "label" "Reported as a scam" "badge" "Reported" "tone" "warning" "icon" "stop")
+  "regulator-warning" (dict "label" "Regulator warning" "badge" "Regulator warning" "tone" "warning" "icon" "shield" "official" true)
+  "alleged-in-court" (dict "label" "Alleged in court" "badge" "Reported" "tone" "neutral" "icon" "question")
+  "real-with-caveats" (dict "label" "Real platform, with caveats" "badge" "Real platform, with caveats" "tone" "caveat" "icon" "triangle")
+  "not-verified" (dict "label" "Not verified" "badge" "Not verified" "tone" "neutral" "icon" "question")
+  "avoid" (dict "label" "Avoid" "badge" "Avoid" "tone" "warning" "icon" "stop") -}}
+{{- $display := index $types (.Params.verdict | default "") -}}
+{{- if and (eq .Section "scams") (eq .File.ContentBaseName "example-draft") -}}
+  {{- $display = dict "label" "Draft example: no entity assessed" "badge" "Draft example" "tone" "neutral" "icon" "question" -}}
+{{- else if not $display -}}
+  {{- errorf "Unknown evidence verdict %q for %s" .Params.verdict .RelPermalink -}}
+{{- end -}}
+{{- if eq .Params.status "inactive" -}}
+  {{- $display = merge $display (dict "badge" "Inactive" "badgeTone" "neutral" "badgeIcon" "inactive") -}}
+{{- end -}}
+{{- return $display -}}

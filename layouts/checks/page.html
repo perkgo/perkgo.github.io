@@ -2,16 +2,12 @@
 <div class="wrap article-wrap article-wrap--reading check-article">
   <header class="pagehead article-head">
     <p class="eyebrow"><a href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.Title }}</a></p>
-    <h1>{{ .Title }}</h1>
-    {{ with .Params.verdict }}
-    <div class="verdict" data-check-verdict="{{ . }}">
-      <span class="verdict-icon" aria-hidden="true">!</span>
-      <div><strong>{{ partial "check-label.html" . }}</strong><p>{{ $.Params.verdict_reason }}</p></div>
-    </div>
-    {{ end }}
-    <div class="checked">{{ if .Draft }}Review draft. {{ end }}Last checked: <time datetime="{{ .Params.last_checked }}">{{ (time.AsTime .Params.last_checked).Format "January 2, 2006" }}</time></div>
+    <h1 data-pagefind-meta="title">{{ .Title }}</h1>
+    {{ with .Params.verdict }}{{ partial "verdict.html" $ }}{{ end }}
+    {{ partial "review-line.html" . }}
   </header>
-  <article class="prose">
+  <article class="prose"{{ if not .Draft }} data-pagefind-body{{ end }}>
+    {{ if .Params.show_toc }}{{ partial "toc.html" (dict "page" .) }}{{ end }}
     {{ .Content }}
     {{ with .Params.faq }}
     <h2 id="faq">FAQ</h2>
@@ -23,7 +19,8 @@
     {{ range . }}<li id="source-{{ .id }}"><a href="{{ .url }}" data-check-source="{{ .kind }}">{{ .publisher }}: {{ .title }}</a> ({{ .date }}). {{ .supports }}</li>{{ end }}
     </ol>
     {{ end }}
-    <p class="correction">Spot an error? <a href="{{ "/contact/" | relURL }}">Report it</a></p>
+    {{ if .Params.show_toc }}{{ partial "toc-back.html" . }}{{ end }}
+    <p class="correction" data-pagefind-ignore>Spot an error? <a href="{{ "/contact/" | relURL }}">Report it</a></p>
   </article>
 </div>
 {{ end }}

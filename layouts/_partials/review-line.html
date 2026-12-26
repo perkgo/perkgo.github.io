@@ -1,0 +1,12 @@
+<div class="checked">
+  {{ if .Draft }}<span>Review draft.</span>{{ end }}
+  {{ with .Params.last_checked }}
+    <span>Last checked: {{ partial "visible-date.html" . }}</span>
+    {{ if and (eq $.Section "scams") (not $.Lastmod.IsZero) (ne ((time.AsTime .).Format "2006-01-02") ($.Lastmod.Format "2006-01-02")) }}
+      <span>Updated: {{ partial "visible-date.html" $.Lastmod }}</span>
+    {{ end }}
+  {{ else }}{{ if not .Lastmod.IsZero }}
+    <span>Reviewed {{ partial "visible-date.html" .Lastmod }}</span>
+  {{ end }}{{ end }}
+  <a href="{{ "/editorial-policy/" | relURL }}">How we check</a>
+</div>

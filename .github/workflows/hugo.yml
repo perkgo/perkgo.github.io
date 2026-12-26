@@ -33,8 +33,17 @@ jobs:
         env:
           HUGO_ENVIRONMENT: production
         run: hugo --minify --panicOnWarning
+      - name: Set up Node for Pagefind
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Build article search index
+        run: |
+          npm ci --ignore-scripts
+          npm run build:search
       - name: Verify generated site
-        run: python3 scripts/check-build.py
+        run: python3 scripts/check-build.py --require-search
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:

@@ -1,9 +1,8 @@
-{{ $labels := dict "reported-as-scam" "Reported as a scam" "regulator-warning" "Regulator warning" "alleged-in-court" "Alleged in court" }}
-{{ $example := eq .File.ContentBaseName "example-draft" }}
-<div class="verdict">
-  <span class="verdict-icon" aria-hidden="true">!</span>
-  <div><strong>{{ if $example }}Draft example: no entity assessed{{ else }}{{ index $labels .Params.verdict }}{{ end }}</strong>
-    {{ range .Params.impersonated }}<div>The real {{ . }} is not connected to this scam.</div>{{ end }}
-    <p>{{ if .Draft }}Review draft. {{ end }}Last checked: <time datetime="{{ .Params.last_checked }}">{{ .Params.last_checked }}</time>.</p>
+{{ $evidence := partial "evidence-display.html" . }}
+<div class="verdict evidence--{{ $evidence.tone }}"{{ if eq .Section "checks" }} data-check-verdict="{{ .Params.verdict }}"{{ end }}>
+  {{ partial "evidence-icon.html" $evidence.icon }}
+  <div><div class="verdict-heading"><strong>{{ $evidence.label }}</strong>{{ if $evidence.official }}<span class="evidence-official">Official</span>{{ end }}</div>
+    {{ with .Params.verdict_reason }}<p>{{ . }}</p>{{ end }}
+    {{ range .Params.impersonated }}<div>The real {{ . }} is not connected to {{ if eq $.Params.verdict "alleged-in-court" }}the job offer described in the complaint{{ else if eq $.Params.verdict "regulator-warning" }}the clone named in the warning{{ else }}the reported scheme{{ end }}.</div>{{ end }}
   </div>
 </div>

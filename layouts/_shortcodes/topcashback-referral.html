@@ -1,2 +1,2 @@
-<p class="referral-disclosure">Disclosure: this is our TopCashback referral link. If you join through it, we may get a referral bonus. Your cashback and price stay the same.</p>
+<p class="referral-disclosure"><strong>Disclosure:</strong> this is our TopCashback referral link. If you join through it, we may get a referral bonus. Your cashback and price stay the same.</p>
 <p>{{ if eq (.Get 0) "us" }}<a class="button" href="https://www.topcashback.com/ref/trzosv" rel="sponsored nofollow">Join TopCashback US</a>{{ else if eq (.Get 0) "uk" }}<a class="button" href="https://www.topcashback.co.uk/ref/aisuvx" rel="sponsored nofollow">Join TopCashback UK</a>{{ else }}{{ errorf "Specify us or uk for the TopCashback referral shortcode: %s" .Position }}{{ end }}</p>

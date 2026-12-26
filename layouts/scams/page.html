@@ -1,7 +1,6 @@
 {{ define "main" }}
 {{ $case := . }}
 {{ $example := eq .File.ContentBaseName "example-draft" }}
-{{ $verdicts := dict "reported-as-scam" "Reported as a scam" "regulator-warning" "Regulator warning" "alleged-in-court" "Alleged in court" }}
 {{ if not $example }}
   {{ $origins := slice }}{{ $keys := slice }}{{ $urls := slice }}{{ $official := false }}
   {{ range .Params.sources }}
@@ -20,7 +19,7 @@
     {{ $facts = $facts | append (lower .fact) }}
   {{ end }}
   {{ if and (not .Draft) (or (and (not $official) (lt (len (uniq $origins)) 2)) (lt (len (uniq $facts)) 3)) }}{{ errorf "Case needs an official record or two independent origins, and three sourced facts: %s" .File.Path }}{{ end }}
-  {{ if or (not .Params.platform) (not .Params.first_seen) (not .Params.last_checked) (not .Params.archive_date) (not (index $verdicts .Params.verdict)) (not (in (slice "reported" "inactive" "regulator-warning") .Params.status)) }}{{ errorf "Invalid case classification, verdict or dates: %s" .File.Path }}{{ end }}
+  {{ if or (not .Params.platform) (not .Params.first_seen) (not .Params.last_checked) (not .Params.archive_date) (not (in (slice "reported-as-scam" "regulator-warning" "alleged-in-court") .Params.verdict)) (not (in (slice "reported" "inactive" "regulator-warning") .Params.status)) }}{{ errorf "Invalid case classification, verdict or dates: %s" .File.Path }}{{ end }}
   {{ range .Params.platform }}{{ if not (in (slice "telegram" "whatsapp" "sms" "website" "instagram") .) }}{{ errorf "Invalid case platform: %s" $case.File.Path }}{{ end }}{{ end }}
   {{ range .Params.scam_type }}{{ if not (in (slice "task-scam" "like-for-pay" "fake-job" "clone-firm" "fake-earnings") .) }}{{ errorf "Invalid scam type: %s" $case.File.Path }}{{ end }}{{ end }}
   {{ if or (lt (len .Params.faq) 2) (gt (len .Params.faq) 3) (lt (len .Params.glance) 3) (gt (len .Params.glance) 5) }}{{ errorf "Case needs 2-3 FAQ entries and 3-5 At a glance points: %s" .File.Path }}{{ end }}
@@ -30,7 +29,7 @@
 {{ end }}
 <div class="wrap article-wrap article-wrap--reading">
   <div class="article-grid">{{ partial "pagehead.html" . }}</div>
-  <div class="article-grid"><article class="prose">
+  <div class="article-grid"><article class="prose"{{ if not .Draft }} data-pagefind-body{{ end }}>
   {{ if not $example }}
   <section class="case-glance" aria-labelledby="at-a-glance"><h2 id="at-a-glance">At a glance</h2><ul>{{ range .Params.glance }}<li><strong>{{ .label }}:</strong> {{ .detail }}</li>{{ end }}</ul></section>
   {{ end }}

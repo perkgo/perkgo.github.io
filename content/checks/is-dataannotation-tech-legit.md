@@ -118,6 +118,7 @@ sources:
     date: checked Dec 20, 2026
     url: https://www.trustpilot.com/review/dataannotation.tech
     supports: "Rating snapshot and user reports about payouts, work droughts, assessments, suspensions and support."
+show_toc: true
 ---
 
 DataAnnotation.tech is a real platform for AI training work. Reporting includes workers who say they were paid. The platform also warns that other people have used its name to commit fraud. A real contributor's payout says nothing about whether the person who messaged you represents the company. Likewise, a genuine application can go unanswered without being a fake application.

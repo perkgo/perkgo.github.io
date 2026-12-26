@@ -6,6 +6,7 @@ description: Report the message in Telegram, tell your payment provider, and fin
 date: 2026-12-20
 lastmod: 2026-12-24
 weight: 3
+show_toc: true
 ---
 
 ## UK: If the fraud is happening now

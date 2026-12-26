@@ -45,6 +45,9 @@
   {{ with resources.Get "js/analytics.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
   {{ with resources.Get "js/menu.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
   {{ with resources.Get "js/feedback.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
+  {{ if eq .RelPermalink ("/scams/" | relURL) }}
+    {{ with resources.Get "js/archive-search.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
+  {{ end }}
   {{ if and $article (ne .Section "checks") (partialCached "ad-build-enabled.html" .) }}
     {{ with resources.Get "js/ad-slots.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
   {{ end }}

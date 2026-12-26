@@ -1,6 +1,13 @@
 {{ define "main" }}
-<div class="wrap listing"><header class="pagehead"><p class="eyebrow">Perkgo / {{ if in (slice "taxonomy" "term") .Kind }}Topics{{ else }}Library{{ end }}</p><h1>{{ .Title }}</h1><p>{{ .Description | default site.Params.description }}</p></header>
+<div class="wrap listing"><header class="pagehead">{{ if eq .Kind "term" }}<nav class="eyebrow topic-trail" aria-label="Breadcrumb"><a href="{{ "/scams/" | relURL }}">Scam reports</a><span aria-hidden="true">›</span><span aria-current="page">{{ .Title }}</span></nav>{{ else }}<p class="eyebrow">Perkgo / {{ if eq .Kind "taxonomy" }}Topics{{ else }}Library{{ end }}</p>{{ end }}<h1>{{ .Title }}</h1><p>{{ .Description | default site.Params.description }}</p></header>
 {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+{{ if eq .RelPermalink ("/scams/" | relURL) }}
+  {{ partial "archive-search.html" . }}
+  <nav class="archive-browse" aria-label="Browse by channel or type">
+    <p>Browse by channel / type</p>
+    <ul class="tags"><li><a href="{{ "/platform/" | relURL }}">Channels</a></li><li><a href="{{ "/scam-type/" | relURL }}">Scam types</a></li></ul>
+  </nav>
+{{ end }}
 {{ if eq .Kind "taxonomy" }}
 <ul class="tags">{{ range where .Data.Terms.Alphabetical "Page.Params.canonical_page" nil }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} ({{ .Count }})</a></li>{{ else }}<li>No published entries yet.</li>{{ end }}</ul>
 {{ else }}
@@ -8,6 +15,5 @@
 {{ if eq .Section "checks" }}{{ $items = sort .RegularPages.ByWeight "Date" "desc" }}{{ end }}
 {{ if $items }}<div class="grid">{{ range $i, $page := $items }}{{ partial "card.html" (dict "page" $page "heading" "h2" "featured" (eq $i 0)) }}{{ end }}</div>{{ else if ne .Section "scams" }}<div class="empty"><p>No entries yet.</p></div>{{ end }}
 {{ end }}
-{{ if eq .Section "scams" }}<nav class="tags" aria-label="Archive filters"><a href="{{ "/platform/" | relURL }}">Platforms</a><a href="{{ "/scam-type/" | relURL }}">Scam types</a></nav>{{ end }}
 </div>
 {{ end }}

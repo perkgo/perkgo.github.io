@@ -132,6 +132,7 @@ sources:
     date: checked Dec 20, 2026
     url: https://www.trustpilot.com/review/outlier.ai
     supports: "Rating snapshot and user reports on payouts, sparse projects and account deactivation."
+show_toc: true
 ---
 
 Outlier is a real platform for AI training work. There is evidence it has paid contributors, and there are credible complaints about delayed or missing pay. Separately, people use the Outlier name to sell accounts or steer applicants away from the real site. A verified company is not the same thing as a verified offer, and an empty dashboard is not, by itself, proof of impersonation.

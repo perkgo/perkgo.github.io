@@ -132,6 +132,7 @@ sources:
     date: May 22, 2025
     url: https://algorithmwatch.org/en/scams-and-shadow-workers-a-black-market/
     supports: "Investigators observed Prolific accounts offered for sale; does not establish any tie to Prolific."
+show_toc: true
 ---
 
 Prolific is a real service that connects researchers with participants. There is evidence that people have received money for studies, not just seen balances on a screen. That tells you nothing about a stranger who says they can sell you a place, asks for a deposit, or sends you a study link that you cannot find in your own account.

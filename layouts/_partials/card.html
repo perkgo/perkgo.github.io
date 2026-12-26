@@ -1,20 +1,23 @@
 {{ $p := .page }}
 {{ $heading := .heading | default "h3" }}
 {{ $case := eq $p.Section "scams" }}
+{{ $check := eq $p.Section "checks" }}
 <article class="card {{ if .featured }}card-featured{{ else }}card-compact{{ end }}{{ if $case }} case-archive-card{{ end }}">
   {{ if .featured }}<p class="eyebrow">{{ $p.CurrentSection.Title }}</p>{{ end }}
   {{ if eq $heading "h2" }}<h2><a href="{{ $p.RelPermalink }}">{{ $p.LinkTitle }}</a></h2>{{ else }}<h3><a href="{{ $p.RelPermalink }}">{{ $p.LinkTitle }}</a></h3>{{ end }}
-  {{ if or .featured $case (eq $p.Section "checks") }}<p class="card-summary">{{ $p.Description }}</p>{{ else if not $p.Date.IsZero }}<time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "Jan 2, 2006" }}</time>{{ end }}
-  {{ if $case }}
+  {{ if or .featured $case $check }}<p class="card-summary">{{ $p.Description }}</p>{{ end }}
+  {{ if or $case $check }}
+    {{ $evidence := partial "evidence-display.html" $p }}
     {{ $platforms := dict "telegram" "Telegram" "whatsapp" "WhatsApp" "sms" "SMS" "website" "Website" "instagram" "Instagram" }}
-    {{ $statuses := dict "reported" "Reported" "inactive" "Inactive" "regulator-warning" "Regulator warning" }}
-    <ul class="badges" aria-label="Platforms and status">
-      {{ range $p.Params.platform }}<li class="case-platform">{{ index $platforms . }}</li>{{ end }}
-      <li class="case-status case-status-{{ $p.Params.status }}">{{ index $statuses $p.Params.status }}</li>
-      {{ if $p.Draft }}<li class="case-draft">Review draft</li>{{ end }}
-    </ul>
-  {{ end }}
-  {{ if eq $p.Section "checks" }}
-    <ul class="badges" aria-label="Verdict"><li class="check-badge">{{ partial "check-label.html" $p.Params.verdict }}</li>{{ if $p.Draft }}<li class="case-draft">Review draft</li>{{ end }}</ul>
+    <div class="card-meta">
+      <ul class="badges" aria-label="{{ if $case }}Channels and status{{ else }}Verdict{{ end }}">
+        {{ if $case }}{{ range $p.Params.platform }}<li>{{ index $platforms . }}</li>{{ end }}{{ end }}
+        <li class="evidence--{{ $evidence.badgeTone | default $evidence.tone }}"{{ if and $case (eq $p.Params.verdict "alleged-in-court") }} aria-label="{{ $evidence.badge }}: {{ lower $evidence.label }}"{{ end }}>{{ partial "evidence-icon.html" ($evidence.badgeIcon | default $evidence.icon) }}<span>{{ $evidence.badge }}</span>{{ if $evidence.official }}<span class="evidence-official">Official</span>{{ end }}</li>
+        {{ if $p.Draft }}<li>Review draft</li>{{ end }}
+      </ul>
+      {{ with $p.Params.last_checked }}<p class="card-date">Checked {{ partial "visible-date.html" . }}</p>{{ end }}
+    </div>
+  {{ else if not $p.Date.IsZero }}
+    <p class="card-date">Published {{ partial "visible-date.html" $p.Date }}</p>
   {{ end }}
 </article>

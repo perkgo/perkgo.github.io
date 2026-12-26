@@ -1,0 +1,9 @@
+{{- $headings := slice -}}
+{{- range . -}}
+  {{- if and (eq .Level 2) .ID -}}
+    {{- $headings = $headings | append (dict "id" .ID "title" (.Title | plainify | htmlUnescape)) -}}
+  {{- else if .Headings -}}
+    {{- $headings = $headings | append (partial "toc-headings.html" .Headings) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $headings -}}

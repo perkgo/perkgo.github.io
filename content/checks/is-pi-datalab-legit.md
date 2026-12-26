@@ -62,6 +62,7 @@ sources:
     date: checked Dec 24, 2026
     url: https://crypto.news/pi-networks-ai-task-offers-up-to-8-what-does-an-hour-buy/
     supports: "Attributes the $8 figure to TechMedia Africa's observation of one verified account in Nigeria for approved footage with English narration. Not a record of a completed payment."
+show_toc: true
 ---
 
 Pi DataLab is a real Pi Network beta. Pi says its first task, a video project for Strata Captures, pays eligible contributors in **PI for approved footage**, not cash. Seeing the offer, uploading a clip and actually receiving PI are three different things. If the task appears in your account, read the rate, review rules and recording license before you film anything.

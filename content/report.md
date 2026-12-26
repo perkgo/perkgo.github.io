@@ -11,7 +11,11 @@ description: Official reporting channels in the United States, United Kingdom, C
 
 ## If you sent money, contact the provider first
 
-Stop sending payments. Use your provider's official app, website, or a number you already trust. Tell them what happened and ask what options apply to that transaction. If you shared credentials, follow the affected service's official process for securing the account. If anyone is in immediate danger, contact local emergency services.
+Stop sending payments. Use your provider's official app, website, or a number you already trust. Tell them what happened and ask what options apply to that transaction. If anyone is in immediate danger, contact local emergency services.
+
+## If you shared details
+
+If you shared sign-in details, follow the affected service's official process for securing the account. Open its app or site yourself instead of using a link from the person who contacted you. If you shared card or bank details, contact your bank or card issuer through a number or app you know is genuine.
 
 ## Report the original message or ad
 

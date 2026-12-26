@@ -4,13 +4,17 @@ Perkgo is an English-language reference site on task scams, platform checks, fra
 
 ## Build locally
 
-Use Hugo Extended 0.172.4, pinned in `.github/workflows/hugo.yml`. The site uses no themes, JavaScript framework, Node dependency, or custom font. Python 3 is used only for build checks.
+Use Hugo Extended 0.172.4, pinned in `.github/workflows/hugo.yml`. The site uses no theme, JavaScript framework, or custom font. Node 24 and npm build the pinned Pagefind search index, and Python 3 runs the checks.
 
 ```sh
 hugo --minify --panicOnWarning
-python3 scripts/check-build.py
-hugo server
+npm ci --ignore-scripts
+npm run build:search
+python3 scripts/check-build.py --require-search
+python3 -m http.server --directory public 8000
 ```
+
+Open <http://localhost:8000/scams/> to try search. Rebuild the Hugo output and index after editing articles; `hugo server` alone does not refresh the Pagefind files. Search indexes published guides, cashback articles, platform checks and scam reports, not menus, policy pages, taxonomy aliases or drafts. Set `show_toc: true` on a long guide or check to enable the inline contents.
 
 GitHub Actions builds and uploads `public/` on pushes to `main` and supports manual dispatch. The repository owner must select **Settings → Pages → Build and deployment → Source → GitHub Actions**. If the first workflow ran before enabling that setting, rerun it after enabling the source. The flow follows [Hugo's official GitHub Pages guide](https://gohugo.io/host-and-deploy/deploy-to-github-pages/).
 

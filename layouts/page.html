@@ -1,9 +1,21 @@
 {{ define "main" }}
 {{ $article := in (slice "guides" "cashback") .Section }}
-<div class="wrap article-wrap{{ if $article }} article-wrap--reading{{ end }}">
+{{ $report := eq .RelPermalink ("/report/" | relURL) }}
+{{ $toc := or $report .Params.show_toc }}
+<div class="wrap article-wrap{{ if or $article $report }} article-wrap--reading{{ end }}">
   {{ if $article }}<div class="article-grid">{{ partial "pagehead.html" . }}</div>{{ else }}{{ partial "pagehead.html" . }}{{ end }}
-  <div class="{{ if $article }}article-grid{{ end }}"><article class="prose">
+  <div class="{{ if $article }}article-grid{{ end }}"><article class="prose"{{ if and $article (not .Draft) }} data-pagefind-body{{ end }}>
+  {{ if $report }}
+    <nav class="report-jumps" aria-label="Quick reporting links"><ul class="tags">
+      <li><a href="#if-you-sent-money-contact-the-provider-first">I paid</a></li>
+      <li><a href="#if-you-shared-details">I shared details</a></li>
+      <li><a href="#official-reporting-routes-by-country">Find official reporting routes</a></li>
+    </ul></nav>
+  {{ end }}
+  {{ with .Params.safety_notice }}<div class="safety-notice">{{ $.RenderString . }}</div>{{ end }}
+  {{ if $toc }}{{ partial "toc.html" (dict "page" . "compact" $report) }}{{ end }}
   {{ if $article }}{{ partial "article-body.html" (dict "page" . "count" 2) }}{{ else }}{{ .Content }}{{ end }}
+  {{ if $toc }}{{ partial "toc-back.html" . }}{{ end }}
   {{ if $article }}{{ partial "article-footer.html" . }}{{ end }}
   </article>{{ if $article }}<aside class="rail" aria-hidden="true">{{ partial "ad.html" "rail" }}</aside>{{ end }}</div>
 </div>

@@ -1,0 +1,1 @@
+{{- with . -}}{{- $date := time.AsTime . -}}<time datetime="{{ $date.Format "2006-01-02" }}">{{ $date.Format "January 2, 2006" }}</time>{{- end -}}

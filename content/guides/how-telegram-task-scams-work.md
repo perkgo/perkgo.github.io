@@ -4,11 +4,12 @@ description: See the warning signs from first contact to a blocked withdrawal, a
 date: 2026-12-20
 lastmod: 2026-12-20
 weight: 1
+safety_notice: >-
+  **Asked to pay to release your earnings? Stop before sending anything.** If you have already paid, contact the bank, card issuer, or payment service you used through a number or app you know is genuine. Find [official reporting channels](/report/) for your country.
+show_toc: true
 ---
 
-A Telegram task scam is a fake job or side hustle. An offer might promise pay for rating places, liking content, or doing other simple online tasks. The important question isn't whether the tasks are easy. It's whether you can verify who is paying you and whether you have to send money before you can collect what you supposedly earned.
-
-If someone is asking you to pay to release your earnings, stop before sending anything. If you have already paid, contact the bank, card issuer, or payment service you used through a number or app you know is genuine. You do not have to finish the tasks, argue with the contact, or wait until the end of the day. Use our [reporting page](/report/) to find official channels for your country.
+A Telegram task scam is a fake job or side hustle. An offer might promise pay for rating places, liking content, or doing other simple online tasks. The important question isn't whether the tasks are easy. It's whether you can verify who is paying you and whether you have to send money before you can collect what you supposedly earned. You do not have to finish the tasks, argue with the contact, or wait until the end of the day.
 
 ## 1. The offer arrives
 

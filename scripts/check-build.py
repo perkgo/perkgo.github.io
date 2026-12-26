@@ -2,6 +2,7 @@
 """Check production. Optionally check every draft using --draft-output DIR."""
 import argparse
 import base64
+import gzip
 import hashlib
 from html.parser import HTMLParser
 from pathlib import Path
@@ -93,6 +94,8 @@ class Page(HTMLParser):
         self.check_verdicts, self.check_sources = [], []
         self.check_verdict_text = None
         self.check_verdict_depth = 0
+        self.search_bodies = 0
+        self.article_navigation = None
 
     def handle_starttag(self, tag, attributes):
         a = dict(attributes)
@@ -141,7 +144,11 @@ class Page(HTMLParser):
                                            (a.get('class') or '').split(), self.section))
         if 'id' in a:
             self.ids.add(a['id'])
+        if 'data-pagefind-body' in a:
+            self.search_bodies += 1
         c = (a.get('class') or '').split()
+        if (tag == 'nav' and 'article-toc' in c) or (tag == 'p' and 'toc-back' in c):
+            self.article_navigation = tag
         if tag == 'div':
             if self.check_verdict_depth:
                 self.check_verdict_depth += 1
@@ -174,6 +181,8 @@ class Page(HTMLParser):
                 self.in_body_copy = False
 
     def handle_endtag(self, tag):
+        if tag == self.article_navigation:
+            self.article_navigation = None
         if tag == 'template':
             self.in_ad_template = False
         if tag == 'div' and self.check_verdict_depth:
@@ -209,7 +218,7 @@ class Page(HTMLParser):
             self.case_copy.append(text)
         if self.in_schema:
             self.schemas[-1] += text
-        if self.in_body_copy:
+        if self.in_body_copy and not self.article_navigation:
             self.body_words.extend(WORD.findall(text))
 
 
@@ -241,10 +250,32 @@ def check_seo(pages, check):
     return checked
 
 
+def check_search_index(root, article_paths, check):
+    bundle = root / 'pagefind'
+    check((bundle / 'pagefind.js').is_file(), 'Search: missing Pagefind module')
+    try:
+        manifest = json.loads((bundle / 'pagefind-entry.json').read_text())
+        check(sum(lang['page_count'] for lang in manifest['languages'].values()) == len(article_paths),
+              'Search: manifest count differs from the published article count')
+        # The locked Pagefind build writes a gzipped JSON with a format marker fragment per article.
+        fragments = []
+        for file in (bundle / 'fragment').glob('*.pf_fragment'):
+            data = gzip.decompress(file.read_bytes())
+            if not data.startswith(b'pagefind_dcd'):
+                raise ValueError(f'unknown fragment format: {file.name}')
+            fragment = json.loads(data.removeprefix(b'pagefind_dcd'))
+            check(bool(fragment.get('meta', {}).get('title')), f'Search: missing title in {file.name}')
+            fragments.append(fragment['url'])
+        check(sorted(fragments) == sorted(article_paths), 'Search: indexed URLs differ from published article routes')
+    except (OSError, KeyError, TypeError, ValueError) as exc:
+        check(False, f'Search: cannot read Pagefind index: {exc}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output_dir', nargs='?', default='public', type=Path)
     parser.add_argument('--draft-output', type=Path)
+    parser.add_argument('--require-search', action='store_true', help='Require and verify the built Pagefind index')
     args = parser.parse_args()
     root = args.output_dir
     ad_placeholders = bool(re.search(r"(?m)^[ \t]*showAdPlaceholders[ \t]*=[ \t]*true[ \t]*(?:#.*)?$", Path("hugo.toml").read_text()))
@@ -297,6 +328,7 @@ def main():
     check(ElementTree.parse(files['/BingSiteAuth.xml']).findtext('user') == 'C700C425CF72489967E11AE748672D10', 'Wrong Bing verifier')
     check(not Path('CNAME').exists() and '/CNAME' not in files, 'CNAME must not exist')
     link_count = 0
+    article_paths = set()
     guides = 0
     cashback = 0
     for path, page in pages.items():
@@ -310,7 +342,13 @@ def main():
         schema = {node['@type']: node for item in page.schemas for node in json.loads(item)['@graph']}
         check({'Organization','BreadcrumbList'} <= schema.keys(), f'{path}: Organization or BreadcrumbList missing')
         is_article = path.count('/') == 3 and path.startswith(('/guides/','/cashback/','/scams/'))
+        indexed_article = is_article or bool(CHECK_ROUTE.fullmatch(path))
+        if indexed_article:
+            article_paths.add(path)
+        check(page.search_bodies == int(indexed_article), f'{path}: incorrect search index opt-in')
         expected_scripts = ('analytics', 'menu', 'feedback')
+        if path == '/scams/':
+            expected_scripts += ('archive-search',)
         if ad_placeholders and is_article:
             expected_scripts += ('ad-slots',)
         for script_name in expected_scripts:
@@ -433,6 +471,8 @@ def main():
         if file.suffix in {'.html','.xml','.txt','.css','.svg'}:
             check(not any(value in file.read_text().lower() for value in LEGACY), f'{path}: legacy site marker')
     check_cases(pages)
+    if args.require_search:
+        check_search_index(root, article_paths, check)
     if args.draft_output:
         draft_pages = {}
         for file in (args.draft_output / 'scams').glob('*/index.html'):
@@ -440,6 +480,8 @@ def main():
             case.feed(file.read_text())
             draft_pages[route(file, args.draft_output)] = case
         check({path for path in pages if CASE_ROUTE.fullmatch(path)} <= draft_pages.keys(), 'Draft build is missing production cases')
+        check(all(case.search_bodies == int(path in article_paths) for path, case in draft_pages.items()),
+              'Search: a draft case leaked into the index scope')
         print('Checking full archive including drafts:')
         check_cases(draft_pages)
     if errors:
